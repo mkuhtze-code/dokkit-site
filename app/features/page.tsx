@@ -10,11 +10,10 @@ export const metadata: Metadata = {
 const features: {
   title: string;
   copy: string;
-  plan?: boolean;
 }[] = [
   {
-    title: 'Today that fits',
-    copy: 'See what still belongs in the day: load, remaining time, and the work already in motion—so you stop negotiating with a list that ignores the clock.',
+    title: 'Today as periods',
+    copy: 'See the day in four clear periods—Morning, Midday, Afternoon, and Evening. Each period shows its work and load, while the focused view makes capacity and what remains visible without flattening the day into one long list.',
   },
   {
     title: 'Capture without ceremony',
@@ -35,7 +34,6 @@ const features: {
   {
     title: 'Jobs',
     copy: 'Multi-day work as a lens over the same tasks—remaining effort, what is on today, and what comes next.',
-    plan: true,
   },
   {
     title: 'Meetings',
@@ -61,8 +59,7 @@ export default function FeaturesPage() {
         <h1>Built around the day you have—not a feature checklist.</h1>
         <p>
           Each surface exists to reduce mental load or make a better decision about
-          what fits. Items marked Dokkit plan need a subscription; everything else is
-          on Free.
+          what fits. Together they give you one clear view of the day and the work around it.
         </p>
       </section>
 
@@ -72,7 +69,6 @@ export default function FeaturesPage() {
             <p className="feature-index mono">{String(i + 1).padStart(2, '0')}</p>
             <h2>
               {f.title}
-              {f.plan ? <span className="feature-plan-tag"> Dokkit plan</span> : null}
             </h2>
             <p>{f.copy}</p>
           </article>

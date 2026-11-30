@@ -20,7 +20,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: { default: 'Dokkit — Know What Fits', template: '%s — Dokkit' },
   description:
-    'Dokkit is a personal thinking tool that observes how you work, remembers what it learns, and adapts when reality changes.',
+    'Dokkit is a day instrument for real work—capture the mess, see what fits Today, and learn from what actually happened.',
   metadataBase: new URL('https://dokkit.space'),
   icons: {
     icon: [{ url: '/icon', type: 'image/png' }],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   openGraph: {
     title: 'Dokkit — Know What Fits',
-    description: 'A personal thinking tool that observes how you work and adapts when reality changes.',
+    description: 'A day instrument that shows what fits—and learns from what actually happened.',
     url: '/',
     siteName: 'Dokkit',
     locale: 'en_NZ',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'Dokkit — Know What Fits',
-    description: 'A personal thinking tool that adapts around the way you work.',
+    description: 'A day instrument for real work—not another list.',
     images: ['/dokkit-mark.png'],
   },
   robots: { index: true, follow: true },
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#f1efe6',
+  themeColor: '#f4f1ea',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

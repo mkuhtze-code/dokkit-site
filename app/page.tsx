@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import DayRailDemo from '@/components/site/DayRailDemo';
+import PeriodBoardDemo from '@/components/site/PeriodBoardDemo';
 import ThinkingDemo from '@/components/site/ThinkingDemo';
 import ReshuffleDemo from '@/components/site/ReshuffleDemo';
 import JobsSnapshot from '@/components/site/JobsSnapshot';
@@ -43,7 +43,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={220}>
             <div className="cta-row">
-              <AppLink>Start free</AppLink>
+              <AppLink>Try Dokkit</AppLink>
               <a href="#how-it-works" className="btn btn-ghost">
                 How it works
               </a>
@@ -53,10 +53,9 @@ export default function Home() {
         <Reveal delay={280}>
           <div className="site-section-wide">
             <div className="demo-card">
-              <DayRailDemo />
+              <PeriodBoardDemo />
               <p className="page-note" style={{ marginTop: '0.75rem', marginBottom: 0 }}>
-                Illustrative—real Today reflects your tasks, work hours, and what Dokkit
-                has learned from you.
+                Illustrative—real Today shows your periods, capacity, and the work that belongs in each part of the day.
               </p>
             </div>
           </div>

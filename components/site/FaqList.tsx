@@ -5,7 +5,7 @@ const questions = [
   ],
   [
     'What is Dokkit?',
-    'A personal thinking tool. You capture work once. Dokkit helps you see capacity, what belongs today, and what can move—then learns from what actually happened. It is not a chatbot, not a scoreboard, and not another system you have to perform for.',
+    'A day instrument for real work. You capture the mess once. Dokkit structures it into Today—periods of the day, capacity, and what can move—then learns from what actually happened. It is not a chatbot, not a scoreboard, and not another system you have to perform for.',
   ],
   [
     'Who is it for?',
@@ -13,11 +13,15 @@ const questions = [
   ],
   [
     'How is this different from a to-do list or calendar?',
-    'A list remembers items. A calendar remembers fixed times. Dokkit sits in the middle: it holds the work and helps you judge what still fits around reality—including travel, jobs, and meetings when you use those parts of the product.',
+    'A list remembers items. A calendar remembers fixed times. Dokkit treats the day as the primary object: periods, load, and the work inside them—including jobs, meetings, and travel when you use those lenses—so you can judge what still fits around reality.',
   ],
   [
     'Does Dokkit use AI?',
-    'Not generative AI chat. There is no assistant to prompt. Dokkit’s engine is deterministic: it uses your history, time available, and patterns in your own work—not an LLM conversation.',
+    'Not generative AI chat. There is no assistant to prompt. Dokkit’s core engine is deterministic: it uses your history, time available, and patterns in your own work. Capture may use light structured assistance where it helps accuracy—never as a chatbot you manage.',
+  ],
+  [
+    'How does capture work?',
+    'You speak or type the day as it comes—errands, commitments, “don’t forget,” and the noise in between. Dokkit turns that into structured work on Today. The aim is speed: get it out of your head without filling forms.',
   ],
   [
     'How does Dokkit learn?',
@@ -32,20 +36,20 @@ const questions = [
     'That is normal. Work that usually moves can carry with a clear reason. Work you typically finish the same day stays protected. Nothing is scored as failure—the plan reshapes.',
   ],
   [
-    'What is Free and what is paid?',
-    'Free includes Today, tasks, Reality Check, and learning—the core of Dokkit. The Dokkit plan (USD $6/month) adds Jobs, Meetings, and Travel for people who need those surfaces. Start without a card. Cancel anytime from Account → Billing.',
+    'What about Jobs, Meetings, and Travel?',
+    'They are lenses on the same day material—not separate products. Jobs group multi-day work; Meetings hold people, place, and follow-ups; Travel keeps routes and stops with the plan. Use them when your work needs them.',
   ],
   [
     'What about calendar sync?',
-    'Calendar connection (Microsoft) is on the roadmap and not fully available yet. Dokkit is designed to sit alongside the calendar you already use; when sync ships, commitments can feed capacity more automatically. Until then, you can still plan the work that moves around fixed time.',
+    'Calendar connection is on the roadmap and not fully available yet. Dokkit is designed to sit alongside the calendar you already use; when sync ships, commitments can feed capacity more automatically. Until then, you can still plan the work that moves around fixed time.',
   ],
   [
     'Does it work on my phone?',
     'Yes. Dokkit runs in the browser and is built for use between sites and jobs. You can install it as a web app where your browser allows.',
   ],
   [
-    'Can I cancel or delete my account?',
-    'Yes. Manage or cancel the subscription under Account → Billing. Deleting your account is intended to cancel active Dokkit subscriptions so you are not charged afterward. See Privacy for how data is handled.',
+    'Can I delete my account?',
+    'Yes. Account deletion is available from the product. See Privacy for how data is handled.',
   ],
 ] as const;
 

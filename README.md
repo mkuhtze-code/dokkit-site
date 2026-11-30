@@ -26,7 +26,6 @@ npm run dev
 | Path | Content |
 |------|---------|
 | `/` | Homepage |
-| `/pricing` | Free vs Dokkit plan (USD $6/month) |
 | `/privacy` | Privacy Policy (NZ + AU / US / CA) |
 | `/terms` | Terms of Service |
 | `/faq` | FAQ |

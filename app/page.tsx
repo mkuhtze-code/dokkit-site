@@ -391,7 +391,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal delay={160}>
-            <AppLink>Start free</AppLink>
+            <AppLink>Try Dokkit</AppLink>
           </Reveal>
         </div>
       </section>

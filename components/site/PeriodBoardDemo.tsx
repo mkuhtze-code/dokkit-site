@@ -86,7 +86,7 @@ export default function PeriodBoardDemo() {
             <h3>{focused.label}</h3>
           </div>
           <span className="period-demo__hero-count">
-            {focused.count} {focused.count === 1 ? 'item' : 'items'}
+            {focused.count} items
           </span>
         </header>
         <ul className="period-demo__rows">

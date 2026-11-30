@@ -38,12 +38,10 @@ const features: {
   {
     title: 'Meetings',
     copy: 'Hold the conversation against the job: people, place, decisions, and follow-ups—without a second system of record.',
-    plan: true,
   },
   {
     title: 'Travel',
     copy: 'Trips, stops, and the work around them stay in one picture when the day is on the road.',
-    plan: true,
   },
   {
     title: 'Patterns',

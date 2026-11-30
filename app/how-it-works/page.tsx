@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { AppLink } from '@/components/site/SiteChrome';
 
 export const metadata: Metadata = {
@@ -15,7 +14,7 @@ const steps = [
   },
   {
     title: 'See what fits today',
-    body: 'Today shows load and remaining time. Untimed work still counts. Fixed commitments stay visible even before calendar sync is complete.',
+    body: 'Today is arranged into Morning, Midday, Afternoon, and Evening. Each period shows the work that belongs there; the focused view brings its load and available capacity into view, while the rest of the day stays visible so you can judge what still fits.',
   },
   {
     title: 'Act, wait, or carry',
@@ -63,11 +62,6 @@ export default function HowItWorksPage() {
       <section className="final-cta compact-cta">
         <h2>Start with the day you have.</h2>
         <AppLink>Try Dokkit</AppLink>
-        <p style={{ marginTop: '1rem' }}>
-          <Link href="/pricing" className="text-link">
-            Free vs Dokkit plan
-          </Link>
-        </p>
       </section>
     </main>
   );

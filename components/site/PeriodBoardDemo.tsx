@@ -9,8 +9,8 @@ const PERIODS = [
     load: 'Busy',
     emphasized: true,
     items: [
-      { title: 'Sort out summer uniforms', meta: '45m' },
-      { title: 'Deliver door to Angela Place', meta: 'Commitment · 9am' },
+      { title: 'Complete proposal for Michael', meta: '45m' },
+      { title: 'Customer collection', meta: 'Commitment · 9am' },
     ],
   },
   {

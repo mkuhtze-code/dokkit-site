@@ -27,8 +27,14 @@ export const PERIODS: { id: PeriodId; label: string; range: string }[] = [
   { id: 'evening', label: 'Evening', range: '18–' },
 ];
 
-/** The working window the demo holds for you: 3h 30m. */
-export const WINDOW_MINUTES = 210;
+/** The day the demo plans into: work stops at 18:00. */
+export const DAY_ENDS_AT = 18 * 60;
+/** The clock the page opens on: 14:30 — a 3h 30m window. */
+export const DEFAULT_FROM = 14 * 60 + 30;
+export const MIN_WINDOW_MINUTES = 30;
+/** The part of the day you can scrub through. */
+export const CLOCK_MIN = 9 * 60;
+export const CLOCK_MAX = DAY_ENDS_AT;
 
 const PERIOD_ORDER: Record<PeriodId, number> = {
   morning: 0,
@@ -76,6 +82,13 @@ export function formatMinutes(total: number) {
   if (!hours) return `${rest}m`;
   if (!rest) return `${hours}h`;
   return `${hours}h ${rest}m`;
+}
+
+export function formatClock(total: number) {
+  const mins = Math.max(0, Math.round(total));
+  const hours = Math.floor(mins / 60);
+  const rest = mins % 60;
+  return `${String(hours).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
 }
 
 function periodFromHour(hour: number): PeriodId {
@@ -157,14 +170,19 @@ type Plan = {
   carrying: DayItem[];
   byPeriod: Record<PeriodId, DayItem[]>;
   used: number;
+  capacity: number;
   percent: number;
+  over: boolean;
 };
 
 type DayContextValue = {
   items: DayItem[];
   isSample: boolean;
+  now: number;
+  capacity: number;
   plan: Plan;
   readout: string;
+  setNow: (minutes: number) => void;
   addText: (text: string) => void;
   removeItem: (id: string) => void;
   reset: () => void;
@@ -172,7 +190,7 @@ type DayContextValue = {
 
 const DayContext = createContext<DayContextValue | null>(null);
 
-function buildPlan(items: DayItem[]): Plan {
+function buildPlan(items: DayItem[], capacity: number): Plan {
   const sorted = [...items].sort(
     (a, b) =>
       PERIOD_ORDER[a.period] - PERIOD_ORDER[b.period] || Number(Boolean(b.fixed)) - Number(Boolean(a.fixed))
@@ -184,7 +202,7 @@ function buildPlan(items: DayItem[]): Plan {
 
   for (const item of sorted) {
     // Commitments stay where they are; flexible work moves when the day is full.
-    if (item.fixed || used + item.mins <= WINDOW_MINUTES) {
+    if (item.fixed || used + item.mins <= capacity) {
       placed.push(item);
       used += item.mins;
     } else {
@@ -205,29 +223,40 @@ function buildPlan(items: DayItem[]): Plan {
     carrying,
     byPeriod,
     used,
-    percent: Math.round((used / WINDOW_MINUTES) * 100),
+    capacity,
+    percent: Math.round((used / capacity) * 100),
+    over: used > capacity,
   };
 }
 
 function readDay(items: DayItem[], plan: Plan, isSample: boolean) {
+  const left = formatMinutes(plan.capacity);
+  const carried = plan.carrying.reduce((total, item) => total + item.mins, 0);
+
   if (isSample) {
-    return `A sample day — ${formatMinutes(plan.used)} of a ${formatMinutes(
-      WINDOW_MINUTES
-    )} window. Type yours in and it replaces this.`;
+    if (carried) {
+      return `A sample day — ${left} left, ${formatMinutes(plan.used)} booked; ${formatMinutes(
+        carried
+      )} carries forward. Drag the day or type yours in.`;
+    }
+    return `A sample day — ${formatMinutes(plan.used)} of the ${left} left. Drag the day or type yours in.`;
   }
   if (!items.length) {
     return 'Nothing in yet. Tell me the day as it comes — commas are fine.';
   }
   if (plan.carrying.length) {
-    const first = plan.carrying[0];
-    const excess = plan.carrying.reduce((total, item) => total + item.mins, 0);
     return `${formatMinutes(plan.used)} booked, ${formatMinutes(
-      excess
-    )} more than the day holds. ${first.title} can wait until tomorrow.`;
+      carried
+    )} over what's left. ${plan.carrying[0].title} can wait until tomorrow.`;
   }
-  const spare = WINDOW_MINUTES - plan.used;
+  if (plan.over) {
+    return `${formatMinutes(plan.used)} booked, ${formatMinutes(
+      plan.used - plan.capacity
+    )} more than the ${left} left. Fixed commitments stay; the rest can wait.`;
+  }
+  const spare = plan.capacity - plan.used;
   if (spare <= 20) {
-    return `That's the whole window — ${formatMinutes(
+    return `That's the whole day — ${formatMinutes(
       plan.used
     )} booked, nothing spare. Nothing dropped, either.`;
   }
@@ -242,9 +271,15 @@ function readDay(items: DayItem[], plan: Plan, isSample: boolean) {
 export default function DayProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<DayItem[]>(SAMPLE_ITEMS);
   const [isSample, setIsSample] = useState(true);
+  const [now, setNowMinutes] = useState(DEFAULT_FROM);
 
-  const plan = useMemo(() => buildPlan(items), [items]);
+  const capacity = Math.max(MIN_WINDOW_MINUTES, DAY_ENDS_AT - now);
+  const plan = useMemo(() => buildPlan(items, capacity), [items, capacity]);
   const readout = useMemo(() => readDay(items, plan, isSample), [items, plan, isSample]);
+
+  const setNow = useCallback((minutes: number) => {
+    setNowMinutes(Math.min(CLOCK_MAX, Math.max(CLOCK_MIN, Math.round(minutes))));
+  }, []);
 
   const addText = useCallback(
     (text: string) => {
@@ -293,8 +328,19 @@ export default function DayProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ items, isSample, plan, readout, addText, removeItem, reset }),
-    [items, isSample, plan, readout, addText, removeItem, reset]
+    () => ({
+      items,
+      isSample,
+      now,
+      capacity,
+      plan,
+      readout,
+      setNow,
+      addText,
+      removeItem,
+      reset,
+    }),
+    [items, isSample, now, capacity, plan, readout, setNow, addText, removeItem, reset]
   );
 
   return <DayContext.Provider value={value}>{children}</DayContext.Provider>;

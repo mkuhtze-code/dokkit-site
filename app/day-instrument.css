@@ -1,0 +1,172 @@
+
+/* ------------------------------------------------------------------
+   The day as an instrument
+   Time is draggable in the console, the page has a reading instrument,
+   and work visibly moves when the day tightens.
+   ------------------------------------------------------------------ */
+
+.moment { scroll-margin-top: 96px; }
+
+/* Move the day ------------------------------------------------------ */
+.console-clock { display: grid; gap: 0.45rem; padding-top: var(--space-4); border-top: 1px dashed var(--line); }
+.console-clock-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.console-clock .console-label { margin-bottom: 0; }
+.console-clock-value { color: var(--ink-soft); font-size: 10px; letter-spacing: 0.04em; }
+.console-clock-track { position: relative; height: 22px; }
+.console-clock-track::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 99px;
+  background: var(--line);
+  content: "";
+}
+.console-clock-fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 99px;
+  background: var(--steel);
+  transition: width 160ms var(--ease);
+}
+.console-clock input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.console-clock input[type="range"]:focus-visible { outline: 3px solid var(--signature); outline-offset: 4px; border-radius: 99px; }
+.console-clock input[type="range"]::-webkit-slider-runnable-track { height: 22px; background: transparent; }
+.console-clock input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 2px solid var(--steel);
+  border-radius: 50%;
+  background: var(--paper-raised);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--steel) 14%, transparent);
+  cursor: ew-resize;
+  transition: transform 180ms var(--spring);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.console-clock input[type="range"]:hover::-webkit-slider-thumb,
+.console-clock input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.14); }
+.console-clock input[type="range"]::-moz-range-track { height: 2px; border-radius: 99px; background: transparent; }
+.console-clock input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--steel);
+  border-radius: 50%;
+  background: var(--paper-raised);
+  cursor: ew-resize;
+}
+.console-clock-ticks { display: flex; justify-content: space-between; color: var(--ink-faint); font-size: 9px; letter-spacing: 0.04em; }
+.console-meta .mono.is-over { color: var(--hazard); }
+
+/* Newly placed work flashes once */
+.console-items li.is-flash { animation: console-row 320ms var(--ease) backwards, row-flash 800ms var(--ease) 120ms; }
+@keyframes row-flash {
+  0% { background: var(--steel-wash); box-shadow: -2px 0 0 var(--steel); }
+  100% { background: var(--paper); box-shadow: -2px 0 0 transparent; }
+}
+
+/* The clock in the console header ---------------------------------- */
+.console-head-time { margin-left: 0.15rem; color: var(--ink-faint); font-size: 9px; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+.console-head-title .console-sample-tag { margin-left: 0.25rem; }
+
+/* The day instrument ------------------------------------------------ */
+.day-hud { display: none; }
+@media (min-width: 1240px) {
+  .day-hud {
+    position: fixed;
+    top: 50%;
+    right: 22px;
+    z-index: 40;
+    display: block;
+    width: 116px;
+    transform: translateY(-50%);
+  }
+  .day-hud-readout { display: grid; gap: 0.2rem; justify-items: end; margin-bottom: 1.1rem; text-align: right; }
+  .day-hud-now { color: var(--steel); font-size: 11px; letter-spacing: 0.1em; }
+  .day-hud-where {
+    max-width: 116px;
+    color: var(--ink-faint);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+  .day-hud-rail { position: relative; height: 300px; margin-right: 44px; }
+  .day-hud-rail::before { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); content: ""; }
+  .day-hud-fill { position: absolute; top: 0; left: 0; width: 1px; height: calc(var(--hud-fill, 0) * 100%); background: var(--steel); }
+  .day-hud-tick {
+    position: absolute;
+    left: -6px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: var(--ink-faint);
+    font: inherit;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 160ms var(--ease), transform 160ms var(--spring);
+  }
+  .day-hud-tick:active { transform: translateY(-50%) scale(0.94); }
+  .day-hud-dot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    margin-left: 3px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition: background 200ms var(--ease), transform 260ms var(--spring);
+  }
+  .day-hud-time { font-size: 10px; letter-spacing: 0.08em; }
+  .day-hud-tick.is-active,
+  .day-hud-tick:hover,
+  .day-hud-tick:focus-visible { color: var(--ink); }
+  .day-hud-tick.is-active .day-hud-dot { background: var(--steel); transform: scale(1.6); }
+  .day-hud-tick:hover .day-hud-dot { background: var(--steel); }
+}
+
+/* Bigger, later scroll reveals ------------------------------------- */
+.moment-time { transition: color 300ms var(--ease), transform 300ms var(--ease); }
+.moment.is-current .moment-time { transform: translateX(2px); }
+.moment.is-current .moment-body::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--steel) 12%, transparent); }
+
+@keyframes moment-title {
+  from { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 105% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 -2% -20% -2%); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .moment-body > h2 {
+      animation: moment-title 760ms var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 34%;
+    }
+    .moment-body > *:not(.tilt):not(h2) { animation-range: entry 6% cover 26%; }
+  }
+}
+
+/* The instrument's clock moves between moments --------------------- */
+@keyframes hud-label {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+.day-hud-where { animation: hud-label 260ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .day-hud-where { animation: none; } }

@@ -1,0 +1,389 @@
+/* ------------------------------------------------------------------
+   Masthead: the day is already running
+   A full-bleed cover that puts the live day in front of the visitor,
+   then a slim bar that docks once the cover has handed you in.
+   Scale and geometry only: no new colours, no decoration.
+   ------------------------------------------------------------------ */
+
+.site-masthead {
+  position: relative;
+  z-index: 60;
+  border-bottom: 1px solid rgba(125, 140, 148, 0.2);
+  background: var(--paper);
+}
+
+.masthead-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.masthead-brand .dokkit-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.masthead-nav {
+  gap: clamp(1rem, 2.2vw, 1.9rem);
+  margin-left: auto;
+}
+
+.masthead-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.masthead-nav-index {
+  color: var(--ink-faint);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.masthead-nav a:hover .masthead-nav-index,
+.masthead-nav a[aria-current="page"] .masthead-nav-index {
+  color: var(--steel);
+}
+
+.masthead-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: clamp(1rem, 2.4vw, 2rem);
+}
+
+.masthead-now {
+  color: var(--ink-soft);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.masthead-signin {
+  min-height: 36px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.masthead-cta {
+  min-height: 38px;
+  padding: 0.55rem 1.1rem;
+}
+
+/* The cover --------------------------------------------------------- */
+.masthead-launch-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 2.8vw, 2.4rem) clamp(1rem, 3vw, 2rem) clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.masthead-lede {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.masthead-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-label), var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.masthead-kicker::before {
+  width: 18px;
+  height: 1px;
+  background: var(--steel);
+  content: "";
+}
+
+.masthead-statement {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3.6rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.masthead-face {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+}
+
+.masthead-clock {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+}
+
+.masthead-clock-h,
+.masthead-clock-m {
+  display: inline-block;
+  width: 2ch;
+  font-size: clamp(4rem, 11.5vw, 9.5rem);
+}
+
+.masthead-clock-sep {
+  color: var(--ink-faint);
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  transform: translateY(-0.08em);
+}
+
+.masthead-clock-s {
+  align-self: flex-end;
+  margin-left: 0.28em;
+  color: var(--ink-faint);
+  font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.04em;
+}
+
+.masthead-date {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* The whole day across the edge ------------------------------------ */
+.masthead-day {
+  position: relative;
+  height: 30px;
+  margin: 0;
+}
+
+.masthead-day-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 6px;
+  background: var(--line-strong);
+}
+
+.masthead-day-tick.is-major {
+  height: 10px;
+}
+
+.masthead-day-label {
+  position: absolute;
+  bottom: 12px;
+  color: var(--ink-faint);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  transform: translateX(-50%);
+}
+
+.masthead-day-label.is-first {
+  transform: none;
+}
+
+.masthead-day-label.is-last {
+  transform: translateX(-100%);
+}
+
+.masthead-day-now {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--day-ratio, 0) * 100%);
+  width: 2px;
+  height: 22px;
+  background: var(--steel);
+}
+
+.masthead-day-now::before {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--steel);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--steel) 12%, transparent);
+  content: "";
+  transform: translateX(-50%);
+  animation: masthead-dot 2.6s var(--ease) infinite;
+}
+
+@keyframes masthead-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--steel) 14%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* The bar that takes over ------------------------------------------ */
+.masthead-dock {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+  border-bottom: 1px solid rgba(125, 140, 148, 0.22);
+  background: rgba(var(--paper-rgb), 0.82);
+  box-shadow: 0 8px 26px rgba(26, 41, 51, 0.05);
+  backdrop-filter: blur(20px) saturate(130%);
+  transform: translateY(-104%);
+  visibility: hidden;
+  transition: transform 420ms var(--ease), visibility 0s linear 420ms;
+}
+
+.masthead-dock.is-docked {
+  visibility: visible;
+  transform: none;
+  transition: transform 420ms var(--ease), visibility 0s linear 0s;
+}
+
+.masthead-dock .masthead-bar {
+  min-height: 58px;
+}
+
+.masthead-dock .masthead-brand {
+  gap: 0.5rem;
+  font-size: 1.02rem;
+}
+
+.masthead-dock .masthead-brand .dokkit-mark {
+  width: 21px;
+  height: 21px;
+}
+
+.masthead-dock .masthead-nav {
+  font-size: var(--text-xs);
+}
+
+.masthead-dock .masthead-nav-index {
+  display: none;
+}
+
+.masthead-dock .masthead-now {
+  opacity: 1;
+}
+
+.masthead-dock .masthead-signin,
+.masthead-dock .masthead-cta {
+  min-height: 34px;
+  padding: 0.45rem 0.95rem;
+  font-size: var(--text-xs);
+}
+
+/* The day instrument waits for the cover to clear ------------------- */
+.day-hud-readout {
+  transition: opacity 320ms var(--ease);
+}
+
+.day-hud.is-held .day-hud-readout {
+  opacity: 0;
+}
+
+/* Arrival ---------------------------------------------------------- */
+@keyframes masthead-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes masthead-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-masthead.is-cover .masthead-kicker {
+    animation: masthead-in 620ms var(--ease) 520ms both;
+  }
+  .site-masthead.is-cover .masthead-statement {
+    animation: masthead-in 760ms var(--ease) 600ms both;
+  }
+  .site-masthead.is-cover .masthead-face {
+    animation: masthead-in 820ms var(--ease) 640ms both;
+  }
+  .site-masthead.is-cover .masthead-day-tick,
+  .site-masthead.is-cover .masthead-day-label {
+    animation: masthead-fade 620ms var(--ease) 780ms both;
+  }
+  .site-masthead.is-cover .masthead-day-now {
+    animation: masthead-fade 620ms var(--ease) 900ms both;
+  }
+}
+
+/* Small screens ----------------------------------------------------- */
+@media (max-width: 760px) {
+  .masthead-launch-inner {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .masthead-face {
+    justify-items: start;
+  }
+  .masthead-statement {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+  }
+  .masthead-clock-h,
+  .masthead-clock-m {
+    font-size: clamp(3.6rem, 17vw, 5.2rem);
+  }
+  .masthead-clock-sep {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
+
+@media (max-width: 620px) {
+  .masthead-signin {
+    display: none;
+  }
+  .masthead-nav-index {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-dock,
+  .day-hud-readout {
+    transition: none;
+  }
+  .masthead-day-now::before {
+    animation: none;
+  }
+}

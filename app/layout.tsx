@@ -49,7 +49,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#f4f1ea',
+  themeColor: '#f1efe6',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

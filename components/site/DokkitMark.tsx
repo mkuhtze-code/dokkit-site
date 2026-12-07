@@ -14,7 +14,6 @@ export default function DokkitMark({ decorative = false, className = '' }: Dokki
       className={`dokkit-mark ${className}`}
       width={64}
       height={64}
-      style={{ width: 'auto', height: 'auto', maxWidth: '100%' }}
     />
   );
 }

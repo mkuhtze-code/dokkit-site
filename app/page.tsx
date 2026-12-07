@@ -11,6 +11,10 @@ import TravelSnapshot from '@/components/site/TravelSnapshot';
 import PatternsSnapshot from '@/components/site/PatternsSnapshot';
 import FaqList from '@/components/site/FaqList';
 import DokkitMark from '@/components/site/DokkitMark';
+import DayBoot from '@/components/site/DayBoot';
+import DaySpineProgress from '@/components/site/DaySpineProgress';
+import Magnetic from '@/components/site/Magnetic';
+import Tilt from '@/components/site/Tilt';
 import { AppLink } from '@/components/site/SiteChrome';
 import './landing.css';
 
@@ -44,11 +48,19 @@ function Moment({
 export default function Home() {
   return (
     <DayProvider>
+      <DayBoot />
       <main className="day-page">
         <section className="day-hero">
           <div className="day-hero-inner">
             <p className="eyebrow">A thinking tool for real work</p>
-            <h1>What&apos;s on today?</h1>
+            <h1>
+              <span className="hero-line">
+                <span>What&apos;s on</span>
+              </span>{' '}
+              <span className="hero-line">
+                <span>today?</span>
+              </span>
+            </h1>
             <p className="section-lead">
               You don&apos;t need to do more. You need to know what fits. Put the day in the
               way it sounds in your head—Dokkit holds it, and tells you what still fits.
@@ -61,6 +73,7 @@ export default function Home() {
         </section>
 
         <div className="day-spine">
+          <DaySpineProgress />
           <Moment time="07:30">
             <p className="eyebrow">The problem</p>
             <h2>
@@ -84,11 +97,13 @@ export default function Home() {
               forward the work that usually moves, and leaving same-day anchors where they
               belong.
             </p>
-            <div className="demo-card">
+            <Tilt className="demo-card">
               <ReshuffleDemo />
-            </div>
+            </Tilt>
             <div className="moment-cta">
-              <AppLink>Try Dokkit</AppLink>
+              <Magnetic>
+                <AppLink>Try Dokkit</AppLink>
+              </Magnetic>
             </div>
           </Moment>
 
@@ -116,9 +131,9 @@ export default function Home() {
               things tend to take, what gets carried forward, and the patterns that emerge
               in the way you work—even when you didn&apos;t put a time on every task.
             </p>
-            <div className="demo-card">
+            <Tilt className="demo-card">
               <ThinkingDemo />
-            </div>
+            </Tilt>
           </Moment>
 
           <Moment id="lenses" time="15:05">
@@ -127,7 +142,7 @@ export default function Home() {
               Four views over the same day. Not four products to maintain.
             </p>
             <div className="lens-grid">
-              <article className="lens-card">
+              <Tilt tag="article" className="lens-card">
                 <h3>Work doesn&apos;t arrive in neat little boxes.</h3>
                 <p>
                   A job is a lens over the same tasks you already have—what&apos;s open,
@@ -135,8 +150,8 @@ export default function Home() {
                   into a project-management exercise.
                 </p>
                 <JobsSnapshot />
-              </article>
-              <article className="lens-card">
+              </Tilt>
+              <Tilt tag="article" className="lens-card">
                 <h3>The conversation stays with the work.</h3>
                 <p>
                   A meeting is time with people—often about a job, often at a place.
@@ -144,8 +159,8 @@ export default function Home() {
                   another system of record.
                 </p>
                 <MeetingsSnapshot />
-              </article>
-              <article className="lens-card">
+              </Tilt>
+              <Tilt tag="article" className="lens-card">
                 <h3>The same tool follows you when the day changes shape.</h3>
                 <p>
                   When you are on the road, tasks, locations, routes and plans still belong
@@ -153,8 +168,8 @@ export default function Home() {
                   not mean starting your thinking again.
                 </p>
                 <TravelSnapshot />
-              </article>
-              <article className="lens-card">
+              </Tilt>
+              <Tilt tag="article" className="lens-card">
                 <h3>A clearer picture of how you work.</h3>
                 <p>
                   Not a report card. Quiet signals—what tends to carry, how estimates land,
@@ -162,7 +177,7 @@ export default function Home() {
                   work.
                 </p>
                 <PatternsSnapshot />
-              </article>
+              </Tilt>
             </div>
           </Moment>
 
@@ -180,13 +195,13 @@ export default function Home() {
                   around what is fixed.
                 </p>
               </div>
-              <div className="quiet-card">
+              <Tilt className="quiet-card">
                 <span className="mono">09:30</span>
                 <strong>Site visit</strong>
                 <span className="mono">11:15</span>
                 <strong>Client call</strong>
                 <p>The work around fixed time—not a second calendar to maintain.</p>
-              </div>
+              </Tilt>
             </div>
           </Moment>
 

@@ -54,7 +54,7 @@
 .console-period-range { color: var(--ink-faint); font-size: 10px; letter-spacing: 0.06em; }
 .console-period-count { color: var(--ink-faint); font-size: 10px; text-align: right; }
 .console-items { display: grid; gap: 0.3rem; margin: 0.45rem 0 0; padding: 0; list-style: none; }
-.console-items li { display: flex; align-items: center; gap: var(--space-2); padding: 0.32rem 0.5rem; border-radius: var(--radius-sm); background: var(--paper); animation: console-row 300ms var(--ease) both; }
+.console-items li { display: flex; align-items: center; gap: var(--space-2); padding: 0.32rem 0.5rem; border-radius: var(--radius-sm); background: var(--paper); animation: console-row 300ms var(--ease) backwards; }
 @keyframes console-row { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .console-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--steel); }
 .console-dot.is-fixed { background: transparent; border: 1.5px solid var(--steel); }
@@ -104,9 +104,6 @@
 .lens-card .patterns-row-confidence { width: auto; margin-left: auto; }
 .lens-card .travel-stop { flex-wrap: wrap; }
 .lens-card .travel-stop-travel { width: 100%; padding-left: 0; text-align: left; }
-@media (hover: hover) and (pointer: fine) {
-  .lens-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-}
 
 /* Closing ----------------------------------------------------------- */
 .day-close { margin-top: var(--space-12); padding: var(--space-24) var(--space-6); border-top: 1px solid var(--line); text-align: center; }
@@ -138,7 +135,7 @@
   .moment-body { padding-left: 0; }
   .moment-body::before { display: none; }
   .console-pane, .console-board, .console-head { padding-right: var(--space-4); padding-left: var(--space-4); }
-  .console-meta span:first-child { display: none; }
+  .console-meta > span:first-child { display: none; }
   .console-field { padding-left: var(--space-3); }
   .console-submit { padding: 0.55rem 0.8rem; }
 }
@@ -146,4 +143,252 @@
   .console-items li, .console-carry, .console-live-dot { animation: none; }
   .console-meter span, .console-chip, .lens-card, .console-submit { transition: none; }
   .lens-card:hover { transform: none; }
+}
+
+/* ------------------------------------------------------------------
+   Alive
+   The day loads, the spine advances as you read it, and paper leans
+   towards the pointer. Motion only: no new colours, no decoration.
+   ------------------------------------------------------------------ */
+
+html { scroll-padding-top: 88px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* The day opening --------------------------------------------------- */
+.day-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  pointer-events: none;
+  animation: boot-lift 1000ms cubic-bezier(0.7, 0, 0.25, 1) 140ms both;
+}
+.day-boot-inner { display: grid; width: min(340px, 78vw); gap: var(--space-4); }
+.day-boot-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-label), var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.day-boot-brand .dokkit-mark { width: 18px; height: 18px; }
+.day-boot-brand span { margin-left: auto; color: var(--ink-faint); font-size: 9px; letter-spacing: 0.14em; }
+.day-boot-lines { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.day-boot-lines li {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  opacity: 0;
+  animation: boot-line 300ms var(--ease) both;
+}
+.day-boot-time { color: var(--ink-faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+.day-boot-rule { position: relative; height: 1px; margin: var(--space-1) 0; overflow: hidden; background: var(--line); }
+.day-boot-rule span {
+  position: absolute;
+  inset: 0;
+  background: var(--steel);
+  transform-origin: left center;
+  animation: boot-rule 700ms cubic-bezier(0.65, 0, 0.35, 1) 260ms both;
+}
+.day-boot-note {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: boot-line 280ms var(--ease) 640ms both;
+}
+@keyframes boot-line { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes boot-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes boot-lift {
+  0%, 58% { transform: translateY(0); }
+  100% { transform: translateY(-101%); }
+}
+
+/* The hero arrives while the curtain lifts -------------------------- */
+.day-hero .eyebrow,
+.day-hero .section-lead,
+.day-hero .console,
+.hero-jump { animation: rise-in 620ms var(--ease) both; }
+.day-hero .eyebrow { animation-delay: 600ms; }
+.day-hero .section-lead { animation-delay: 700ms; }
+.day-hero .console { animation-delay: 800ms; }
+.hero-jump { animation-delay: 1150ms; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.day-hero h1 { display: grid; align-content: start; }
+.hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.hero-line > span { display: block; transform: translateY(108%); animation: hero-line 880ms var(--spring) 600ms both; }
+.hero-line:nth-child(2) > span { animation-delay: 680ms; }
+@keyframes hero-line { from { transform: translateY(108%); } to { transform: translateY(0); } }
+
+.hero-jump a { transition: color 160ms var(--ease), transform 160ms var(--ease); }
+.hero-jump a:active { transform: translateX(3px); }
+
+/* The console answers the pointer ---------------------------------- */
+.console-items li { transition: background 200ms var(--ease), box-shadow 200ms var(--ease), transform 220ms var(--ease); }
+.console-remove { transition: opacity 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--spring); }
+.console-readout p { animation: readout-in 300ms var(--ease) both; }
+@keyframes readout-in { from { opacity: 0.25; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .console-items li:hover { transform: translateX(2px); background: var(--paper-raised); box-shadow: -2px 0 0 var(--steel); }
+  .console-remove:hover { transform: scale(1.15); }
+}
+
+/* The spine advances with you -------------------------------------- */
+.day-progress { display: none; }
+.moment-time, .moment-body::before { transition: color 300ms var(--ease), border-color 300ms var(--ease), background 300ms var(--ease); }
+.moment.is-current .moment-time { color: var(--steel); }
+.moment.is-current .moment-body::before { border-color: var(--steel); background: var(--steel); }
+@media (min-width: 860px) {
+  .day-progress {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--space-6) + 78px);
+    z-index: 1;
+    display: block;
+    width: 1px;
+    pointer-events: none;
+  }
+  .day-progress-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--steel);
+    transform: scaleY(var(--day-fill, 0));
+    transform-origin: top center;
+  }
+  .day-progress-now {
+    position: absolute;
+    top: calc(var(--day-fill, 0) * 100%);
+    left: 0.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--steel);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--steel) 12%, transparent);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Content wakes as it is read -------------------------------------- */
+@keyframes moment-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .moment-body > *:not(.tilt) {
+      animation: moment-in 620ms var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 24%;
+    }
+    .day-close h2,
+    .day-close p {
+      animation: moment-in 640ms var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 38%;
+    }
+  }
+}
+
+/* Paper leans towards the pointer ---------------------------------- */
+.tilt {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 480ms var(--ease), border-color 240ms var(--ease), box-shadow 320ms var(--ease);
+}
+.tilt::after {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  left: 1px;
+  height: 2px;
+  border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+  background: var(--steel);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: var(--sweep-origin, 0%) 50%;
+  transition: transform 380ms var(--ease);
+  pointer-events: none;
+}
+.tilt.is-lit::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .tilt.is-lit { border-color: var(--line-strong); }
+}
+
+/* Calls to action pull towards the pointer ------------------------- */
+.magnetic {
+  display: inline-flex;
+  transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+  transition: transform 260ms var(--ease);
+  will-change: transform;
+}
+.text-link, .hero-jump a { transition: color 160ms var(--ease), transform 160ms var(--ease); }
+.text-link:active { transform: translateX(2px); }
+
+/* Steps, reframes, fixed time, questions --------------------------- */
+.steps-list li { position: relative; align-items: baseline; transition: color 220ms var(--ease), transform 260ms var(--ease); }
+.steps-list li::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--steel);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease);
+}
+.steps-list li span { transition: color 220ms var(--ease); }
+.reframe-row { transition: background 220ms var(--ease); }
+.quiet-card span, .quiet-card strong { transition: transform 260ms var(--ease), color 220ms var(--ease); }
+.quiet-card > :nth-child(2) { transition-delay: 30ms; }
+.quiet-card > :nth-child(3) { transition-delay: 60ms; }
+.quiet-card > :nth-child(4) { transition-delay: 90ms; }
+@media (hover: hover) and (pointer: fine) {
+  .steps-list li:hover { color: var(--ink); transform: translateX(3px); }
+  .steps-list li:hover span { color: var(--steel); }
+  .steps-list li:hover::after { transform: scaleX(1); }
+  .reframe-row:hover { background: color-mix(in srgb, var(--steel-wash) 42%, transparent); }
+  .quiet-card:hover span { color: var(--steel); }
+  .quiet-card:hover span, .quiet-card:hover strong { transform: translateX(3px); }
+}
+
+.faq-list summary { transition: color 160ms var(--ease), padding-left 240ms var(--ease); }
+.faq-list summary::after { transition: transform 240ms var(--spring); }
+.faq-list summary:hover { padding-left: 1.35rem; }
+.faq-list details[open] summary::after { transform: translateY(-50%) scale(1.18); }
+.faq-list details[open] p { animation: faq-in 280ms var(--ease) both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Reduced motion: keep the page, drop the theatre ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .day-boot { display: none; }
+  .day-hero .eyebrow,
+  .day-hero .section-lead,
+  .day-hero .console,
+  .hero-jump,
+  .hero-line > span,
+  .console-items li,
+  .console-readout p,
+  .day-boot-lines li,
+  .day-boot-note,
+  .day-boot-rule span,
+  .faq-list details[open] p { animation: none; }
+  .hero-line > span { transform: none; }
+  .tilt { transform: none; transition: none; }
+  .tilt::after { display: none; }
+  .magnetic { transform: none; transition: none; }
+  .day-progress-now { display: none; }
+  .moment-time, .moment-body::before, .steps-list li, .steps-list li::after, .quiet-card span, .quiet-card strong { transition: none; }
 }

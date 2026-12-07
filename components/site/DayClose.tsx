@@ -2,6 +2,7 @@
 
 import { AppLink } from './SiteChrome';
 import DokkitMark from './DokkitMark';
+import Magnetic from './Magnetic';
 import { WINDOW_MINUTES, formatMinutes, useDay } from './DayContext';
 
 export default function DayClose() {
@@ -40,7 +41,9 @@ export default function DayClose() {
             </p>
           </>
         )}
-        <AppLink>Try Dokkit</AppLink>
+        <Magnetic>
+          <AppLink>Try Dokkit</AppLink>
+        </Magnetic>
       </div>
     </section>
   );

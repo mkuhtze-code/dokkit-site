@@ -13,10 +13,12 @@ import FaqList from '@/components/site/FaqList';
 import DokkitMark from '@/components/site/DokkitMark';
 import DayBoot from '@/components/site/DayBoot';
 import DaySpineProgress from '@/components/site/DaySpineProgress';
+import DayHud from '@/components/site/DayHud';
 import Magnetic from '@/components/site/Magnetic';
 import Tilt from '@/components/site/Tilt';
 import { AppLink } from '@/components/site/SiteChrome';
 import './landing.css';
+import './day-instrument.css';
 
 const steps = [
   'Get the work out of your head.',
@@ -50,6 +52,7 @@ export default function Home() {
     <DayProvider>
       <DayBoot />
       <main className="day-page">
+        <DayHud />
         <section className="day-hero">
           <div className="day-hero-inner">
             <p className="eyebrow">A thinking tool for real work</p>

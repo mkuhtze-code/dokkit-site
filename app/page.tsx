@@ -26,7 +26,6 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow">A thinking tool for real work</p>
           </Reveal>
-          <DokkitMark decorative className="hero-mark" />
           <Reveal delay={80}>
             <h1>
               You don&apos;t need to do more.
@@ -162,22 +161,22 @@ export default function Home() {
             <div className="reframe-list">
               <div className="reframe-row">
                 <span className="reframe-old">Overdue</span>
-                <span aria-hidden="true">→</span>
+                <span className="reframe-arrow" aria-hidden="true">→</span>
                 <span className="reframe-new">Carrying forward</span>
               </div>
               <div className="reframe-row">
                 <span className="reframe-old">Inbox</span>
-                <span aria-hidden="true">→</span>
+                <span className="reframe-arrow" aria-hidden="true">→</span>
                 <span className="reframe-new">Capture</span>
               </div>
               <div className="reframe-row">
                 <span className="reframe-old">Failure</span>
-                <span aria-hidden="true">→</span>
+                <span className="reframe-arrow" aria-hidden="true">→</span>
                 <span className="reframe-new">Information</span>
               </div>
               <div className="reframe-row">
                 <span className="reframe-old">Rigid plan</span>
-                <span aria-hidden="true">→</span>
+                <span className="reframe-arrow" aria-hidden="true">→</span>
                 <span className="reframe-new">Living plan</span>
               </div>
             </div>

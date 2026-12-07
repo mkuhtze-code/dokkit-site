@@ -3,12 +3,12 @@
 import { AppLink } from './SiteChrome';
 import DokkitMark from './DokkitMark';
 import Magnetic from './Magnetic';
-import { WINDOW_MINUTES, formatMinutes, useDay } from './DayContext';
+import { formatMinutes, useDay } from './DayContext';
 
 export default function DayClose() {
   const { items, plan, isSample } = useDay();
   const personal = !isSample && items.length > 0;
-  const spare = Math.max(0, WINDOW_MINUTES - plan.used);
+  const spare = Math.max(0, plan.capacity - plan.used);
 
   return (
     <section className="day-close">

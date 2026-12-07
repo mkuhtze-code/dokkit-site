@@ -1,13 +1,6 @@
 import Link from 'next/link';
 import DokkitMark from './DokkitMark';
 
-const links = [
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/features', label: 'Features' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQ' },
-];
-
 export function AppLink({
   children,
   className = 'btn btn-steel',
@@ -16,38 +9,6 @@ export function AppLink({
     <Link href="/app" className={className}>
       {children}
     </Link>
-  );
-}
-
-export function SiteHeader() {
-  return (
-    <header className="site-header">
-      <Link href="/" className="site-brand" aria-label="Dokkit home">
-        <DokkitMark />
-        <span>Dokkit</span>
-      </Link>
-      <nav className="site-nav" aria-label="Primary navigation">
-        <div className="site-nav-links">
-          {links.map((link) => (
-            <Link href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-        <AppLink className="btn btn-steel site-sign-in">Sign in</AppLink>
-      </nav>
-      <details className="site-menu">
-        <summary aria-label="Open navigation">Menu</summary>
-        <nav aria-label="Mobile navigation">
-          {links.map((link) => (
-            <Link href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <AppLink>Try Dokkit</AppLink>
-        </nav>
-      </details>
-    </header>
   );
 }
 

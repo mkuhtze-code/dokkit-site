@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import DokkitMark from './DokkitMark';
 import { PERIODS, WINDOW_MINUTES, formatMinutes, useDay } from './DayContext';
 
@@ -16,6 +16,11 @@ export default function DayConsole() {
   const { items, isSample, plan, readout, addText, removeItem, reset } = useDay();
   const [draft, setDraft] = useState('');
   const over = plan.used > WINDOW_MINUTES;
+
+  // Rows that were on the day when it opened land one by one; rows you add
+  // afterwards arrive immediately.
+  const bootIds = useRef<Set<string>>(new Set());
+  if (bootIds.current.size === 0) items.forEach((item) => bootIds.current.add(item.id));
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -113,26 +118,38 @@ export default function DayConsole() {
                 </div>
                 {periodItems.length > 0 && (
                   <ul className="console-items">
-                    {periodItems.map((item) => (
-                      <li key={item.id}>
-                        <span
-                          className={`console-dot${item.fixed ? ' is-fixed' : ''}`}
-                          aria-hidden="true"
-                        />
-                        <span className="console-item-title">{item.title}</span>
-                        <span className="console-item-mins mono">
-                          {item.fixedLabel ?? formatMinutes(item.mins)}
-                        </span>
-                        <button
-                          type="button"
-                          className="console-remove"
-                          onClick={() => removeItem(item.id)}
-                          aria-label={`Remove ${item.title}`}
+                    {periodItems.map((item) => {
+                      const bootIndex = bootIds.current.has(item.id)
+                        ? items.findIndex((entry) => entry.id === item.id)
+                        : -1;
+                      return (
+                        <li
+                          key={item.id}
+                          style={
+                            bootIndex >= 0
+                              ? { animationDelay: `${900 + bootIndex * 120}ms` }
+                              : undefined
+                          }
                         >
-                          ×
-                        </button>
-                      </li>
-                    ))}
+                          <span
+                            className={`console-dot${item.fixed ? ' is-fixed' : ''}`}
+                            aria-hidden="true"
+                          />
+                          <span className="console-item-title">{item.title}</span>
+                          <span className="console-item-mins mono">
+                            {item.fixedLabel ?? formatMinutes(item.mins)}
+                          </span>
+                          <button
+                            type="button"
+                            className="console-remove"
+                            onClick={() => removeItem(item.id)}
+                            aria-label={`Remove ${item.title}`}
+                          >
+                            ×
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>
@@ -157,7 +174,7 @@ export default function DayConsole() {
 
       <div className="console-readout" aria-live="polite">
         <DokkitMark decorative />
-        <p>{readout}</p>
+        <p key={readout}>{readout}</p>
       </div>
     </section>
   );

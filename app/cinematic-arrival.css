@@ -1119,3 +1119,9 @@ body.day-film { overflow: hidden; }
   .day-arrival-film .film-stage-next { min-height:54px; }
   .day-arrival-film .film-footer { display:none; }
 }
+
+@media (max-width:700px) {
+  /* The footer is decorative; keep the mobile bottom action and chapter
+     navigation as the only controls occupying this narrow edge. */
+  .day-arrival-film .film-footer { display:none; }
+}

@@ -1125,3 +1125,22 @@ body.day-film { overflow: hidden; }
      navigation as the only controls occupying this narrow edge. */
   .day-arrival-film .film-footer { display:none; }
 }
+
+/* Bottom action stays centred on the viewport axis on every screen size. */
+.day-arrival-film .film-stage-controls {
+  justify-content: center;
+}
+.day-arrival-film .film-stage-next {
+  width: 248px;
+  min-width: 248px;
+}
+@media (max-width:700px) {
+  .day-arrival-film .film-stage-controls {
+    align-items: center;
+    justify-content: center;
+  }
+  .day-arrival-film .film-stage-next {
+    width: min(272px, calc(100vw - 2rem));
+    min-width: 0;
+  }
+}

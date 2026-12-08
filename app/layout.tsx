@@ -6,6 +6,7 @@ import DayTransitions from '@/components/site/DayTransitions';
 import './globals.css';
 import './handoff.css';
 import './masthead.css';
+import './day-arrival.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({

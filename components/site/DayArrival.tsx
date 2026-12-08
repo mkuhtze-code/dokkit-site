@@ -14,6 +14,7 @@ const particles = [
 
 export default function DayArrival() {
   const [visible, setVisible] = useState(false);
+  const [clock, setClock] = useState<Date | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
@@ -29,12 +30,27 @@ export default function DayArrival() {
   }, []);
 
   useEffect(() => {
+    const tick = () => setClock(new Date());
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     if (!visible) return;
     document.body.classList.add('has-day-arrival');
     return () => document.body.classList.remove('has-day-arrival');
   }, [visible]);
 
   if (!visible) return null;
+
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const hours = clock ? pad(clock.getHours()) : '--';
+  const minutes = clock ? pad(clock.getMinutes()) : '--';
+  const seconds = clock ? pad(clock.getSeconds()) : '--';
+  const dayRatio = clock ? (clock.getHours() * 3600 + clock.getMinutes() * 60 + clock.getSeconds()) / 86400 : 0;
+  const dateLine = clock ? clock.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Today';
+  const dayOfYear = clock ? Math.floor((clock.getTime() - new Date(clock.getFullYear(), 0, 0).getTime()) / 86400000) : null;
 
   return (
     <div
@@ -126,6 +142,89 @@ export default function DayArrival() {
       <div className="film-footer" aria-hidden="true">
         <span>ONE DAY</span><span className="film-footer-line" /><span>INFINITE WAYS IT CAN CHANGE</span>
       </div>
+
+      <section className="film-landing-stage" aria-hidden="true">
+        <header className="site-masthead is-cover film-landing-masthead">
+          <div className="masthead-bar">
+            <span className="masthead-brand"><DokkitMark decorative /><span>Dokkit</span></span>
+            <nav className="site-nav-links masthead-nav">
+              <span><small className="masthead-nav-index mono">01</small>How it works</span>
+              <span><small className="masthead-nav-index mono">02</small>Features</span>
+              <span><small className="masthead-nav-index mono">03</small>About</span>
+              <span><small className="masthead-nav-index mono">04</small>FAQ</span>
+            </nav>
+            <div className="masthead-actions">
+              <span className="masthead-now mono">{hours}:{minutes}</span>
+              <span className="btn btn-ghost masthead-signin">Sign in</span>
+              <span className="btn btn-steel masthead-cta">Try Dokkit</span>
+            </div>
+          </div>
+          <div className="masthead-launch">
+            <div className="masthead-launch-inner">
+              <div className="masthead-lede">
+                <p className="masthead-kicker mono">Know what fits</p>
+                <p className="masthead-statement">The day is already running.</p>
+              </div>
+              <div className="masthead-face">
+                <p className="masthead-clock" aria-hidden="true">
+                  <span className="masthead-clock-h mono">{hours}</span>
+                  <span className="masthead-clock-sep mono">:</span>
+                  <span className="masthead-clock-m mono">{minutes}</span>
+                  <span className="masthead-clock-s mono">{seconds}</span>
+                </p>
+                <p className="masthead-date mono">{dateLine}{dayOfYear ? <span> · Day {dayOfYear}</span> : null}</p>
+              </div>
+            </div>
+            <div className="masthead-day" style={{ '--day-ratio': dayRatio } as CSSProperties}>
+              {Array.from({ length: 25 }, (_, hour) => {
+                const major = hour % 6 === 0;
+                return (
+                  <span key={hour}>
+                    <i className={`masthead-day-tick${major ? ' is-major' : ''}`} style={{ left: hour === 24 ? 'calc(100% - 1px)' : `${(hour / 24) * 100}%` }} />
+                    {major ? <i className={`masthead-day-label mono${hour === 0 ? ' is-first' : ''}${hour === 24 ? ' is-last' : ''}`} style={{ left: `${(hour / 24) * 100}%` }}>{pad(hour)}</i> : null}
+                  </span>
+                );
+              })}
+              <i className="masthead-day-now" />
+            </div>
+          </div>
+        </header>
+        <section className="day-hero film-landing-hero">
+          <div className="day-hero-inner">
+            <p className="eyebrow">A thinking tool for real work</p>
+            <h1><span className="hero-line"><span>What&apos;s on</span></span>{' '}<span className="hero-line"><span>today?</span></span></h1>
+            <p className="section-lead">You don&apos;t need to do more. You need to know what fits. Put the day in the way it sounds in your head—Dokkit holds it, and tells you what still fits.</p>
+            <section className="console" aria-label="Today sample instrument">
+              <div className="console-head">
+                <p className="console-head-title"><span className="console-live-dot" />Today <span className="console-head-time mono">14:30</span><span className="console-sample-tag">sample</span></p>
+                <div className="console-meta"><span>1h 45m of 3h 30m</span><span className="console-meter"><span style={{ width: '50%' }} /></span><span className="mono">50%</span></div>
+              </div>
+              <div className="console-grid">
+                <div className="console-pane">
+                  <div className="console-form">
+                    <span className="console-label">What&apos;s on</span>
+                    <div className="console-field"><span className="console-caret">›</span><span className="film-console-placeholder">finish the Harbour St quote, site visit at 9, call Michael</span><span className="console-submit">Place it</span></div>
+                  </div>
+                  <p className="console-hint">Press <span className="mono">↵</span> to place it on the day. Commas and “at 9” are fine.</p>
+                  <div className="console-clock">
+                    <div className="console-clock-head"><span className="console-label">Move the day</span><span className="console-clock-value mono">14:30 · 3h 30m left</span></div>
+                    <div className="console-clock-track"><span className="console-clock-fill" style={{ width: '68%' }} /></div>
+                    <div className="console-clock-ticks mono"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+                  </div>
+                  <div className="console-chips"><span className="console-chips-label">Try</span><span className="console-chip">+ Site visit at 9</span><span className="console-chip">+ Finish the quote</span></div>
+                </div>
+                <div className="console-board">
+                  <div className="console-period has-items"><div className="console-period-head"><span className="console-period-name">Morning</span><span className="console-period-range mono">6–12</span><span className="console-period-count mono">2</span></div><ul className="console-items"><li><span className="console-dot is-fixed" /><span className="console-item-title">Site visit</span><span className="console-item-mins mono">9am</span></li><li><span className="console-dot" /><span className="console-item-title">Finish the Harbour St quote</span><span className="console-item-mins mono">45m</span></li></ul></div>
+                  <div className="console-period"><div className="console-period-head"><span className="console-period-name">Midday</span><span className="console-period-range mono">12–15</span><span className="console-period-count mono">—</span></div></div>
+                  <div className="console-period has-items"><div className="console-period-head"><span className="console-period-name">Afternoon</span><span className="console-period-range mono">15–18</span><span className="console-period-count mono">1</span></div><ul className="console-items"><li><span className="console-dot" /><span className="console-item-title">Invoice run</span><span className="console-item-mins mono">30m</span></li></ul></div>
+                  <div className="console-period"><div className="console-period-head"><span className="console-period-name">Evening</span><span className="console-period-range mono">18–</span><span className="console-period-count mono">—</span></div></div>
+                </div>
+              </div>
+              <div className="console-readout"><DokkitMark decorative /><p>A sample day — 1h 45m of the 3h 30m left. Drag the day or type yours in.</p></div>
+            </section>
+          </div>
+        </section>
+      </section>
       <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>
         Skip intro <span aria-hidden="true">↗</span>
       </button>

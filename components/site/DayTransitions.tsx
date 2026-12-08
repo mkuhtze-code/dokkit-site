@@ -5,16 +5,20 @@ import { useEffect, useRef, useState } from 'react';
 
 type Phase = 'idle' | 'covering' | 'leaving';
 
+const HOURS = Array.from({ length: 25 }, (_, hour) => hour);
+const pad = (value: number) => String(value).padStart(2, '0');
+
 /**
- * Clicking through the site closes the day: two paper bands meet, the
- * destination is named, then the bands part on the page you asked for.
- * Links keep working if this never mounts; reduced motion is untouched.
+ * Route changes pass through the day instrument: its 24-hour rail gathers
+ * into one line, names the destination, then clears to reveal the new page.
+ * Ordinary navigation remains available if this component never hydrates.
  */
 export default function DayTransitions() {
   const router = useRouter();
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>('idle');
   const [label, setLabel] = useState('');
+  const [dayProgress, setDayProgress] = useState(0.5);
 
   const phaseRef = useRef<Phase>('idle');
   const pending = useRef<string | null>(null);
@@ -27,6 +31,18 @@ export default function DayTransitions() {
   }, [phase]);
 
   useEffect(() => {
+    const updateDayProgress = () => {
+      const now = new Date();
+      setDayProgress(
+        (now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()) / 86400
+      );
+    };
+    updateDayProgress();
+    const timer = window.setInterval(updateDayProgress, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     if (!pending.current || pathname !== pending.current) return;
     pending.current = null;
     window.clearTimeout(safetyTimer.current);
@@ -34,7 +50,7 @@ export default function DayTransitions() {
     leaveTimer.current = window.setTimeout(() => {
       setPhase('idle');
       setLabel('');
-    }, 440);
+    }, 460);
   }, [pathname]);
 
   useEffect(() => {
@@ -44,7 +60,9 @@ export default function DayTransitions() {
       if (phaseRef.current !== 'idle' || pending.current) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>('a[href]');
       if (!anchor) return;
       if (anchor.target && anchor.target !== '_self') return;
       if (anchor.hasAttribute('download') || anchor.dataset.noHandoff !== undefined) return;
@@ -61,7 +79,7 @@ export default function DayTransitions() {
 
       pending.current = url.pathname;
       setLabel(
-        (anchor.dataset.handoffLabel || anchor.textContent || '')
+        (anchor.dataset.handoffLabel || anchor.textContent || url.pathname)
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 42)
@@ -70,13 +88,13 @@ export default function DayTransitions() {
 
       pushTimer.current = window.setTimeout(() => {
         router.push(`${url.pathname}${url.search}${url.hash}`);
-      }, 260);
+      }, 320);
 
       safetyTimer.current = window.setTimeout(() => {
         pending.current = null;
         setPhase('idle');
         setLabel('');
-      }, 4000);
+      }, 5000);
     };
 
     document.addEventListener('click', onClick, true);
@@ -91,13 +109,26 @@ export default function DayTransitions() {
 
   return (
     <div className="handoff" data-phase={phase} aria-hidden="true">
-      <span className="handoff-band is-top" />
-      <span className="handoff-band is-bottom" />
-      <span className="handoff-seam" />
-      <span className="handoff-label">
-        <span className="handoff-kicker mono">Closing the day</span>
-        <span className="handoff-destination">{label || 'Dokkit'}</span>
-      </span>
+      <div className="handoff-scene">
+        <div
+          className="handoff-rail"
+          style={{ '--day-progress': dayProgress } as React.CSSProperties}
+        >
+          <span className="handoff-rail-line" />
+          {HOURS.map((hour) => (
+            <span
+              className={`handoff-tick${hour % 6 === 0 ? ' is-major' : ''}`}
+              key={hour}
+              style={{ left: `${(hour / 24) * 100}%` }}
+            />
+          ))}
+          <span className="handoff-rail-marker" />
+        </div>
+        <div className="handoff-copy">
+          <span className="handoff-kicker mono">Day / Transfer</span>
+          <span className="handoff-destination">{label || 'Dokkit'}</span>
+        </div>
+      </div>
     </div>
   );
 }

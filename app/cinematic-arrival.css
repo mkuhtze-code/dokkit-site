@@ -700,3 +700,31 @@ body.day-film {
     display: none;
   }
 }
+
+/* The cinematic sequence shares the site's persistent masthead. */
+.film-brand, .day-arrival-film .day-arrival-skip { display: none !important; }
+body.day-film .site-masthead {
+  position: relative;
+  z-index: 1100;
+  border-bottom-color: rgba(241,239,230,.16);
+  background: rgba(7,17,29,.72);
+  color: #f1efe6;
+  backdrop-filter: blur(14px);
+}
+body.day-film .masthead-launch,
+body.day-film .masthead-dock { visibility: hidden; }
+body.day-film .masthead-brand,
+body.day-film .masthead-nav a,
+body.day-film .masthead-now,
+body.day-film .site-menu summary { color: #f1efe6; }
+body.day-film .masthead-brand .dokkit-mark { filter: brightness(0) invert(1); }
+body.day-film .masthead-nav-index { color: rgba(241,239,230,.5); }
+body.day-film .masthead-signin { color: rgba(241,239,230,.8); }
+body.day-film .masthead-cta { background: #2451d4; color: #fff; }
+.masthead-skip {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 36px;
+  padding: .55rem .9rem; border: 1px solid rgba(241,239,230,.28);
+  border-radius: 999px; background: transparent; color: #f1efe6;
+  font: 500 11px/1 var(--font-inter),sans-serif; cursor: pointer;
+}
+.masthead-skip:hover { border-color: rgba(241,239,230,.7); background: rgba(241,239,230,.08); }

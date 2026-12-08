@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import DokkitMark from './DokkitMark';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
 const FLIGHT = 8400;
@@ -36,7 +35,16 @@ export default function DayArrival() {
     };
   }, []);
 
-  // The cinematic arrival is independent of the navigation layout.
+  useEffect(() => {
+    if (!visible) return;
+    window.dispatchEvent(new Event('dokkit:arrival-active'));
+    const skip = () => setVisible(false);
+    window.addEventListener('dokkit:arrival-skip', skip);
+    return () => {
+      window.removeEventListener('dokkit:arrival-skip', skip);
+      window.dispatchEvent(new Event('dokkit:arrival-ended'));
+    };
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -71,12 +79,6 @@ export default function DayArrival() {
       <div className="film-flap" aria-hidden="true" />
       <div className="film-atmosphere" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
-      <div className="film-brand" aria-hidden="true">
-        <DokkitMark decorative />
-        <span>DOKKIT</span>
-        <i />
-        <span>DAY INSTRUMENT</span>
-      </div>
       <div className="film-title" aria-hidden="true">
         <p>AN ORDINARY DAY, RECONSTRUCTED</p>
         <h2>A day takes shape.</h2>
@@ -216,9 +218,6 @@ export default function DayArrival() {
         <span>ONE DAY</span><span className="film-footer-line" /><span>INFINITE WAYS IT CAN CHANGE</span>
       </div>
 
-      <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>
-        Skip intro <span aria-hidden="true">↗</span>
-      </button>
     </div>
   );
 }

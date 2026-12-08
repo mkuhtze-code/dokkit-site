@@ -27,6 +27,10 @@ export default function DayArrival() {
     setVisible(true);
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLeaving(true);
+      const target = event.target;
+      const isControl = target instanceof HTMLElement &&
+        (target.closest('button,a,input,select,textarea,[contenteditable="true"]') !== null);
+      if (isControl) return;
       if (event.key === 'ArrowRight' || event.key === 'Enter') {
         setStage((current) => Math.min(3, current + 1));
       }

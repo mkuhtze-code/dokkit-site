@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import DokkitMark from './DokkitMark';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
@@ -91,7 +92,7 @@ export default function DayArrival() {
         <g className="film-particles">
           {particles.map(([x, y, index]) => (
             <circle key={index} className={index % 3 === 0 ? 'film-particle film-particle-bright' : 'film-particle'}
-              cx={720 + x} cy={455 + y} r={index % 3 === 0 ? 3.5 : 2} style={{ '--particle-x': `${x}px`, '--particle-y': `${y}px`, '--particle-delay': `${index * 55}ms` } as React.CSSProperties} />
+              cx={720 + x} cy={455 + y} r={index % 3 === 0 ? 3.5 : 2} style={{ '--particle-x': `${x}px`, '--particle-y': `${y}px`, '--particle-delay': `${index * 55}ms` } as CSSProperties} />
           ))}
         </g>
         <g className="film-convergence">

@@ -24,7 +24,7 @@ export default function DayArrival() {
       // Storage can be unavailable; the arrival remains skippable.
     }
     setVisible(true);
-    const fallback = window.setTimeout(() => setVisible(false), 9000);
+    const fallback = window.setTimeout(() => setVisible(false), 9700);
     return () => window.clearTimeout(fallback);
   }, []);
 

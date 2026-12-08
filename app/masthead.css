@@ -387,3 +387,12 @@
     animation: none;
   }
 }
+
+/* One persistent header remains visible throughout the cinematic opening. */
+body.day-film .site-masthead .masthead-bar { min-height: 72px; }
+body.day-film .masthead-actions { margin-left: auto; }
+body.day-film .masthead-nav { margin-left: auto; }
+@media (max-width: 620px) {
+  body.day-film .masthead-bar { min-height: 64px; }
+  body.day-film .masthead-skip { min-height: 32px; padding: .45rem .65rem; font-size: 10px; }
+}

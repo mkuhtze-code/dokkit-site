@@ -215,6 +215,7 @@
    overlay then contracts to that rail and clears, revealing the actual DOM. */
 .day-arrival-film {
   --handoff-y: clamp(228px, 29vh, 316px);
+  --scene-center-y: 49vh;
   background: #07111d;
   clip-path: inset(0);
   animation: film-exit 12s cubic-bezier(.72, 0, .24, 1) both;
@@ -271,9 +272,18 @@
   fill: none;
   stroke: rgba(220,230,255,.74);
   stroke-width: 1.2;
-  animation: film-ticks-in 700ms ease 9.05s both;
+  transform-box: view-box;
+  transform-origin: 720px 455px;
+  animation: film-ticks-in 700ms ease 9.05s both,
+    film-rail-dock 1.25s cubic-bezier(.16,.78,.22,1) 9.1s both;
 }
 .film-rail-ticks path:nth-child(6n + 1) { stroke-width: 1.8; }
+.film-rail-hours {
+  fill: rgba(220,230,255,.74);
+  stroke: none;
+  font: 500 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .08em;
+}
 .film-rail-current {
   stroke: #f1efe6;
   stroke-width: 2.5;
@@ -296,7 +306,7 @@
   42%, 68% { opacity: 1; transform: translate(-50%,-50%) scale(1); filter: blur(0); }
   100% {
     opacity: 1;
-    transform: translate(-50%, calc(-50% + var(--handoff-y) - 49vh)) scale(1);
+    transform: translate(-50%, calc(-50% + var(--handoff-y) - var(--scene-center-y))) scale(1);
     filter: blur(0);
   }
 }
@@ -313,7 +323,10 @@
 }
 
 @media (max-width: 700px) {
-  .day-arrival-film { --handoff-y: clamp(285px, 38vh, 365px); }
+  .day-arrival-film {
+    --handoff-y: clamp(220px, 31vh, 285px);
+    --scene-center-y: 53vh;
+  }
   .film-scene {
     top: 53%;
     width: 175vw;

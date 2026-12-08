@@ -6,13 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 type Phase = 'idle' | 'covering' | 'leaving';
 
 const HOURS = Array.from({ length: 25 }, (_, hour) => hour);
-const pad = (value: number) => String(value).padStart(2, '0');
 
-/**
- * Route changes pass through the day instrument: its 24-hour rail gathers
- * into one line, names the destination, then clears to reveal the new page.
- * Ordinary navigation remains available if this component never hydrates.
- */
 export default function DayTransitions() {
   const router = useRouter();
   const pathname = usePathname();
@@ -71,8 +65,7 @@ export default function DayTransitions() {
       if (!href.startsWith('/') || href.startsWith('//')) return;
 
       const url = new URL(anchor.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname) return;
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
 
       event.preventDefault();
       event.stopPropagation();
@@ -86,9 +79,10 @@ export default function DayTransitions() {
       );
       setPhase('covering');
 
+      // Let the rail and destination label resolve before changing routes.
       pushTimer.current = window.setTimeout(() => {
         router.push(`${url.pathname}${url.search}${url.hash}`);
-      }, 320);
+      }, 620);
 
       safetyTimer.current = window.setTimeout(() => {
         pending.current = null;

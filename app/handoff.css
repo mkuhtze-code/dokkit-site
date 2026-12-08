@@ -1,4 +1,4 @@
-/* Navigation handoff: the day rail gathers, transfers, then clears. */
+/* Navigation handoff: let the day rail resolve before changing routes. */
 .handoff {
   position: fixed;
   inset: 0;
@@ -9,7 +9,7 @@
   background: var(--paper);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 260ms cubic-bezier(0.7, 0, 0.2, 1);
+  transition: opacity 260ms cubic-bezier(.7, 0, .2, 1);
   will-change: opacity;
 }
 
@@ -30,24 +30,19 @@
   justify-items: center;
   gap: clamp(1.4rem, 4vh, 2.8rem);
   transform: translateY(12px);
-  transition: transform 460ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 460ms cubic-bezier(.2, .7, .2, 1);
 }
 
-.handoff[data-phase="covering"] .handoff-scene {
-  transform: none;
-}
-
-.handoff[data-phase="leaving"] .handoff-scene {
-  transform: translateY(-10px);
-}
+.handoff[data-phase="covering"] .handoff-scene { transform: none; }
+.handoff[data-phase="leaving"] .handoff-scene { transform: translateY(-10px); }
 
 .handoff-rail {
   position: relative;
   width: 100%;
   height: 34px;
-  transform: scaleX(0.08);
+  transform: scaleX(.08);
   transform-origin: center;
-  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 460ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .handoff[data-phase="covering"] .handoff-rail {
@@ -56,7 +51,7 @@
 }
 
 .handoff[data-phase="leaving"] .handoff-rail {
-  transform: scaleX(0.12);
+  transform: scaleX(.12);
   transition-duration: 360ms;
 }
 
@@ -76,9 +71,9 @@
   height: 6px;
   background: var(--line-strong);
   opacity: 0;
-  transform: scaleY(0.2);
+  transform: scaleY(.2);
   transform-origin: bottom;
-  transition: opacity 240ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 240ms ease, transform 320ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .handoff-tick.is-major {
@@ -94,7 +89,7 @@
 .handoff-rail-marker {
   position: absolute;
   top: 8px;
-  left: calc(var(--day-progress, 0.5) * 100%);
+  left: calc(var(--day-progress, .5) * 100%);
   width: 2px;
   height: 19px;
   background: var(--steel);
@@ -102,17 +97,15 @@
   transition: opacity 180ms ease 160ms;
 }
 
-.handoff[data-phase="covering"] .handoff-rail-marker {
-  opacity: 1;
-}
+.handoff[data-phase="covering"] .handoff-rail-marker { opacity: 1; }
 
 .handoff-copy {
   display: grid;
   justify-items: center;
-  gap: 0.55rem;
+  gap: .55rem;
   opacity: 0;
-  transform: translateY(8px) scale(0.97);
-  transition: opacity 220ms ease, transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(8px) scale(.97);
+  transition: opacity 220ms ease, transform 360ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .handoff[data-phase="covering"] .handoff-copy {
@@ -123,14 +116,14 @@
 
 .handoff[data-phase="leaving"] .handoff-copy {
   opacity: 0;
-  transform: translateY(-5px) scale(0.99);
+  transform: translateY(-5px) scale(.99);
   transition-delay: 0ms;
 }
 
 .handoff-kicker {
   color: var(--ink-faint);
   font-size: 9px;
-  letter-spacing: 0.22em;
+  letter-spacing: .22em;
   text-transform: uppercase;
 }
 
@@ -140,7 +133,7 @@
   color: var(--ink);
   font-size: clamp(1.8rem, 4.2vw, 3.4rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -.045em;
   line-height: 1.02;
   text-align: center;
   text-overflow: ellipsis;
@@ -148,7 +141,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .handoff {
-    display: none;
-  }
+  .handoff { display: none; }
 }

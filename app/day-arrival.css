@@ -1,4 +1,4 @@
-/* Cinematic arrival: one short visual explanation of the day. */
+/* Cinematic arrival: a real Dokkit day resolves from capture into a fitted plan. */
 .day-arrival {
   position: fixed;
   inset: 0;
@@ -17,8 +17,8 @@
   inset: -30%;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(36, 81, 212, .19), transparent 38%),
-    radial-gradient(ellipse at 50% 50%, rgba(113, 139, 190, .08), transparent 62%);
+    radial-gradient(ellipse at 50% 48%, rgba(36, 81, 212, .18), transparent 42%),
+    radial-gradient(ellipse at 50% 50%, rgba(113, 139, 190, .07), transparent 64%);
   animation: arrival-atmosphere 5s ease both;
 }
 
@@ -53,111 +53,272 @@
   overflow: visible;
 }
 
+.day-arrival-scene-mobile { display: none; }
+
 .arrival-grid {
   opacity: 0;
-  animation: arrival-grid 1.5s ease 250ms both;
+  animation: arrival-grid 1.2s ease 180ms both;
 }
 
-.arrival-aura {
+.arrival-workspace {
   opacity: 0;
+  transform: translateY(16px) scale(.985);
   transform-origin: center;
-  animation: arrival-aura 3.8s ease 450ms both;
+  animation: workspace-arrive 850ms cubic-bezier(.2, .7, .2, 1) 180ms both;
 }
 
-.arrival-regions rect {
-  fill: rgba(255,255,255,.012);
-  stroke: rgba(183,199,216,.2);
-  stroke-dasharray: 3 12;
-  opacity: 0;
-  animation: arrival-region 1.1s ease 1.45s both;
-}
-.arrival-regions rect:nth-child(2) { animation-delay: 1.58s; }
-.arrival-regions rect:nth-child(3) { animation-delay: 1.71s; }
-.arrival-regions rect:nth-child(4) { animation-delay: 1.84s; }
-
-.arrival-guides {
-  opacity: 0;
-  stroke-dasharray: 4 9;
-  animation: arrival-guides 1.1s ease 1.7s both;
+.arrival-window {
+  fill: rgba(21, 34, 47, .96);
+  stroke: rgba(196, 210, 229, .24);
+  stroke-width: 1.2;
 }
 
-.arrival-threads {
-  stroke-dasharray: 360;
-  stroke-dashoffset: 360;
-  opacity: .72;
-  animation: arrival-thread 1.8s cubic-bezier(.22,.72,.24,1) 250ms both;
+.arrival-window-rule { stroke: rgba(196, 210, 229, .18); }
+
+.arrival-brand {
+  fill: #dfe7f5;
+  font: 600 12px var(--font-inter), sans-serif;
+  letter-spacing: .18em;
 }
 
-.arrival-fragment {
-  fill: #a9bdff;
-  filter: drop-shadow(0 0 9px rgba(123,155,255,.7));
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: fragment-gather 1.65s cubic-bezier(.16,.78,.22,1) 550ms both;
-}
-.fragment-a { --from-x: -210px; --from-y: -170px; }
-.fragment-b { --from-x: 80px; --from-y: -235px; }
-.fragment-c { --from-x: 250px; --from-y: -165px; }
-.fragment-d { --from-x: 215px; --from-y: 175px; }
-.fragment-e { --from-x: -80px; --from-y: -80px; }
-.fragment-f { --from-x: 80px; --from-y: 95px; }
-.fragment-g { --from-x: -190px; --from-y: 150px; }
-.fragment-h { --from-x: 190px; --from-y: -95px; }
+.arrival-brand path { stroke: rgba(196, 210, 229, .3); }
 
-.arrival-work-bar {
-  stroke: #91aaff;
-  stroke-width: 1.5;
-  fill: rgba(92,125,235,.17);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: work-place 1.05s cubic-bezier(.2,.8,.2,1) 2.05s both;
-}
-.work-a { --work-y: -45px; }
-.work-b { --work-y: 45px; }
-.work-c { --work-y: -45px; }
-.work-d { --work-y: 45px; }
-
-.arrival-fixed-halo {
-  fill: url(#arrival-glow);
-  opacity: 0;
-  animation: fixed-lock 1.1s ease 2.15s both;
-}
-.arrival-fixed-ring {
-  fill: rgba(16,28,39,.8);
-  stroke: #b6c8ff;
-  stroke-width: 1.5;
-  stroke-dasharray: 90;
-  stroke-dashoffset: 90;
-  animation: fixed-ring 900ms ease 2.15s both;
-}
-.arrival-fixed-core {
-  fill: #dbe5ff;
-  filter: drop-shadow(0 0 8px #7899ff);
-  opacity: 0;
-  animation: fixed-core 450ms ease 2.8s both;
+.arrival-top-readout {
+  fill: #aabbd0;
+  font: 500 10px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .12em;
 }
 
-.arrival-main-rail {
-  fill: none;
-  stroke: url(#arrival-rail);
-  stroke-width: 2;
-  stroke-dasharray: 830;
-  stroke-dashoffset: 830;
-  animation: rail-draw 1.4s cubic-bezier(.2,.7,.2,1) 2.4s both;
-}
-.arrival-ticks {
-  fill: none;
-  stroke: rgba(199,211,230,.42);
+.arrival-panel {
+  fill: rgba(255, 255, 255, .025);
+  stroke: rgba(196, 210, 229, .16);
   stroke-width: 1;
-  opacity: 0;
-  animation: arrival-guides 650ms ease 3.25s both;
 }
-.arrival-now {
-  fill: #dce6ff;
-  filter: drop-shadow(0 0 12px #7899ff);
+
+.arrival-eyebrow {
+  fill: #9eb5ff;
+  font: 500 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .16em;
+}
+
+.arrival-panel-title {
+  fill: #f1efe6;
+  font: 600 17px var(--font-inter), sans-serif;
+  letter-spacing: -.035em;
+}
+
+.arrival-input {
+  fill: rgba(255, 255, 255, .035);
+  stroke: rgba(190, 205, 226, .24);
+}
+
+.arrival-input-prompt {
+  fill: #aabbd0;
+  font: 400 12px var(--font-inter), sans-serif;
+}
+
+.arrival-input-caret {
+  stroke: #9bb3ff;
+  stroke-width: 1.5;
+  animation: caret-blink 900ms steps(2, start) 500ms 3;
+}
+
+.arrival-capture-row {
   opacity: 0;
-  animation: now-arrive 650ms ease 3.5s both;
+  transform: translateY(7px);
+  animation: capture-row-in 560ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.capture-one { animation-delay: 850ms; }
+.capture-two { animation-delay: 1030ms; }
+.capture-three { animation-delay: 1210ms; }
+
+.arrival-capture-row > circle { fill: #91aaff; }
+
+.arrival-capture-row > .arrival-fixed-dot {
+  fill: #f1efe6;
+  stroke: #91aaff;
+  stroke-width: 2;
+}
+
+.arrival-capture-row text {
+  fill: #e3eaf4;
+  font: 500 11px var(--font-inter), sans-serif;
+}
+
+.arrival-capture-row .arrival-row-meta {
+  fill: #9cacc0;
+  font: 500 9px var(--font-jetbrains-mono), monospace;
+}
+
+.arrival-row-rule { stroke: rgba(196, 210, 229, .12); }
+.arrival-capture-foot path { stroke: rgba(196, 210, 229, .16); }
+
+.arrival-capture-foot text {
+  fill: #8193a8;
+  font: 500 8px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .12em;
+}
+
+.arrival-day {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: day-board-in 780ms cubic-bezier(.2, .7, .2, 1) 1350ms both;
+}
+
+.arrival-capacity text {
+  fill: #aabbd0;
+  font: 500 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .08em;
+}
+
+.arrival-capacity rect:first-of-type { fill: rgba(196, 210, 229, .16); }
+
+.arrival-capacity .arrival-capacity-fill {
+  fill: #6689ff;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: capacity-fill 850ms cubic-bezier(.2, .7, .2, 1) 2050ms both;
+}
+
+.arrival-capacity .arrival-capacity-spare { fill: #b7c8ff; }
+
+.arrival-period-bg {
+  fill: rgba(255, 255, 255, .018);
+  stroke: rgba(196, 210, 229, .1);
+}
+
+.arrival-period-name {
+  fill: #a5b3c4;
+  font: 500 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .08em;
+}
+
+.arrival-task {
+  fill: rgba(83, 117, 222, .2);
+  stroke: rgba(145, 170, 255, .72);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: task-place 700ms cubic-bezier(.2, .7, .2, 1) 2200ms both;
+}
+
+.arrival-task-secondary { animation-delay: 2460ms; }
+
+.arrival-task-label {
+  fill: #e6ecfa;
+  font: 500 10px var(--font-inter), sans-serif;
+  opacity: 0;
+  animation: label-arrive 420ms ease 2570ms both;
+}
+
+.arrival-task-duration {
+  fill: #b7c8ff;
+  font: 500 8px var(--font-jetbrains-mono), monospace;
+  opacity: 0;
+  animation: label-arrive 420ms ease 2650ms both;
+}
+
+.arrival-fixed-task {
+  fill: rgba(241, 239, 230, .055);
+  stroke: rgba(241, 239, 230, .48);
+  opacity: 0;
+  animation: fixed-commit 700ms cubic-bezier(.2, .7, .2, 1) 2520ms both;
+}
+
+.arrival-fixed-indicator {
+  fill: #f1efe6;
+  opacity: 0;
+  animation: label-arrive 400ms ease 2870ms both;
+}
+
+.arrival-fixed-label {
+  fill: #f1efe6;
+  font: 500 9px var(--font-inter), sans-serif;
+  letter-spacing: .04em;
+  opacity: 0;
+  animation: label-arrive 400ms ease 2870ms both;
+}
+
+.arrival-fixed-tag {
+  fill: #b7c8ff;
+  font: 500 7px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .08em;
+  opacity: 0;
+  animation: label-arrive 400ms ease 2920ms both;
+}
+
+.arrival-empty-line {
+  stroke: rgba(196, 210, 229, .12);
+  stroke-dasharray: 2 7;
+}
+
+.arrival-empty-label {
+  fill: #708197;
+  font: 500 7px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .12em;
+}
+
+.arrival-carry > path { stroke: rgba(196, 210, 229, .16); }
+.arrival-carry circle { fill: #91aaff; }
+
+.arrival-carry text {
+  fill: #8b9bb0;
+  font: 500 8px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .1em;
+}
+
+.arrival-carry .arrival-carry-status { fill: #b7c8ff; }
+
+.arrival-timeline {
+  opacity: 0;
+  animation: timeline-arrive 650ms ease 3150ms both;
+}
+
+.arrival-timeline-base {
+  stroke: rgba(196, 210, 229, .3);
+  stroke-width: 1;
+}
+
+.arrival-timeline-active {
+  stroke: url(#arrival-steel);
+  stroke-width: 2;
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: timeline-draw 850ms cubic-bezier(.2, .7, .2, 1) 3280ms both;
+}
+
+.arrival-timeline-tick {
+  stroke: rgba(196, 210, 229, .38);
+  stroke-width: 1;
+}
+
+.arrival-timeline text {
+  fill: #8b9bb0;
+  font: 500 8px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .08em;
+}
+
+.arrival-now-marker {
+  opacity: 0;
+  animation: now-marker-in 500ms ease 3650ms both;
+}
+
+.arrival-now-marker path {
+  stroke: #c7d5ff;
+  stroke-width: 1.5;
+}
+
+.arrival-now-marker circle {
+  fill: #dce6ff;
+  stroke: #6689ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 7px rgba(120, 153, 255, .7));
+}
+
+.arrival-now-marker text {
+  fill: #dce6ff;
+  font-size: 8px;
 }
 
 .day-arrival-skip {
@@ -168,10 +329,10 @@
   align-items: center;
   gap: .65rem;
   padding: .65rem .9rem;
-  border: 1px solid rgba(230,237,248,.25);
+  border: 1px solid rgba(230, 237, 248, .25);
   border-radius: 999px;
-  background: rgba(16,28,39,.55);
-  color: rgba(241,239,230,.82);
+  background: rgba(16, 28, 39, .55);
+  color: rgba(241, 239, 230, .82);
   font: 500 11px/1 var(--font-inter), sans-serif;
   letter-spacing: .04em;
   cursor: pointer;
@@ -179,11 +340,13 @@
   animation: arrival-mark 500ms ease 500ms both;
   transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
+
 .day-arrival-skip:hover {
-  border-color: rgba(230,237,248,.6);
-  background: rgba(36,81,212,.22);
+  border-color: rgba(230, 237, 248, .6);
+  background: rgba(36, 81, 212, .22);
   color: #fff;
 }
+
 .day-arrival-skip:focus-visible {
   outline: 2px solid #b6c8ff;
   outline-offset: 4px;
@@ -209,73 +372,105 @@ body.has-day-arrival .hero-line > span {
   0%, 84% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
+
 @keyframes arrival-atmosphere {
   0% { opacity: 0; transform: scale(.92); }
   28%, 78% { opacity: 1; transform: scale(1); }
   100% { opacity: .5; transform: scale(1.04); }
 }
+
 @keyframes arrival-mark {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes arrival-grid {
   from { opacity: 0; }
   to { opacity: .8; }
 }
-@keyframes arrival-aura {
-  0% { opacity: 0; transform: scale(.72); }
-  45%, 100% { opacity: .9; transform: scale(1); }
+
+@keyframes workspace-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes arrival-region {
+
+@keyframes capture-row-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes day-board-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes arrival-guides {
-  from { opacity: 0; }
-  to { opacity: .55; }
+
+@keyframes capacity-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
-@keyframes arrival-thread {
-  0% { stroke-dashoffset: 360; opacity: 0; }
-  25% { opacity: .75; }
-  100% { stroke-dashoffset: 0; opacity: .3; }
+
+@keyframes task-place {
+  from { opacity: 0; transform: scaleX(.12); }
+  to { opacity: 1; transform: scaleX(1); }
 }
-@keyframes fragment-gather {
-  from { transform: translate(var(--from-x),var(--from-y)) scale(.55); opacity: 0; }
-  18% { opacity: 1; }
-  to { transform: translate(0,0) scale(1); opacity: 1; }
-}
-@keyframes work-place {
-  from { opacity: 0; transform: translateY(var(--work-y)) scaleX(.55); }
+
+@keyframes fixed-commit {
+  from { opacity: 0; transform: scale(.82); }
   to { opacity: 1; transform: none; }
 }
-@keyframes fixed-lock {
-  from { opacity: 0; transform: scale(.3); }
-  to { opacity: .7; transform: scale(1); }
+
+@keyframes label-arrive {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes fixed-ring {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes fixed-core {
+
+@keyframes timeline-arrive {
+  from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes rail-draw {
+
+@keyframes timeline-draw {
   to { stroke-dashoffset: 0; }
 }
-@keyframes now-arrive {
-  from { opacity: 0; transform: scale(.2); }
-  to { opacity: 1; transform: scale(1); }
+
+@keyframes now-marker-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .15; }
 }
 
 @media (max-width: 700px) {
-  .day-arrival-content { width: 100%; padding: .5rem; }
-  .day-arrival-scene { width: 135%; max-width: none; max-height: 58vh; }
-  .day-arrival-mark { top: 1.25rem; left: 1.25rem; }
-  .day-arrival-mark .dokkit-mark { width: 28px; height: 28px; }
-  .day-arrival-skip { right: 1.25rem; bottom: 1.25rem; }
-}
+  .day-arrival-content {
+    width: 100%;
+    padding: .5rem;
+  }
 
-@media (max-width: 420px) {
-  .day-arrival-scene { width: 165%; }
+  .day-arrival-scene:not(.day-arrival-scene-mobile) { display: none; }
+
+  .day-arrival-scene-mobile {
+    display: block;
+    width: min(100%, 440px);
+    max-height: 74vh;
+  }
+
+  .day-arrival-mark {
+    top: 1.25rem;
+    left: 1.25rem;
+  }
+
+  .day-arrival-mark .dokkit-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .day-arrival-skip {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

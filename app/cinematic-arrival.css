@@ -1144,3 +1144,43 @@ body.day-film { overflow: hidden; }
     min-width: 0;
   }
 }
+
+/* A real hand-off: the cinematic composition resolves inward and the
+   homepage is revealed from its centre, rather than fading the clip away. */
+.day-arrival-film {
+  clip-path:circle(150% at 50% 50%);
+  transition:opacity 1.15s cubic-bezier(.76,0,.18,1), clip-path 1.2s cubic-bezier(.76,0,.18,1);
+}
+.day-arrival-film.is-leaving {
+  opacity:1;
+  clip-path:circle(0% at 50% 50%);
+  pointer-events:none;
+}
+.day-arrival-film.is-leaving .film-scene-wrap {
+  transform:scale(1.24);
+  opacity:0;
+  filter:blur(18px);
+  transition:transform 1.05s cubic-bezier(.16,1,.3,1), opacity .72s ease, filter .9s ease;
+}
+.day-arrival-film.is-leaving .film-interface {
+  opacity:0;
+  transform:translateY(-30px);
+  transition:opacity .38s ease, transform .62s cubic-bezier(.2,.8,.2,1);
+}
+.day-arrival-film.is-leaving .film-atmosphere {
+  opacity:0;
+  transform:scale(1.28);
+  transition:opacity .8s ease, transform 1.1s cubic-bezier(.16,1,.3,1);
+}
+.day-arrival-film.is-leaving .film-stage-controls,
+.day-arrival-film.is-leaving .film-footer {
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .28s ease, transform .42s ease;
+}
+@media (prefers-reduced-motion:reduce) {
+  .day-arrival-film,
+  .day-arrival-film.is-leaving .film-scene-wrap,
+  .day-arrival-film.is-leaving .film-interface,
+  .day-arrival-film.is-leaving .film-atmosphere { transition:none; }
+}

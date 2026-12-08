@@ -9,6 +9,7 @@ import './masthead.css';
 import './day-arrival.css';
 import './cinematic-arrival.css';
 import './day-story.css';
+import './experience-motion.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({

@@ -195,10 +195,11 @@ export default function DayArrival() {
             <p className="eyebrow">A thinking tool for real work</p>
             <h1><span className="hero-line"><span>What&apos;s on</span></span>{' '}<span className="hero-line"><span>today?</span></span></h1>
             <p className="section-lead">You don&apos;t need to do more. You need to know what fits. Put the day in the way it sounds in your head—Dokkit holds it, and tells you what still fits.</p>
+            <div className="film-landing-console-reveal">
             <section className="console" aria-label="Today sample instrument">
               <div className="console-head">
                 <p className="console-head-title"><span className="console-live-dot" />Today <span className="console-head-time mono">14:30</span><span className="console-sample-tag">sample</span></p>
-                <div className="console-meta"><span>2h 15m of 3h 30m</span><span className="console-meter"><span style={{ width: '64%' }} /></span><span className="mono">50%</span></div>
+                <div className="console-meta"><span>2h 15m of 3h 30m</span><span className="console-meter"><span style={{ width: '64%' }} /></span><span className="mono">64%</span></div>
               </div>
               <div className="console-grid">
                 <div className="console-pane">
@@ -209,7 +210,7 @@ export default function DayArrival() {
                   <p className="console-hint">Press <span className="mono">↵</span> to place it on the day. Commas and “at 9” are fine.</p>
                   <div className="console-clock">
                     <div className="console-clock-head"><span className="console-label">Move the day</span><span className="console-clock-value mono">14:30 · 3h 30m left</span></div>
-                    <div className="console-clock-track"><span className="console-clock-fill" style={{ width: '68%' }} /></div>
+                    <div className="console-clock-track"><span className="console-clock-fill" style={{ width: '61%' }} /></div>
                     <div className="console-clock-ticks mono"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
                   </div>
                   <div className="console-chips"><span className="console-chips-label">Try</span><span className="console-chip">+ Site visit at 9</span><span className="console-chip">+ Finish the quote</span></div>
@@ -223,6 +224,7 @@ export default function DayArrival() {
               </div>
               <div className="console-readout"><DokkitMark decorative /><p>A sample day — 2h 15m of the 3h 30m left. Drag the day or type yours in.</p></div>
             </section>
+            </div>
           </div>
         </section>
       </section>

@@ -288,10 +288,16 @@
 .film-landing-hero .console-clock-track { position: relative; }
 .film-landing-hero .console-clock-track::after {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: transparent;
+  top: 50%;
+  left: 61%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--steel);
+  border-radius: 50%;
+  background: var(--paper-raised);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--steel) 14%, transparent);
   content: "";
+  transform: translate(-50%, -50%);
 }
 .film-landing-hero .console-clock-fill { display: block; height: 100%; border-radius: inherit; background: var(--steel); }
 .film-landing-hero .console-chips { flex-wrap: wrap; }

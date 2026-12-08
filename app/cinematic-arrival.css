@@ -862,3 +862,156 @@ body.day-film { overflow: hidden; }
 .film-scene-stage-2 .film-work-card-fixed { filter:brightness(.58) saturate(.55); }
 .film-scene-stage-2 .film-work-card-flex { filter:brightness(1.2); }
 .film-scene-stage-3 .film-work-cards { filter:brightness(1.15); }
+
+/* ------------------------------------------------------------------
+   Guided day assembly — chapter state changes the geometry, not only
+   the colour. The masthead is a narrow overlay; the film owns the rest.
+   ------------------------------------------------------------------ */
+.day-arrival-film { z-index: 1000; }
+.day-arrival-film .film-interface {
+  top: clamp(5.5rem, 12vh, 8.5rem);
+  z-index: 12;
+}
+.day-arrival-film .film-scene-wrap {
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.day-arrival-film .film-scene {
+  top: 54%;
+  width: min(100vw, 1600px);
+  height: min(76vh, 850px);
+}
+.day-arrival-film .film-work-cards {
+  display: block;
+  opacity: 1;
+  animation: none !important;
+}
+.day-arrival-film .film-work-card {
+  opacity: .18;
+  translate: 0 0;
+  scale: .88;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 650ms cubic-bezier(.2,.7,.2,1),
+    translate 850ms cubic-bezier(.16,.78,.22,1),
+    scale 850ms cubic-bezier(.16,.78,.22,1),
+    filter 650ms ease;
+}
+.day-arrival-film .film-work-card-fixed,
+.day-arrival-film .film-work-card-flex {
+  filter: saturate(.6) brightness(.72);
+}
+.day-arrival-film .film-card-link {
+  opacity: .12;
+  stroke-dasharray: 5 9;
+  stroke-dashoffset: 80;
+  transition: opacity 700ms ease, stroke-dashoffset 1100ms ease;
+}
+.day-arrival-film .film-fixed-anchor,
+.day-arrival-film .film-flex-node,
+.day-arrival-film .film-convergence {
+  transition: opacity 650ms ease, filter 650ms ease;
+}
+.day-arrival-film .film-rail-main,
+.day-arrival-film .film-rail-ghost {
+  opacity: .25;
+  transition: opacity 700ms ease, stroke-width 700ms ease;
+}
+.day-arrival-film .film-rail-sweep {
+  animation: none;
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  transition: stroke-dashoffset 1400ms cubic-bezier(.16,.78,.22,1);
+}
+.day-arrival-film .film-labels,
+.day-arrival-film .film-timecode {
+  opacity: .22;
+  transition: opacity 700ms ease;
+  animation: none;
+}
+/* 01 — Incoming work appears as separate, unresolved pieces. */
+.day-arrival-film .film-scene-stage-0 .film-work-card {
+  opacity: .82;
+  scale: .92;
+}
+.day-arrival-film .film-scene-stage-0 .film-work-card-fixed {
+  translate: -30px -22px;
+}
+.day-arrival-film .film-scene-stage-0 .film-work-card-flex {
+  translate: 34px 28px;
+}
+.day-arrival-film .film-scene-stage-0 .film-convergence { opacity: .28; }
+.day-arrival-film .film-scene-stage-0 .film-fixed-anchor,
+.day-arrival-film .film-scene-stage-0 .film-flex-node { opacity: .22; }
+.day-arrival-film .film-scene-stage-0 .film-card-link { opacity: .08; }
+/* 02 — Fixed commitments lock to immovable points on the day rail. */
+.day-arrival-film .film-scene-stage-1 .film-work-card-fixed {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  filter: brightness(1.18) saturate(1.1);
+}
+.day-arrival-film .film-scene-stage-1 .film-work-card-flex {
+  opacity: .26;
+  scale: .86;
+  translate: 28px 34px;
+}
+.day-arrival-film .film-scene-stage-1 .film-fixed-anchor {
+  opacity: 1;
+  filter: drop-shadow(0 0 18px rgba(155,179,255,.85));
+}
+.day-arrival-film .film-scene-stage-1 .film-flex-node { opacity: .2; }
+.day-arrival-film .film-scene-stage-1 .film-rail-main,
+.day-arrival-film .film-scene-stage-1 .film-rail-ghost { opacity: .82; }
+.day-arrival-film .film-scene-stage-1 .film-card-link { opacity: .58; stroke-dashoffset: 0; }
+/* 03 — Flexible work moves into the available intervals between anchors. */
+.day-arrival-film .film-scene-stage-2 .film-work-card-fixed {
+  opacity: .84;
+  scale: .96;
+  translate: 0 0;
+}
+.day-arrival-film .film-scene-stage-2 .film-work-card-flex {
+  opacity: 1;
+  scale: 1;
+  translate: -26px -30px;
+  filter: brightness(1.18) saturate(1.2);
+}
+.day-arrival-film .film-scene-stage-2 .film-fixed-anchor { opacity: .92; }
+.day-arrival-film .film-scene-stage-2 .film-flex-node {
+  opacity: 1;
+  filter: drop-shadow(0 0 16px rgba(155,179,255,.9));
+}
+.day-arrival-film .film-scene-stage-2 .film-rail-main,
+.day-arrival-film .film-scene-stage-2 .film-rail-ghost { opacity: .95; }
+.day-arrival-film .film-scene-stage-2 .film-card-link { opacity: .82; stroke-dashoffset: 0; }
+/* 04 — The complete day resolves into one connected instrument. */
+.day-arrival-film .film-scene-stage-3 .film-work-card {
+  opacity: 1;
+  scale: .96;
+  filter: brightness(1.12) saturate(1.08);
+}
+.day-arrival-film .film-scene-stage-3 .film-work-card-fixed { translate: 0 12px; }
+.day-arrival-film .film-scene-stage-3 .film-work-card-flex { translate: 0 -12px; }
+.day-arrival-film .film-scene-stage-3 .film-fixed-anchor,
+.day-arrival-film .film-scene-stage-3 .film-flex-node { opacity: 1; }
+.day-arrival-film .film-scene-stage-3 .film-convergence { opacity: 1; filter: drop-shadow(0 0 16px rgba(120,153,255,.55)); }
+.day-arrival-film .film-scene-stage-3 .film-rail-main,
+.day-arrival-film .film-scene-stage-3 .film-rail-ghost { opacity: 1; }
+.day-arrival-film .film-scene-stage-3 .film-rail-sweep { stroke-dashoffset: 0; }
+.day-arrival-film .film-scene-stage-3 .film-labels,
+.day-arrival-film .film-scene-stage-3 .film-timecode { opacity: .9; }
+.day-arrival-film .film-scene-stage-3 .film-card-link { opacity: 1; stroke-dashoffset: 0; }
+@media (max-width:700px) {
+  .day-arrival-film .film-interface { top: 5.8rem; }
+  .day-arrival-film .film-scene { top: 60%; width: 145vw; height: 58vh; }
+  .day-arrival-film .film-work-card { scale: .78; }
+  .day-arrival-film .film-scene-stage-3 .film-work-card { scale: .82; }
+  .day-arrival-film .film-footer { z-index: 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-arrival-film .film-work-card,
+  .day-arrival-film .film-card-link,
+  .day-arrival-film .film-rail-sweep { transition: none; }
+}

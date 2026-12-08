@@ -11,7 +11,7 @@ import TravelSnapshot from '@/components/site/TravelSnapshot';
 import PatternsSnapshot from '@/components/site/PatternsSnapshot';
 import FaqList from '@/components/site/FaqList';
 import DokkitMark from '@/components/site/DokkitMark';
-import DayBoot from '@/components/site/DayBoot';
+import DayArrival from '@/components/site/DayArrival';
 import DaySpineProgress from '@/components/site/DaySpineProgress';
 import DayHud from '@/components/site/DayHud';
 import Magnetic from '@/components/site/Magnetic';
@@ -50,7 +50,7 @@ function Moment({
 export default function Home() {
   return (
     <DayProvider>
-      <DayBoot />
+      <DayArrival />
       <main className="day-page">
         <DayHud />
         <section className="day-hero">

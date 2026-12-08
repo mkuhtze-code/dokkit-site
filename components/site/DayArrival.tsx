@@ -181,7 +181,14 @@ export default function DayArrival() {
           <path d="M 1178.3333333333335 445 V 459" />
           <path d="M 1224.1666666666667 445 V 459" />
           <path d="M 1270 445 V 465" />
-          <path className="film-rail-current" d="M 834.4 432 V 472" />
+          <path className="film-rail-current" d={`M ${170 + 1100 * dayRatio} 432 V 472`} />
+          <g className="film-rail-hours">
+            <text x="170" y="433" textAnchor="start">00</text>
+            <text x="445" y="433" textAnchor="middle">06</text>
+            <text x="720" y="433" textAnchor="middle">12</text>
+            <text x="995" y="433" textAnchor="middle">18</text>
+            <text x="1270" y="433" textAnchor="end">24</text>
+          </g>
         </g>
         <g className="film-labels">
           <text x="480" y="620" textAnchor="middle">FIXED TIME</text>

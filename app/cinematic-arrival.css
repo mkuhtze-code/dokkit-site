@@ -38,7 +38,7 @@
   font: 600 10px/1 var(--font-inter), sans-serif;
   letter-spacing: .2em;
   opacity: 0;
-  animation: film-copy-in 700ms ease 450ms both;
+  animation: film-copy-in 700ms ease 450ms both, film-ui-fade 650ms ease 7.7s both;
 }
 .film-brand .dokkit-mark { width: 23px; height: 23px; filter: brightness(0) invert(1); opacity: .9; }
 .film-brand i { width: 1px; height: 16px; margin: 0 .25rem; background: rgba(241,239,230,.3); }
@@ -85,7 +85,7 @@
 .film-coordinate { opacity: 0; stroke-width: .7; stroke-opacity: .16; animation: film-coordinate-in 1.5s ease 800ms both; }
 .film-orbits { stroke: rgba(155,179,255,.2); stroke-width: 1; stroke-dasharray: 2 12; opacity: 0; transform-origin: 720px 455px; animation: film-orbit-in 2.5s ease 1s both; }
 .film-core-glow { opacity: 0; animation: film-core-pulse 4.4s ease-in-out 1.3s both; }
-.film-particles { opacity: 0; }
+.film-particles { opacity: 1; }
 .film-particle {
   fill: #8da8ff;
   opacity: .48;
@@ -121,14 +121,14 @@
   font: 500 8px/1 var(--font-jetbrains-mono), monospace;
   letter-spacing: .18em;
   opacity: 0;
-  animation: film-copy-in 700ms ease 1.3s both;
+  animation: film-copy-in 700ms ease 1.3s both, film-ui-fade 650ms ease 7.7s both;
 }
 .film-footer-line { height: 1px; flex: 1; background: linear-gradient(90deg, rgba(120,153,255,.5), transparent); }
 
 .day-arrival-film .day-arrival-skip {
   z-index: 5;
   opacity: 0;
-  animation: film-copy-in 500ms ease 1.1s both;
+  animation: film-copy-in 500ms ease 1.1s both, film-ui-fade 650ms ease 7.7s both;
 }
 
 @keyframes film-curtain {
@@ -142,6 +142,7 @@
 }
 @keyframes film-grain-drift { from { transform: translate3d(-2%,1%,0); } to { transform: translate3d(2%,-1%,0); } }
 @keyframes film-copy-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes film-ui-fade { from { opacity: 1; } to { opacity: 0; } }
 @keyframes film-title-in {
   0% { opacity: 0; transform: translate(-50%, 20px); filter: blur(12px); }
   18%, 70% { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }

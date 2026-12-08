@@ -77,7 +77,7 @@ export default function DokkitExperience() {
       </section>
 
       <section className="experience-logic">
-        <p className="section-kicker"><span>04</span> HOW DOKKIT THINKS</p>
+        <p className="section-kicker"><span>03</span> HOW DOKKIT THINKS</p>
         <div className="logic-head"><h2>Structure without<br /><em>pretending.</em></h2><p>Planning should be useful because it reflects reality—not because it looks complete.</p></div>
         <div className="principle-list">
           {principles.map(([title, body], index) => (

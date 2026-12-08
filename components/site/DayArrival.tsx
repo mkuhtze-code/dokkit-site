@@ -159,6 +159,7 @@ export default function DayArrival() {
               <span className="btn btn-ghost masthead-signin">Sign in</span>
               <span className="btn btn-steel masthead-cta">Try Dokkit</span>
             </div>
+            <div className="site-menu"><span className="film-menu-label">Menu</span></div>
           </div>
           <div className="masthead-launch">
             <div className="masthead-launch-inner">

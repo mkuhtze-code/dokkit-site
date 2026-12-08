@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import DokkitMark from './DokkitMark';
 import DayConsole from './DayConsole';
 import DayClose from './DayClose';
 import JobsSnapshot from './JobsSnapshot';

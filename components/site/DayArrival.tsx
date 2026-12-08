@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { CSSProperties } from 'react';
 import DokkitMark from './DokkitMark';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
@@ -17,7 +16,6 @@ const particles = [
 export default function DayArrival() {
   const [visible, setVisible] = useState(false);
   const [clock, setClock] = useState(() => new Date());
-  const [seam, setSeam] = useState(FALLBACK_SEAM);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
@@ -39,31 +37,7 @@ export default function DayArrival() {
     };
   }, []);
 
-  // The opening ends on the masthead's own day rail: the scene collapses onto
-  // that line, the curtain parts along it, and the real cover is already behind.
-  // Measure the rail so the seam is the header, not a guess.
-  useEffect(() => {
-    if (!visible) return;
-
-    const measure = () => {
-      const rail = document.querySelector<HTMLElement>('.masthead-day');
-      if (!rail) return;
-      const rect = rail.getBoundingClientRect();
-      if (rect.height > 0) setSeam(Math.round(rect.bottom - 4));
-    };
-
-    const frame = window.requestAnimationFrame(measure);
-    // Re-measure after fonts settle and just before the scene docks.
-    const early = window.setTimeout(measure, 900);
-    const late = window.setTimeout(measure, 5700);
-    window.addEventListener('resize', measure);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(early);
-      window.clearTimeout(late);
-      window.removeEventListener('resize', measure);
-    };
-  }, [visible]);
+  // The cinematic arrival is independent of the navigation layout.
 
   useEffect(() => {
     if (!visible) return;
@@ -94,7 +68,6 @@ export default function DayArrival() {
       className="day-arrival day-arrival-film"
       role="region"
       aria-label="Dokkit cinematic opening simulation"
-      style={{ '--film-seam': `${seam}px` } as CSSProperties}
     >
       <div className="film-flap is-top" aria-hidden="true" />
       <div className="film-flap is-bottom" aria-hidden="true" />

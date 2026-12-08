@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Phase = 'idle' | 'covering' | 'leaving';
 
@@ -112,7 +112,7 @@ export default function DayTransitions() {
       <div className="handoff-scene">
         <div
           className="handoff-rail"
-          style={{ '--day-progress': dayProgress } as React.CSSProperties}
+          style={{ '--day-progress': dayProgress } as CSSProperties}
         >
           <span className="handoff-rail-line" />
           {HOURS.map((hour) => (

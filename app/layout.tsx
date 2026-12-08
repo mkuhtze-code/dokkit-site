@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Space_Mono } from 'next/font/google';
-import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
+import { SiteFooter } from '@/components/site/SiteChrome';
+import SiteMasthead from '@/components/site/SiteMasthead';
 import DayTransitions from '@/components/site/DayTransitions';
 import './globals.css';
 import './handoff.css';
+import './masthead.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({
@@ -58,7 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceMono.variable}`}>
       <body>
-        <SiteHeader />
+        <SiteMasthead />
         {children}
         <SiteFooter />
         <DayTransitions />

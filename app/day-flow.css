@@ -1,0 +1,87 @@
+/* One continuous page surface: the atmosphere follows the visitor's position. */
+.day-page {
+  --flow-x: 50%;
+  --flow-y: 42%;
+  --flow-progress: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.day-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .42;
+  background:
+    radial-gradient(ellipse 44rem 34rem at var(--flow-x) var(--flow-y),
+      color-mix(in srgb, var(--steel-wash) 58%, transparent), transparent 72%);
+  transition: opacity 500ms ease;
+}
+
+.day-page[data-flow-phase="capture"]::before,
+.day-page[data-flow-phase="problem"]::before { opacity: .24; }
+
+.day-page[data-flow-phase="fit"]::before,
+.day-page[data-flow-phase="adapt"]::before { opacity: .58; }
+
+.day-page[data-flow-phase="remembers"]::before,
+.day-page[data-flow-phase="questions"]::before { opacity: .34; }
+
+.day-flow-progress {
+  position: fixed;
+  z-index: 90;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--line) 48%, transparent);
+}
+
+.day-flow-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--steel);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--steel) 40%, transparent);
+  will-change: transform;
+}
+
+.day-spine > .moment {
+  opacity: .76;
+  transition: opacity 520ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+
+.day-spine > .moment.is-flow-visible { opacity: 1; }
+
+.day-spine > .moment.is-flow-active .moment-time {
+  color: var(--steel);
+  transition: color 260ms ease;
+}
+
+.day-spine > .moment.is-flow-active .moment-body::before {
+  border-color: var(--steel);
+  background: var(--steel);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--steel) 12%, transparent);
+  transition: background 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.day-story-stage {
+  transition: border-color 420ms ease, box-shadow 420ms ease;
+}
+
+.day-page[data-flow-phase="adapts"] .day-story-stage,
+.day-page[data-flow-phase="lenses"] .day-story-stage {
+  border-color: color-mix(in srgb, var(--steel) 38%, var(--line));
+  box-shadow: 0 18px 54px color-mix(in srgb, var(--steel) 9%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-page::before,
+  .day-spine > .moment,
+  .day-story-stage { transition: none; }
+  .day-flow-progress { display: none; }
+}

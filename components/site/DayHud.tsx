@@ -18,6 +18,7 @@ function toMinutes(time: string) {
 export default function DayHud() {
   const momentsRef = useRef<HTMLElement[]>([]);
   const railRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const nowRef = useRef<HTMLSpanElement>(null);
   const [ticks, setTicks] = useState<Tick[]>([]);
   const [active, setActive] = useState(0);
@@ -77,6 +78,19 @@ export default function DayHud() {
         setActive(index);
       }
 
+      // The day story owns its own progress (01–05); the moment rail steps
+      // aside while a chapter is on screen instead of reading the wrong moment.
+      const story = document.querySelector<HTMLElement>('.day-story-sequence');
+      const nav = navRef.current;
+      if (story && nav) {
+        const rect = story.getBoundingClientRect();
+        const inStory = rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2;
+        if (nav.classList.contains('is-story') !== inStory) {
+          nav.classList.toggle('is-story', inStory);
+          nav.toggleAttribute('inert', inStory);
+        }
+      }
+
       const spine = moments[0]?.closest<HTMLElement>('.day-spine');
       if (!spine || !railRef.current) return;
       const rect = spine.getBoundingClientRect();
@@ -126,7 +140,7 @@ export default function DayHud() {
   const current = ticks[active];
 
   return (
-    <nav className="day-hud" aria-label="Moments in the day">
+    <nav className="day-hud" aria-label="Moments in the day" ref={navRef}>
       <div className="day-hud-readout">
         <span className="day-hud-now mono" ref={nowRef}>
           {current?.time ?? ''}

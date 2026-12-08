@@ -5,6 +5,8 @@ import type { CSSProperties } from 'react';
 import DokkitMark from './DokkitMark';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
+const FLIGHT = 8400;
+const FALLBACK_SEAM = 280;
 
 const particles = [
   [-390, -190, 0], [-320, 112, 1], [-250, -42, 2], [-180, 220, 3],
@@ -15,6 +17,7 @@ const particles = [
 export default function DayArrival() {
   const [visible, setVisible] = useState(false);
   const [clock, setClock] = useState(() => new Date());
+  const [seam, setSeam] = useState(FALLBACK_SEAM);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
@@ -25,9 +28,42 @@ export default function DayArrival() {
       // Storage can be unavailable; the arrival remains skippable.
     }
     setVisible(true);
-    const fallback = window.setTimeout(() => setVisible(false), 12300);
-    return () => window.clearTimeout(fallback);
+    const fallback = window.setTimeout(() => setVisible(false), FLIGHT);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setVisible(false);
+    };
+    window.addEventListener('keydown', escape);
+    return () => {
+      window.clearTimeout(fallback);
+      window.removeEventListener('keydown', escape);
+    };
   }, []);
+
+  // The opening ends on the masthead's own day rail: the scene collapses onto
+  // that line, the curtain parts along it, and the real cover is already behind.
+  // Measure the rail so the seam is the header, not a guess.
+  useEffect(() => {
+    if (!visible) return;
+
+    const measure = () => {
+      const rail = document.querySelector<HTMLElement>('.masthead-day');
+      if (!rail) return;
+      const rect = rail.getBoundingClientRect();
+      if (rect.height > 0) setSeam(Math.round(rect.bottom - 4));
+    };
+
+    const frame = window.requestAnimationFrame(measure);
+    // Re-measure after fonts settle and just before the scene docks.
+    const early = window.setTimeout(measure, 900);
+    const late = window.setTimeout(measure, 5700);
+    window.addEventListener('resize', measure);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(early);
+      window.clearTimeout(late);
+      window.removeEventListener('resize', measure);
+    };
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -39,8 +75,8 @@ export default function DayArrival() {
 
   useEffect(() => {
     if (!visible) return;
-    document.body.classList.add('has-day-arrival');
-    return () => document.body.classList.remove('has-day-arrival');
+    document.body.classList.add('day-film');
+    return () => document.body.classList.remove('day-film');
   }, [visible]);
 
   if (!visible) return null;
@@ -58,10 +94,10 @@ export default function DayArrival() {
       className="day-arrival day-arrival-film"
       role="region"
       aria-label="Dokkit cinematic opening simulation"
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) setVisible(false);
-      }}
+      style={{ '--film-seam': `${seam}px` } as CSSProperties}
     >
+      <div className="film-flap is-top" aria-hidden="true" />
+      <div className="film-flap is-bottom" aria-hidden="true" />
       <div className="film-atmosphere" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
       <div className="film-brand" aria-hidden="true">
@@ -73,9 +109,10 @@ export default function DayArrival() {
       <div className="film-title" aria-hidden="true">
         <p>AN ORDINARY DAY, RECONSTRUCTED</p>
         <h2>A day takes shape.</h2>
-        <span>SIMULATION 01 <b>／</b> CAPTURE · FIT · ADAPT</span>
+        <span>SIMULATION 01 <b>/</b> CAPTURE · FIT · ADAPT</span>
       </div>
       <div className="film-act-two" aria-hidden="true"><span>02 / THE DAY MODEL</span>Fixed time holds. The rest finds room.</div>
+      <div className="film-scene-wrap">
       <svg className="film-scene" viewBox="0 0 1440 900" role="img"
         aria-label="A cinematic simulation of separate pieces of work converging into one structured day, with fixed commitments holding their place as flexible work finds room">
         <defs>
@@ -203,6 +240,7 @@ export default function DayArrival() {
           <path d="M 120 760 H 1320" />
         </g>
       </svg>
+      </div>
       <div className="film-footer" aria-hidden="true">
         <span>ONE DAY</span><span className="film-footer-line" /><span>INFINITE WAYS IT CAN CHANGE</span>
       </div>

@@ -24,7 +24,7 @@
 .day-page[data-flow-phase="problem"]::before { opacity: .24; }
 
 .day-page[data-flow-phase="fit"]::before,
-.day-page[data-flow-phase="adapts"]::before { opacity: .58; }
+.day-page[data-flow-phase="adapt"]::before { opacity: .58; }
 
 .day-page[data-flow-phase="remembers"]::before,
 .day-page[data-flow-phase="questions"]::before { opacity: .34; }

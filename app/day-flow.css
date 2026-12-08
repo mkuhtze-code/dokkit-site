@@ -85,3 +85,50 @@
   .day-story-stage { transition: none; }
   .day-flow-progress { display: none; }
 }
+
+/* The live console is the source of truth for the wider page atmosphere. */
+.day-page[data-day-state="open"]::before {
+  opacity: .22;
+}
+
+.day-page[data-day-state="room"]::before {
+  opacity: calc(.28 + var(--day-load, 0) * .2);
+}
+
+.day-page[data-day-state="filling"]::before {
+  opacity: .62;
+  background:
+    radial-gradient(ellipse 48rem 38rem at var(--flow-x) var(--flow-y),
+      color-mix(in srgb, var(--steel-wash) 78%, transparent), transparent 72%);
+}
+
+.day-page[data-day-state="tight"]::before {
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 48rem 38rem at var(--flow-x) var(--flow-y),
+      color-mix(in srgb, var(--hazard-bg) 72%, transparent), transparent 72%);
+}
+
+.day-page[data-day-state="tight"] .console-meter span {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hazard) 12%, transparent);
+}
+
+.day-page[data-day-state="tight"] .day-story-stage {
+  border-color: color-mix(in srgb, var(--hazard) 30%, var(--line));
+}
+
+.day-page[data-day-state="filling"] .day-story-stage {
+  border-color: color-mix(in srgb, var(--steel) 34%, var(--line));
+}
+
+.day-page[data-day-state="tight"] .day-story-live-dot {
+  background: var(--hazard);
+}
+
+.day-page[data-day-state="open"] .day-story-live-dot {
+  opacity: .42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-page[data-day-state]::before { transition: none; }
+}

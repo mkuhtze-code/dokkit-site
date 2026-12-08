@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useDay } from './DayContext';
 
 const phases = ['problem', 'adapt', 'understand', 'remember', 'lenses', 'reality', 'principles', 'people', 'questions'];
 
@@ -8,11 +9,12 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 /**
- * A page-level motion model. Scroll, pointer and active content all feed the
- * same set of CSS variables, so the site responds as one continuous surface.
+ * One page-level motion model. Scroll position, pointer position and the
+ * visitor's live day all feed the same persistent visual surface.
  */
 export default function DayFlow() {
   const progressRef = useRef<HTMLSpanElement>(null);
+  const { items, isSample, plan, now } = useDay();
 
   useEffect(() => {
     const page = document.querySelector<HTMLElement>('.day-page');
@@ -30,7 +32,6 @@ export default function DayFlow() {
     const setActive = (index: number) => {
       if (index === active || !moments[index]) return;
       active = index;
-      const moment = moments[index];
       page.dataset.flowPhase = phases[index] ?? 'today';
       page.dataset.flowIndex = String(index + 1).padStart(2, '0');
       moments.forEach((item, position) => {
@@ -99,6 +100,31 @@ export default function DayFlow() {
       page.style.removeProperty('--flow-y');
     };
   }, []);
+
+  useEffect(() => {
+    const page = document.querySelector<HTMLElement>('.day-page');
+    if (!page) return;
+
+    const state = plan.over || plan.carrying.length > 0
+      ? 'tight'
+      : items.length === 0
+        ? 'open'
+        : plan.percent >= 82
+          ? 'filling'
+          : 'room';
+
+    page.dataset.dayState = state;
+    page.style.setProperty('--day-load', String(Math.min(1, Math.max(0, plan.percent / 100))));
+    page.dataset.daySample = String(isSample);
+    page.dataset.dayClock = String(now);
+
+    return () => {
+      delete page.dataset.dayState;
+      delete page.dataset.daySample;
+      delete page.dataset.dayClock;
+      page.style.removeProperty('--day-load');
+    };
+  }, [items.length, isSample, plan.over, plan.carrying.length, plan.percent, now]);
 
   return (
     <div className="day-flow-progress" aria-hidden="true">

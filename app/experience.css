@@ -42,3 +42,92 @@ body { background:var(--x-paper); color:var(--x-ink); }
 @media (max-width:800px) { .experience-nav { grid-template-columns:1fr auto; height:64px; }.experience-nav nav { display:none; }.hero-copy { grid-template-columns:minmax(0,1fr); gap:38px; margin:48px 0; }.hero-copy h1 { font-size:clamp(62px,10vw,104px); }.hero-aside { max-width:390px; }.experience-hero { min-height:0; padding-top:56px; }.hero-product { max-width:900px; width:100%; margin:0 auto; }.intro-grid,.logic-head,.lenses-head,.lens-display,.experience-memory,.experience-faq { grid-template-columns:1fr; }.intro-grid { gap:34px; }.logic-head,.lenses-head { align-items:start; flex-direction:column; }.logic-head>p,.lenses-head>p { max-width:420px; }.principle-row { grid-template-columns:34px 1fr 20px; gap:14px; }.principle-row p { grid-column:2/3; }.principle-mark { grid-column:3; grid-row:1/3; }.lens-tabs { grid-template-columns:repeat(2,1fr); }.lens-tabs button:nth-child(2) { border-right:0; }.lens-tabs button:nth-child(-n+2) { border-bottom:1px solid rgba(241,239,230,.16); }.lens-display { gap:28px; }.experience-memory { gap:35px; }.memory-mark { flex-direction:row; align-items:center; }.experience-faq { gap:55px; }.live-heading { align-items:start; flex-direction:column; }.live-frame-top,.live-frame-foot { font-size:8px; }.live-frame .console { padding:18px; }.live-caption { font-size:8px; } }
 @media (max-width:480px) { .experience-nav { padding:0 18px; }.experience-nav-cta { padding:10px 11px; font-size:11px; }.experience-hero { min-height:0; padding:54px 22px 26px; }.hero-copy h1 { font-size:clamp(58px,14vw,78px); margin-bottom:30px; }.hero-product-top,.hero-product-foot { padding:11px 12px; font-size:7px; }.hero-product .console { padding:14px; }.hero-bottomline { gap:15px; font-size:8px; }.hero-coordinate { text-align:right; }.experience-intro,.experience-logic,.experience-lenses,.experience-faq { padding:76px 22px; }.principle-row { padding:22px 0; }.lens-tabs button { grid-template-columns:22px 1fr 14px; gap:7px; padding:16px 8px 16px 0; }.lens-tabs button strong { font-size:13px; }.lens-display-product { padding:14px; }.experience-memory { padding:76px 22px; }.experience .day-close { padding:82px 22px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.lens-display { animation:none; }.lens-tabs button { transition:none; } }
+
+/* ------------------------------------------------------------------
+   Homepage brand system
+   The landing page owns a deliberate light/dark editorial palette.
+   Pin its tokens here so OS dark-mode preferences cannot recolour the
+   live product, masthead, snapshots and closing sections independently.
+   ------------------------------------------------------------------ */
+body:has(.experience) {
+  color-scheme: light;
+  --paper: #f1efe6;
+  --paper-raised: #fffefa;
+  --ink: #1a2933;
+  --ink-soft: #4e5d66;
+  --ink-faint: #65737b;
+  --line: #d8d4c8;
+  --line-strong: #b9b5a9;
+  --steel: #2451d4;
+  --steel-dark: #1b3fae;
+  --steel-wash: #e3e9fb;
+  --steel-fill: #2451d4;
+  --steel-fill-hover: #1b3fae;
+  --signature: #2451d4;
+  --signature-wash: #e3e9fb;
+  --hazard: #b94b13;
+  --hazard-bg: #f8e6d8;
+  --moss: #237448;
+  --moss-bg: #dcebe1;
+  --paper-rgb: 241, 239, 230;
+  font-family: var(--font-inter), Inter, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+.experience {
+  --x-paper: #f1efe6;
+  --x-ink: #1a2933;
+  --x-blue: #2451d4;
+  --x-muted: #53616a;
+  --x-line: rgba(26,41,51,.2);
+  --x-mono: var(--font-space-mono), "Space Mono", monospace;
+  --x-display: var(--font-inter), Inter, sans-serif;
+  font-family: var(--font-inter), Inter, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+.experience :where(h1,h2,h3,h4,p,a,button,span,strong,small,li) {
+  font-family: inherit;
+}
+.experience :where(h1,h2,h3,h4) {
+  color: inherit;
+  font-weight: 650;
+}
+.experience :where(p) { text-wrap: pretty; }
+.experience .section-kicker,
+.experience .hero-index,
+.experience .hero-bottomline,
+.experience .hero-product-top,
+.experience .hero-product-foot,
+.experience .memory-mark {
+  font-family: var(--font-space-mono), "Space Mono", monospace;
+}
+.experience .section-kicker { color: #52616a; }
+.experience-lenses .section-kicker { color: rgba(241,239,230,.78); }
+.experience .intro-copy p,
+.experience .principle-row p,
+.experience .logic-head > p,
+.experience .memory-copy,
+.experience .experience-faq > div:first-child > p:not(.section-kicker) {
+  color: #4e5d66;
+}
+.experience-lenses .lenses-head > p,
+.experience-lenses .lens-display-copy p {
+  color: rgba(241,239,230,.82);
+}
+.experience .lens-tabs button { color: rgba(241,239,230,.72); }
+.experience .lens-tabs button.is-active,
+.experience .lens-tabs button:hover { color: #fffefa; }
+.experience .hero-aside p { color: rgba(241,239,230,.86); }
+.experience .hero-coordinate { color: rgba(241,239,230,.76); opacity: 1; }
+.experience .hero-product-top,
+.experience .hero-product-foot { color: #53616a; }
+.experience .hero-product-top span:first-child { color: #1a2933; }
+.experience .experience-text-link { color: #1b3fae; border-color: #1b3fae; }
+.experience .site-footer a,
+.experience .site-footer p { color: rgba(241,239,230,.82); }
+.experience .faq-panel { color: #1a2933; }
+.experience .day-close { color: #fffefa; }
+@media (prefers-color-scheme: dark) {
+  body:has(.experience) { color-scheme: light; }
+}

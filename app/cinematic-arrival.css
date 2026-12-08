@@ -1015,3 +1015,30 @@ body.day-film { overflow: hidden; }
   .day-arrival-film .film-card-link,
   .day-arrival-film .film-rail-sweep { transition: none; }
 }
+
+/* Release the animated SVG groups to chapter-state control. Their original
+   entrance keyframes otherwise keep winning over the interactive state. */
+.day-arrival-film .film-convergence,
+.day-arrival-film .film-fixed-anchor,
+.day-arrival-film .film-flex-node,
+.day-arrival-film .film-anchor-tether,
+.day-arrival-film .film-flex-tether,
+.day-arrival-film .film-labels,
+.day-arrival-film .film-timecode {
+  animation: none !important;
+}
+.day-arrival-film .film-convergence { opacity: .24; }
+.day-arrival-film .film-fixed-anchor,
+.day-arrival-film .film-flex-node { opacity: .08; }
+.day-arrival-film .film-anchor-tether,
+.day-arrival-film .film-flex-tether { opacity: .06; }
+.day-arrival-film .film-labels,
+.day-arrival-film .film-timecode { opacity: .18; }
+.day-arrival-film .film-scene-stage-0 .film-convergence { opacity: .24; }
+.day-arrival-film .film-scene-stage-1 .film-convergence { opacity: .72; }
+.day-arrival-film .film-scene-stage-1 .film-anchor-tether { opacity: .9; }
+.day-arrival-film .film-scene-stage-2 .film-convergence { opacity: .92; }
+.day-arrival-film .film-scene-stage-2 .film-anchor-tether,
+.day-arrival-film .film-scene-stage-2 .film-flex-tether { opacity: .88; }
+.day-arrival-film .film-scene-stage-3 .film-anchor-tether,
+.day-arrival-film .film-scene-stage-3 .film-flex-tether { opacity: 1; }

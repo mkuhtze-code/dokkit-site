@@ -14,7 +14,7 @@ const particles = [
 
 export default function DayArrival() {
   const [visible, setVisible] = useState(false);
-  const [clock, setClock] = useState<Date | null>(null);
+  const [clock, setClock] = useState(() => new Date());
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
@@ -30,11 +30,12 @@ export default function DayArrival() {
   }, []);
 
   useEffect(() => {
+    if (!visible) return;
     const tick = () => setClock(new Date());
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -45,12 +46,12 @@ export default function DayArrival() {
   if (!visible) return null;
 
   const pad = (value: number) => String(value).padStart(2, '0');
-  const hours = clock ? pad(clock.getHours()) : '--';
-  const minutes = clock ? pad(clock.getMinutes()) : '--';
-  const seconds = clock ? pad(clock.getSeconds()) : '--';
-  const dayRatio = clock ? (clock.getHours() * 3600 + clock.getMinutes() * 60 + clock.getSeconds()) / 86400 : 0;
-  const dateLine = clock ? clock.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Today';
-  const dayOfYear = clock ? Math.floor((clock.getTime() - new Date(clock.getFullYear(), 0, 0).getTime()) / 86400000) : null;
+  const hours = pad(clock.getHours());
+  const minutes = pad(clock.getMinutes());
+  const seconds = pad(clock.getSeconds());
+  const dayRatio = (clock.getHours() * 3600 + clock.getMinutes() * 60 + clock.getSeconds()) / 86400;
+  const dateLine = clock.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' });
+  const dayOfYear = Math.floor((clock.getTime() - new Date(clock.getFullYear(), 0, 0).getTime()) / 86400000);
 
   return (
     <div

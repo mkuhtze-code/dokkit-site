@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import DokkitMark from './DokkitMark';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
 const FLIGHT = 8400;
-const FALLBACK_SEAM = 280;
 
 const particles = [
   [-390, -190, 0], [-320, 112, 1], [-250, -42, 2], [-180, 220, 3],

@@ -25,7 +25,7 @@ export default function DayArrival() {
       // Storage can be unavailable; the arrival remains skippable.
     }
     setVisible(true);
-    const fallback = window.setTimeout(() => setVisible(false), 9700);
+    const fallback = window.setTimeout(() => setVisible(false), 12300);
     return () => window.clearTimeout(fallback);
   }, []);
 
@@ -128,6 +128,68 @@ export default function DayArrival() {
           <path className="film-anchor-tether" d="M 480 490 V 585" />
           <path className="film-flex-tether" d="M 690 470 V 555 M 900 467 V 555 M 1090 464 V 555" />
         </g>
+        <g className="film-work-cards">
+          <path className="film-card-link" d="M 480 421 V 360 H 370 M 690 470 V 535 H 660 M 900 421 V 360 H 1010 M 1090 470 V 535 H 1180" />
+          <g className="film-work-card film-work-card-fixed" transform="translate(250 270)">
+            <rect width="240" height="78" rx="5" />
+            <text className="film-card-time" x="16" y="21">09:00 / FIXED</text>
+            <text className="film-card-title" x="16" y="47">Site visit</text>
+            <text className="film-card-meta" x="16" y="64">PLACE · HOLDS ITS TIME</text>
+          </g>
+          <g className="film-work-card film-work-card-flex" transform="translate(535 535)">
+            <rect width="250" height="78" rx="5" />
+            <text className="film-card-time" x="16" y="21">45 MIN / FLEXIBLE</text>
+            <text className="film-card-title" x="16" y="47">Harbour St quote</text>
+            <text className="film-card-meta" x="16" y="64">WORK · FINDS AVAILABLE ROOM</text>
+          </g>
+          <g className="film-work-card film-work-card-fixed" transform="translate(890 270)">
+            <rect width="240" height="78" rx="5" />
+            <text className="film-card-time" x="16" y="21">11:30 / FIXED</text>
+            <text className="film-card-title" x="16" y="47">Client call</text>
+            <text className="film-card-meta" x="16" y="64">PLACE · HOLDS ITS TIME</text>
+          </g>
+          <g className="film-work-card film-work-card-flex" transform="translate(1080 535)">
+            <rect width="240" height="78" rx="5" />
+            <text className="film-card-time" x="16" y="21">30 MIN / FLEXIBLE</text>
+            <text className="film-card-title" x="16" y="47">Invoice run</text>
+            <text className="film-card-meta" x="16" y="64">WORK · FINDS AVAILABLE ROOM</text>
+          </g>
+        </g>
+        <g className="film-rail-ticks">
+          <path d="M 170 445 V 465" />
+          <path d="M 215.83333333333334 445 V 459" />
+          <path d="M 261.6666666666667 445 V 459" />
+          <path d="M 307.5 445 V 459" />
+          <path d="M 353.33333333333337 445 V 459" />
+          <path d="M 399.1666666666667 445 V 459" />
+          <path d="M 445 445 V 465" />
+          <path d="M 490.83333333333337 445 V 459" />
+          <path d="M 536.6666666666667 445 V 459" />
+          <path d="M 582.5 445 V 459" />
+          <path d="M 628.3333333333334 445 V 459" />
+          <path d="M 674.1666666666667 445 V 459" />
+          <path d="M 720 445 V 465" />
+          <path d="M 765.8333333333334 445 V 459" />
+          <path d="M 811.6666666666667 445 V 459" />
+          <path d="M 857.5 445 V 459" />
+          <path d="M 903.3333333333334 445 V 459" />
+          <path d="M 949.1666666666667 445 V 459" />
+          <path d="M 995 445 V 465" />
+          <path d="M 1040.8333333333335 445 V 459" />
+          <path d="M 1086.6666666666667 445 V 459" />
+          <path d="M 1132.5 445 V 459" />
+          <path d="M 1178.3333333333335 445 V 459" />
+          <path d="M 1224.1666666666667 445 V 459" />
+          <path d="M 1270 445 V 465" />
+          <path className="film-rail-current" d={`M ${170 + 1100 * dayRatio} 432 V 472`} />
+          <g className="film-rail-hours">
+            <text x="170" y="433" textAnchor="start">00</text>
+            <text x="445" y="433" textAnchor="middle">06</text>
+            <text x="720" y="433" textAnchor="middle">12</text>
+            <text x="995" y="433" textAnchor="middle">18</text>
+            <text x="1270" y="433" textAnchor="end">24</text>
+          </g>
+        </g>
         <g className="film-labels">
           <text x="480" y="620" textAnchor="middle">FIXED TIME</text>
           <text x="480" y="646" textAnchor="middle">HOLDS ITS PLACE</text>
@@ -145,91 +207,6 @@ export default function DayArrival() {
         <span>ONE DAY</span><span className="film-footer-line" /><span>INFINITE WAYS IT CAN CHANGE</span>
       </div>
 
-      <section className="film-landing-stage" aria-hidden="true">
-        <header className="site-masthead is-cover film-landing-masthead">
-          <div className="masthead-bar">
-            <span className="masthead-brand"><DokkitMark decorative /><span>Dokkit</span></span>
-            <nav className="site-nav-links masthead-nav">
-              <span><small className="masthead-nav-index mono">01</small>How it works</span>
-              <span><small className="masthead-nav-index mono">02</small>Features</span>
-              <span><small className="masthead-nav-index mono">03</small>About</span>
-              <span><small className="masthead-nav-index mono">04</small>FAQ</span>
-            </nav>
-            <div className="masthead-actions">
-              <span className="masthead-now mono">{hours}:{minutes}</span>
-              <span className="btn btn-ghost masthead-signin">Sign in</span>
-              <span className="btn btn-steel masthead-cta">Try Dokkit</span>
-            </div>
-            <div className="site-menu"><span className="film-menu-label">Menu</span></div>
-          </div>
-          <div className="masthead-launch">
-            <div className="masthead-launch-inner">
-              <div className="masthead-lede">
-                <p className="masthead-kicker mono">Know what fits</p>
-                <p className="masthead-statement">The day is already running.</p>
-              </div>
-              <div className="masthead-face">
-                <p className="masthead-clock" aria-hidden="true">
-                  <span className="masthead-clock-h mono">{hours}</span>
-                  <span className="masthead-clock-sep mono">:</span>
-                  <span className="masthead-clock-m mono">{minutes}</span>
-                  <span className="masthead-clock-s mono">{seconds}</span>
-                </p>
-                <p className="masthead-date mono">{dateLine}{dayOfYear ? <span> · Day {dayOfYear}</span> : null}</p>
-              </div>
-            </div>
-            <div className="masthead-day" style={{ '--day-ratio': dayRatio } as CSSProperties}>
-              {Array.from({ length: 25 }, (_, hour) => {
-                const major = hour % 6 === 0;
-                return (
-                  <span key={hour}>
-                    <i className={`masthead-day-tick${major ? ' is-major' : ''}`} style={{ left: hour === 24 ? 'calc(100% - 1px)' : `${(hour / 24) * 100}%` }} />
-                    {major ? <i className={`masthead-day-label mono${hour === 0 ? ' is-first' : ''}${hour === 24 ? ' is-last' : ''}`} style={{ left: `${(hour / 24) * 100}%` }}>{pad(hour)}</i> : null}
-                  </span>
-                );
-              })}
-              <i className="masthead-day-now" />
-            </div>
-          </div>
-        </header>
-        <section className="day-hero film-landing-hero">
-          <div className="day-hero-inner">
-            <p className="eyebrow">A thinking tool for real work</p>
-            <h1><span className="hero-line"><span>What&apos;s on</span></span>{' '}<span className="hero-line"><span>today?</span></span></h1>
-            <p className="section-lead">You don&apos;t need to do more. You need to know what fits. Put the day in the way it sounds in your head—Dokkit holds it, and tells you what still fits.</p>
-            <div className="film-landing-console-reveal">
-            <section className="console" aria-label="Today sample instrument">
-              <div className="console-head">
-                <p className="console-head-title"><span className="console-live-dot" />Today <span className="console-head-time mono">14:30</span><span className="console-sample-tag">sample</span></p>
-                <div className="console-meta"><span>2h 15m of 3h 30m</span><span className="console-meter"><span style={{ width: '64%' }} /></span><span className="mono">64%</span></div>
-              </div>
-              <div className="console-grid">
-                <div className="console-pane">
-                  <div className="console-form">
-                    <span className="console-label">What&apos;s on</span>
-                    <div className="console-field"><span className="console-caret">›</span><span className="film-console-placeholder">finish the Harbour St quote, site visit at 9, call Michael</span><span className="console-submit">Place it</span></div>
-                  </div>
-                  <p className="console-hint">Press <span className="mono">↵</span> to place it on the day. Commas and “at 9” are fine.</p>
-                  <div className="console-clock">
-                    <div className="console-clock-head"><span className="console-label">Move the day</span><span className="console-clock-value mono">14:30 · 3h 30m left</span></div>
-                    <div className="console-clock-track"><span className="console-clock-fill" style={{ width: '61%' }} /></div>
-                    <div className="console-clock-ticks mono"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
-                  </div>
-                  <div className="console-chips"><span className="console-chips-label">Try</span><span className="console-chip">+ Site visit at 9</span><span className="console-chip">+ Finish the quote</span></div>
-                </div>
-                <div className="console-board">
-                  <div className="console-period has-items"><div className="console-period-head"><span className="console-period-name">Morning</span><span className="console-period-range mono">6–12</span><span className="console-period-count mono">2</span></div><ul className="console-items"><li><span className="console-dot is-fixed" /><span className="console-item-title">Site visit</span><span className="console-item-mins mono">9am</span></li><li><span className="console-dot" /><span className="console-item-title">Finish the Harbour St quote</span><span className="console-item-mins mono">45m</span></li></ul></div>
-                  <div className="console-period"><div className="console-period-head"><span className="console-period-name">Midday</span><span className="console-period-range mono">12–15</span><span className="console-period-count mono">—</span></div></div>
-                  <div className="console-period has-items"><div className="console-period-head"><span className="console-period-name">Afternoon</span><span className="console-period-range mono">15–18</span><span className="console-period-count mono">1</span></div><ul className="console-items"><li><span className="console-dot" /><span className="console-item-title">Invoice run</span><span className="console-item-mins mono">30m</span></li></ul></div>
-                  <div className="console-period"><div className="console-period-head"><span className="console-period-name">Evening</span><span className="console-period-range mono">18–</span><span className="console-period-count mono">—</span></div></div>
-                </div>
-              </div>
-              <div className="console-readout"><DokkitMark decorative /><p>A sample day — 2h 15m of the 3h 30m left. Drag the day or type yours in.</p></div>
-            </section>
-            </div>
-          </div>
-        </section>
-      </section>
       <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>
         Skip intro <span aria-hidden="true">↗</span>
       </button>

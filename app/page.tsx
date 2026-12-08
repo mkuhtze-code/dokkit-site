@@ -15,11 +15,13 @@ import DayArrival from '@/components/site/DayArrival';
 import DaySpineProgress from '@/components/site/DaySpineProgress';
 import DayStorySequence from '@/components/site/DayStorySequence';
 import DayHud from '@/components/site/DayHud';
+import DayFlow from '@/components/site/DayFlow';
 import Magnetic from '@/components/site/Magnetic';
 import Tilt from '@/components/site/Tilt';
 import { AppLink } from '@/components/site/SiteChrome';
 import './landing.css';
 import './day-instrument.css';
+import './day-flow.css';
 
 const steps = [
   'Get the work out of your head.',
@@ -53,6 +55,7 @@ export default function Home() {
     <DayProvider>
       <DayArrival />
       <main className="day-page">
+        <DayFlow />
         <DayHud />
         <section className="day-hero">
           <div className="day-hero-inner">

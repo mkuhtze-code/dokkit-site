@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root { --x-paper:#f1efe6; --x-ink:#1a2933; --x-blue:#2451d4; --x-muted:#64717a; --x-line:rgba(26,41,51,.18); --x-mono:'DM Mono',monospace; --x-display:'Manrope','Inter',sans-serif; }
+:root { --x-paper:#f1efe6; --x-ink:#1a2933; --x-blue:#2451d4; --x-muted:#64717a; --x-line:rgba(26,41,51,.18); --x-mono:var(--font-mono),monospace; --x-display:var(--font-sans),'Inter',sans-serif; }
 html { scroll-behavior:smooth; }
 body { background:var(--x-paper); color:var(--x-ink); }
-.experience { position:relative; isolation:isolate; overflow:clip; background:var(--x-paper); color:var(--x-ink); font-family:'DM Sans','Inter',sans-serif; }
+.experience { position:relative; isolation:isolate; overflow:clip; background:var(--x-paper); color:var(--x-ink); font-family:var(--font-sans),'Inter',sans-serif; }
 .experience-grain { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.16; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
 .experience-nav { height:76px; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; padding:0 clamp(22px,5vw,84px); border-bottom:1px solid var(--x-line); position:relative; z-index:3; }
 .experience-brand { display:flex; align-items:center; gap:10px; color:var(--x-ink); text-decoration:none; font:700 13px var(--x-display); letter-spacing:.18em; }

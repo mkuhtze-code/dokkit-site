@@ -9,7 +9,6 @@ import MeetingsSnapshot from './MeetingsSnapshot';
 import TravelSnapshot from './TravelSnapshot';
 import PatternsSnapshot from './PatternsSnapshot';
 import FaqList from './FaqList';
-import { AppLink } from './SiteChrome';
 
 const lenses = [
   { id: 'jobs', number: '01', name: 'Jobs', line: 'The work has a wider life.', description: 'Keep the job, its moving parts and the work that belongs to it connected to the day.', Component: JobsSnapshot },

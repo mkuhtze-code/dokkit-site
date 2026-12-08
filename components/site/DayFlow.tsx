@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useDay } from './DayContext';
 
 const phases = ['problem', 'adapt', 'understand', 'remember', 'lenses', 'reality', 'principles', 'people', 'questions'];
 
@@ -13,6 +14,7 @@ const clamp = (value: number, min: number, max: number) =>
  */
 export default function DayFlow() {
   const progressRef = useRef<HTMLSpanElement>(null);
+  const { items, isSample, plan, now } = useDay();
 
   useEffect(() => {
     const page = document.querySelector<HTMLElement>('.day-page');
@@ -85,7 +87,31 @@ export default function DayFlow() {
     window.addEventListener('resize', requestUpdate);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
+    useEffect(() => {
+    const page = document.querySelector<HTMLElement>('.day-page');
+    if (!page) return;
+
+    const state = plan.over || plan.carrying.length > 0
+      ? 'tight'
+      : items.length === 0
+        ? 'open'
+        : plan.percent >= 82
+          ? 'filling'
+          : 'room';
+    page.dataset.dayState = state;
+    page.style.setProperty('--day-load', String(Math.min(1, Math.max(0, plan.percent / 100))));
+    page.dataset.daySample = String(isSample);
+    page.dataset.dayClock = String(now);
+
     return () => {
+      delete page.dataset.dayState;
+      delete page.dataset.daySample;
+      delete page.dataset.dayClock;
+      page.style.removeProperty('--day-load');
+    };
+  }, [items.length, isSample, plan.over, plan.carrying.length, plan.percent, now]);
+
+  return () => {
       if (frame) window.cancelAnimationFrame(frame);
       if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
       reveal.disconnect();

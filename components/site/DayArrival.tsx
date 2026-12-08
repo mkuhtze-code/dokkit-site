@@ -9,17 +9,13 @@ export default function DayArrival() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) {
-      return;
-    }
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
     try {
       if (window.sessionStorage.getItem(SESSION_KEY)) return;
       window.sessionStorage.setItem(SESSION_KEY, '1');
     } catch {
       // Storage can be unavailable; the arrival remains skippable.
     }
-
     setVisible(true);
     const fallback = window.setTimeout(() => setVisible(false), 5400);
     return () => window.clearTimeout(fallback);
@@ -34,106 +30,110 @@ export default function DayArrival() {
   if (!visible) return null;
 
   return (
-    <div
-      className="day-arrival"
-      role="region"
-      aria-label="Dokkit opening sequence"
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) setVisible(false);
-      }}
-    >
+    <div className="day-arrival" role="region" aria-label="Dokkit opening sequence"
+      onAnimationEnd={(event) => { if (event.target === event.currentTarget) setVisible(false); }}>
       <div className="day-arrival-atmosphere" aria-hidden="true" />
       <div className="day-arrival-content">
-        <div className="day-arrival-mark" aria-hidden="true">
-          <DokkitMark decorative />
-        </div>
-        <svg
-          className="day-arrival-scene"
-          viewBox="0 0 1200 680"
-          role="img"
-          aria-label="Scattered work resolves into a day with fixed commitments and flexible space"
-        >
+        <div className="day-arrival-mark" aria-hidden="true"><DokkitMark decorative /></div>
+        <svg className="day-arrival-scene" viewBox="0 0 1200 680" role="img"
+          aria-label="Dokkit captures a site visit, a quote and an invoice, then fits flexible work around a fixed appointment in the day">
           <defs>
-            <radialGradient id="arrival-glow">
-              <stop offset="0" stopColor="#6f91ff" stopOpacity=".32" />
-              <stop offset="1" stopColor="#6f91ff" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="arrival-rail" x1="0" x2="1">
-              <stop offset="0" stopColor="#6689ff" stopOpacity="0" />
-              <stop offset=".48" stopColor="#8eacff" />
-              <stop offset="1" stopColor="#6689ff" stopOpacity="0" />
+            <linearGradient id="arrival-steel" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#6689ff" stopOpacity=".42" />
+              <stop offset=".5" stopColor="#9bb3ff" />
+              <stop offset="1" stopColor="#6689ff" stopOpacity=".5" />
             </linearGradient>
-            <filter id="arrival-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="12" />
-            </filter>
           </defs>
-
-          <g className="arrival-grid" fill="none" stroke="#a8b7c4" strokeOpacity=".1">
-            {Array.from({ length: 17 }, (_, index) => (
-              <path key={`v-${index}`} d={`M ${90 + index * 64} 90 V 590`} />
-            ))}
-            {Array.from({ length: 8 }, (_, index) => (
-              <path key={`h-${index}`} d={`M 90 ${110 + index * 64} H 1110`} />
-            ))}
+          <g className="arrival-grid" fill="none" stroke="#a8b7c4" strokeOpacity=".12">
+            {Array.from({ length: 18 }, (_, i) => <path key={`v-${i}`} d={`M ${70+i*62} 74 V 606`} />)}
+            {Array.from({ length: 9 }, (_, i) => <path key={`h-${i}`} d={`M 70 ${92+i*62} H 1130`} />)}
           </g>
-
-          <ellipse className="arrival-aura" cx="600" cy="350" rx="390" ry="220" fill="url(#arrival-glow)" />
-
-          <g className="arrival-regions" fill="none">
-            <rect x="155" y="176" width="220" height="350" rx="18" />
-            <rect x="390" y="176" width="220" height="350" rx="18" />
-            <rect x="625" y="176" width="220" height="350" rx="18" />
-            <rect x="860" y="176" width="185" height="350" rx="18" />
+          <g className="arrival-workspace">
+            <rect className="arrival-window" x="72" y="92" width="1056" height="496" rx="18" />
+            <path className="arrival-window-rule" d="M 72 150 H 1128" />
+            <circle cx="101" cy="121" r="4" /><circle cx="118" cy="121" r="4" /><circle cx="135" cy="121" r="4" />
+            <g className="arrival-brand">
+              <text x="164" y="126">DOKKIT</text><path d="M 247 112 V 132" /><text x="270" y="126">TODAY</text>
+            </g>
+            <g className="arrival-top-readout"><text x="1000" y="125" textAnchor="end">14:30</text><text x="1090" y="125" textAnchor="end">LIVE DAY</text></g>
           </g>
-
-          <g className="arrival-guides" fill="none" stroke="#9aafc2" strokeWidth="1">
-            <path d="M 188 348 H 1015" />
-            <path d="M 265 238 V 470 M 500 238 V 470 M 735 238 V 470 M 950 238 V 470" />
+          <g className="arrival-capture">
+            <rect className="arrival-panel" x="94" y="174" width="300" height="382" rx="10" />
+            <text className="arrival-eyebrow" x="120" y="211">01 / CAPTURE</text>
+            <text className="arrival-panel-title" x="120" y="250">Get it out of your head.</text>
+            <rect className="arrival-input" x="120" y="276" width="248" height="58" rx="6" />
+            <text className="arrival-input-prompt" x="139" y="310">What's on today?</text>
+            <path className="arrival-input-caret" d="M 344 294 V 316" />
+            <g className="arrival-capture-row capture-one">
+              <circle cx="132" cy="370" r="4" /><text x="148" y="375">Finish the Harbour St quote</text><text className="arrival-row-meta" x="365" y="375" textAnchor="end">45m</text>
+            </g>
+            <path className="arrival-row-rule" d="M 120 391 H 368" />
+            <g className="arrival-capture-row capture-two">
+              <circle className="arrival-fixed-dot" cx="132" cy="423" r="4" /><text x="148" y="428">Site visit</text><text className="arrival-row-meta" x="365" y="428" textAnchor="end">9am</text>
+            </g>
+            <path className="arrival-row-rule" d="M 120 444 H 368" />
+            <g className="arrival-capture-row capture-three">
+              <circle cx="132" cy="476" r="4" /><text x="148" y="481">Invoice run</text><text className="arrival-row-meta" x="365" y="481" textAnchor="end">30m</text>
+            </g>
+            <g className="arrival-capture-foot"><path d="M 120 516 H 368" /><text x="120" y="539">THREE PIECES OF REAL WORK</text></g>
           </g>
-
-          <g className="arrival-threads" fill="none" stroke="#83a0ff" strokeWidth="1.5">
-            <path d="M 120 150 C 245 145 255 260 330 345" />
-            <path d="M 1065 130 C 990 175 930 260 735 345" />
-            <path d="M 140 520 C 300 505 405 430 500 365" />
-            <path d="M 1090 520 C 970 505 900 440 835 365" />
-            <path d="M 430 110 C 440 220 480 280 500 345" />
-            <path d="M 790 570 C 790 480 760 410 735 365" />
+          <g className="arrival-day">
+            <rect className="arrival-panel" x="414" y="174" width="692" height="382" rx="10" />
+            <text className="arrival-eyebrow" x="440" y="211">02 / FIT THE DAY</text>
+            <text className="arrival-panel-title" x="440" y="250">A day with room to move.</text>
+            <g className="arrival-capacity">
+              <text x="1080" y="211" textAnchor="end">1H 45M BOOKED</text>
+              <text x="1080" y="235" textAnchor="end">OF 3H 30M AVAILABLE</text>
+              <rect x="440" y="269" width="640" height="4" rx="2" />
+              <rect className="arrival-capacity-fill" x="440" y="269" width="410" height="4" rx="2" />
+              <text className="arrival-capacity-spare" x="1080" y="295" textAnchor="end">2H 15M SPARE</text>
+            </g>
+            <g className="arrival-period period-morning">
+              <rect className="arrival-period-bg" x="440" y="316" width="640" height="48" rx="5" />
+              <text className="arrival-period-name" x="458" y="345">MORNING</text>
+              <rect className="arrival-task" x="610" y="327" width="204" height="26" rx="4" />
+              <text className="arrival-task-label" x="622" y="344">Harbour St quote</text>
+              <text className="arrival-task-duration" x="800" y="344" textAnchor="end">45m</text>
+              <rect className="arrival-fixed-task" x="831" y="327" width="230" height="26" rx="4" />
+              <circle className="arrival-fixed-indicator" cx="846" cy="340" r="4" />
+              <text className="arrival-fixed-label" x="858" y="344">SITE VISIT · 9AM</text>
+              <text className="arrival-fixed-tag" x="1048" y="344" textAnchor="end">FIXED</text>
+            </g>
+            <g className="arrival-period period-midday">
+              <rect className="arrival-period-bg" x="440" y="372" width="640" height="40" rx="5" />
+              <text className="arrival-period-name" x="458" y="397">MIDDAY</text>
+              <path className="arrival-empty-line" d="M 610 392 H 1058" />
+              <text className="arrival-empty-label" x="834" y="397" textAnchor="middle">ROOM TO PLACE WORK</text>
+            </g>
+            <g className="arrival-period period-afternoon">
+              <rect className="arrival-period-bg" x="440" y="420" width="640" height="48" rx="5" />
+              <text className="arrival-period-name" x="458" y="449">AFTERNOON</text>
+              <rect className="arrival-task arrival-task-secondary" x="610" y="431" width="174" height="26" rx="4" />
+              <text className="arrival-task-label" x="622" y="448">Invoice run</text>
+              <text className="arrival-task-duration" x="770" y="448" textAnchor="end">30m</text>
+              <path className="arrival-empty-line" d="M 800 444 H 1058" />
+            </g>
+            <g className="arrival-period period-evening">
+              <rect className="arrival-period-bg" x="440" y="476" width="640" height="40" rx="5" />
+              <text className="arrival-period-name" x="458" y="501">EVENING</text><path className="arrival-empty-line" d="M 610 496 H 1058" />
+            </g>
+            <g className="arrival-carry">
+              <path d="M 440 532 H 1080" /><circle cx="450" cy="545" r="3" />
+              <text x="462" y="549">CARRYING FORWARD</text>
+              <text className="arrival-carry-status" x="1080" y="549" textAnchor="end">NOTHING DROPPED</text>
+            </g>
           </g>
-
-          <g className="arrival-fragments">
-            <circle className="arrival-fragment fragment-a" cx="330" cy="345" r="7" />
-            <circle className="arrival-fragment fragment-b" cx="500" cy="365" r="7" />
-            <circle className="arrival-fragment fragment-c" cx="735" cy="345" r="7" />
-            <circle className="arrival-fragment fragment-d" cx="835" cy="365" r="7" />
-            <circle className="arrival-fragment fragment-e" cx="265" cy="286" r="5" />
-            <circle className="arrival-fragment fragment-f" cx="950" cy="418" r="5" />
-            <circle className="arrival-fragment fragment-g" cx="500" cy="450" r="4" />
-            <circle className="arrival-fragment fragment-h" cx="735" cy="270" r="4" />
+          <g className="arrival-timeline">
+            <path className="arrival-timeline-base" d="M 94 620 H 1106" />
+            <path className="arrival-timeline-active" d="M 94 620 H 714" />
+            {Array.from({ length: 13 }, (_, i) => <path className="arrival-timeline-tick" key={i} d={`M ${94+i*84.33} 614 V 626`} />)}
+            <text x="94" y="648">09:00</text><text x="431" y="648" textAnchor="middle">12:00</text>
+            <text x="768" y="648" textAnchor="middle">15:00</text><text x="1106" y="648" textAnchor="end">18:00</text>
+            <g className="arrival-now-marker">
+              <path d="M 714 605 V 633" /><circle cx="714" cy="620" r="5" />
+              <text x="714" y="597" textAnchor="middle">14:30 NOW</text>
+            </g>
           </g>
-
-          <g className="arrival-work" fill="none">
-            <rect className="arrival-work-bar work-a" x="410" y="310" width="118" height="18" rx="9" />
-            <rect className="arrival-work-bar work-b" x="570" y="390" width="142" height="18" rx="9" />
-            <rect className="arrival-work-bar work-c" x="790" y="310" width="112" height="18" rx="9" />
-            <rect className="arrival-work-bar work-d" x="285" y="390" width="92" height="18" rx="9" />
-          </g>
-
-          <g className="arrival-fixed">
-            <circle className="arrival-fixed-halo" cx="330" cy="348" r="38" />
-            <circle className="arrival-fixed-ring" cx="330" cy="348" r="17" />
-            <circle className="arrival-fixed-core" cx="330" cy="348" r="4" />
-            <circle className="arrival-fixed-halo" cx="835" cy="348" r="38" />
-            <circle className="arrival-fixed-ring" cx="835" cy="348" r="17" />
-            <circle className="arrival-fixed-core" cx="835" cy="348" r="4" />
-          </g>
-
-          <path className="arrival-main-rail" d="M 185 348 H 1015" />
-          <g className="arrival-ticks">
-            {Array.from({ length: 25 }, (_, index) => (
-              <path key={index} d={`M ${185 + index * 34.5} 340 V 356`} />
-            ))}
-          </g>
-          <circle className="arrival-now" cx="600" cy="348" r="5" />
         </svg>
       </div>
       <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>

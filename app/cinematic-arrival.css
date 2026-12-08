@@ -260,7 +260,7 @@
 .film-landing-masthead .masthead-day-label,
 .film-landing-masthead .masthead-day-now { font-style: normal; }
 .film-landing-hero {
-  padding-top: var(--space-12);
+  padding-top: var(--space-16);
   padding-bottom: var(--space-8);
 }
 .film-landing-hero .day-hero-inner {
@@ -318,6 +318,8 @@
   .film-landing-masthead .masthead-brand { font-size: 1.2rem; }
   .film-landing-masthead .masthead-brand .dokkit-mark { width: 25px; height: 25px; }
   .film-landing-masthead .masthead-actions { margin-left: auto; }
+  .film-landing-masthead .site-menu { display: block; margin-left: .5rem; }
+  .film-landing-masthead .film-menu-label { color: var(--ink-soft); font-size: var(--text-sm); font-weight: 600; }
   .film-landing-masthead .masthead-cta { min-height: 34px; padding: .45rem .85rem; font-size: 11px; }
   .film-landing-masthead .masthead-launch-inner { padding-top: 1rem; gap: .75rem; }
   .film-landing-masthead .masthead-statement { font-size: clamp(1.6rem, 7vw, 2.5rem); }

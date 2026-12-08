@@ -850,3 +850,15 @@ body.day-film { overflow: hidden; }
 @media (prefers-reduced-motion:reduce) {
   .day-arrival-film { display:none; }
 }
+
+/* Mobile retains the actual work cards; stage emphasis is applied without
+   fighting the entrance animation's opacity fill mode. */
+@media (max-width:700px) {
+  .day-arrival-film .film-work-cards { display:block; }
+}
+.film-scene-stage-0 .film-work-cards { filter:brightness(.55) saturate(.55); }
+.film-scene-stage-1 .film-work-card-flex { filter:brightness(.42) saturate(.5); }
+.film-scene-stage-1 .film-work-card-fixed { filter:brightness(1.15); }
+.film-scene-stage-2 .film-work-card-fixed { filter:brightness(.58) saturate(.55); }
+.film-scene-stage-2 .film-work-card-flex { filter:brightness(1.2); }
+.film-scene-stage-3 .film-work-cards { filter:brightness(1.15); }

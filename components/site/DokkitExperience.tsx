@@ -9,8 +9,7 @@ import MeetingsSnapshot from './MeetingsSnapshot';
 import TravelSnapshot from './TravelSnapshot';
 import PatternsSnapshot from './PatternsSnapshot';
 import FaqList from './FaqList';
-import DokkitMark from './DokkitMark';
-import { AppLink, SiteFooter } from './SiteChrome';
+import { AppLink } from './SiteChrome';
 
 const lenses = [
   { id: 'jobs', number: '01', name: 'Jobs', line: 'The work has a wider life.', description: 'Keep the job, its moving parts and the work that belongs to it connected to the day.', Component: JobsSnapshot },
@@ -33,15 +32,6 @@ export default function DokkitExperience() {
   return (
     <main className="experience">
       <div className="experience-grain" aria-hidden="true" />
-      <header className="experience-nav">
-        <Link href="/" className="experience-brand"><DokkitMark /><span>DOKKIT</span></Link>
-        <nav aria-label="Main navigation">
-          <a href="#day">The day</a>
-          <a href="#system">The system</a>
-          <a href="#lenses">The lenses</a>
-        </nav>
-        <AppLink className="experience-nav-cta">Open Dokkit <span>↗</span></AppLink>
-      </header>
 
       <section className="experience-hero" id="top">
         <div className="hero-index"><span>01</span><i /> A BETTER WAY TO HOLD THE DAY</div>
@@ -120,7 +110,6 @@ export default function DokkitExperience() {
       </section>
 
       <DayClose />
-      <SiteFooter />
     </main>
   );
 }

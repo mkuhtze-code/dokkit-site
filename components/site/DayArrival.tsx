@@ -1,12 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import type { CSSProperties } from 'react';
-import DokkitMark from './DokkitMark';
+import { useEffect, useState, type CSSProperties } from 'react';
 
 const SESSION_KEY = 'dokkit-cinematic-arrival';
-const FLIGHT = 8400;
-const FALLBACK_SEAM = 280;
 
 const particles = [
   [-390, -190, 0], [-320, 112, 1], [-250, -42, 2], [-180, 220, 3],
@@ -17,7 +13,8 @@ const particles = [
 export default function DayArrival() {
   const [visible, setVisible] = useState(false);
   const [clock, setClock] = useState(() => new Date());
-  const [seam, setSeam] = useState(FALLBACK_SEAM);
+  const [stage, setStage] = useState(0);
+  const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.hash) return;
@@ -28,40 +25,27 @@ export default function DayArrival() {
       // Storage can be unavailable; the arrival remains skippable.
     }
     setVisible(true);
-    const fallback = window.setTimeout(() => setVisible(false), FLIGHT);
     const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setVisible(false);
+      if (event.key === 'Escape') setLeaving(true);
+      if (event.key === 'ArrowRight' || event.key === 'Enter') {
+        setStage((current) => Math.min(3, current + 1));
+      }
+      if (event.key === 'ArrowLeft') setStage((current) => Math.max(0, current - 1));
     };
     window.addEventListener('keydown', escape);
     return () => {
-      window.clearTimeout(fallback);
       window.removeEventListener('keydown', escape);
     };
   }, []);
 
-  // The opening ends on the masthead's own day rail: the scene collapses onto
-  // that line, the curtain parts along it, and the real cover is already behind.
-  // Measure the rail so the seam is the header, not a guess.
   useEffect(() => {
     if (!visible) return;
-
-    const measure = () => {
-      const rail = document.querySelector<HTMLElement>('.masthead-day');
-      if (!rail) return;
-      const rect = rail.getBoundingClientRect();
-      if (rect.height > 0) setSeam(Math.round(rect.bottom - 4));
-    };
-
-    const frame = window.requestAnimationFrame(measure);
-    // Re-measure after fonts settle and just before the scene docks.
-    const early = window.setTimeout(measure, 900);
-    const late = window.setTimeout(measure, 5700);
-    window.addEventListener('resize', measure);
+    window.dispatchEvent(new Event('dokkit:arrival-active'));
+    const skip = () => setLeaving(true);
+    window.addEventListener('dokkit:arrival-skip', skip);
     return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(early);
-      window.clearTimeout(late);
-      window.removeEventListener('resize', measure);
+      window.removeEventListener('dokkit:arrival-skip', skip);
+      window.dispatchEvent(new Event('dokkit:arrival-ended'));
     };
   }, [visible]);
 
@@ -91,29 +75,46 @@ export default function DayArrival() {
 
   return (
     <div
-      className="day-arrival day-arrival-film"
+      className={`day-arrival day-arrival-film${leaving ? " is-leaving" : ""}`}
+      onTransitionEnd={(event) => { if (event.target === event.currentTarget && leaving) setVisible(false); }}
       role="region"
       aria-label="Dokkit cinematic opening simulation"
-      style={{ '--film-seam': `${seam}px` } as CSSProperties}
     >
-      <div className="film-flap is-top" aria-hidden="true" />
-      <div className="film-flap is-bottom" aria-hidden="true" />
+      <div className="film-flap" aria-hidden="true" />
       <div className="film-atmosphere" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
-      <div className="film-brand" aria-hidden="true">
-        <DokkitMark decorative />
-        <span>DOKKIT</span>
-        <i />
-        <span>DAY INSTRUMENT</span>
+      <div className="film-interface" aria-live="polite">
+        <div className="film-stage-copy" key={stage}>
+          <p>THE DOKKIT DAY / 0{stage + 1} — 04</p>
+          <h2>{[
+            "Work arrives from everywhere.",
+            "Fixed time holds its place.",
+            "Flexible work finds room.",
+            "One day. Held together."
+          ][stage]}</h2>
+          <span>{[
+            "Jobs, conversations, commitments and loose ends enter the same picture.",
+            "Appointments and real-world commitments become anchors. They do not drift to make a plan look tidy.",
+            "The remaining work is fitted around what is already true, using the time that actually exists.",
+            "The day becomes a live instrument: clear enough to act on, flexible enough to change."
+          ][stage]}</span>
+        </div>
+        <div className="film-stage-controls">
+          <div className="film-stage-progress" aria-label="Introduction chapters">
+            {["Work arrives", "Fixed time", "Room to move", "The day"].map((label, index) => (
+              <button key={label} type="button" className={index === stage ? "is-active" : index < stage ? "is-complete" : ""}
+                aria-label={`Show chapter ${index + 1}: ${label}`} aria-current={index === stage ? "step" : undefined}
+                onClick={() => setStage(index)}><span /></button>
+            ))}
+          </div>
+          <button className="film-stage-next" type="button"
+            onClick={() => stage === 3 ? setLeaving(true) : setStage((current) => Math.min(3, current + 1))}>
+            {stage === 3 ? "Enter the day" : "Continue"} <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </div>
-      <div className="film-title" aria-hidden="true">
-        <p>AN ORDINARY DAY, RECONSTRUCTED</p>
-        <h2>A day takes shape.</h2>
-        <span>SIMULATION 01 <b>/</b> CAPTURE · FIT · ADAPT</span>
-      </div>
-      <div className="film-act-two" aria-hidden="true"><span>02 / THE DAY MODEL</span>Fixed time holds. The rest finds room.</div>
       <div className="film-scene-wrap">
-      <svg className="film-scene" viewBox="0 0 1440 900" role="img"
+      <svg className={`film-scene film-scene-stage-${stage}`} viewBox="0 0 1440 900" role="img"
         aria-label="A cinematic simulation of separate pieces of work converging into one structured day, with fixed commitments holding their place as flexible work finds room">
         <defs>
           <radialGradient id="film-core">
@@ -245,9 +246,6 @@ export default function DayArrival() {
         <span>ONE DAY</span><span className="film-footer-line" /><span>INFINITE WAYS IT CAN CHANGE</span>
       </div>
 
-      <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>
-        Skip intro <span aria-hidden="true">↗</span>
-      </button>
     </div>
   );
 }

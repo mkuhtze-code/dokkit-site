@@ -1,14 +1,11 @@
 /* ------------------------------------------------------------------
    Cinematic arrival
-   A dark field resolves into the day, collapses onto the masthead's own
-   day rail, and the cover is revealed from that line outward. The last
-   beat is measured against the real header, so there is no strip, no
-   second entrance and no cut: the opening and the cover share a rail.
+   A dark field resolves into the day, then clears to reveal the actual
+   homepage and its live day instrument underneath.
    ------------------------------------------------------------------ */
 
 .day-arrival-film {
   --film-ink: #07111d;
-  --film-seam: 280px;
   background: transparent;
   animation: none;
 }
@@ -19,38 +16,18 @@ body.day-film {
   overflow: hidden;
 }
 
-/* The dark screen, in two halves that part along the header rail ----- */
+/* One curtain clears to reveal the actual homepage beneath it. */
 .film-flap {
   position: absolute;
-  right: 0;
-  left: 0;
+  inset: 0;
   z-index: 0;
   background: var(--film-ink);
-  will-change: transform;
+  animation: film-curtain-clear 1000ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
+  will-change: opacity;
 }
 
-.film-flap.is-top {
-  top: 0;
-  height: var(--film-seam);
-  animation: film-lift-top 950ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
-}
-
-.film-flap.is-bottom {
-  top: var(--film-seam);
-  bottom: 0;
-  animation: film-lift-bottom 950ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
-}
-
-@keyframes film-lift-top {
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes film-lift-bottom {
-  to {
-    transform: translateY(100%);
-  }
+@keyframes film-curtain-clear {
+  to { opacity: 0; }
 }
 
 .film-atmosphere {
@@ -176,7 +153,7 @@ body.day-film {
   inset: 0;
   z-index: 3;
   transform-origin: 50% 49%;
-  animation: film-dock 700ms cubic-bezier(.7, 0, .24, 1) 6.4s both;
+  animation: film-release 900ms cubic-bezier(.7, 0, .24, 1) 6.35s both;
   will-change: transform, opacity;
 }
 
@@ -528,15 +505,9 @@ body.day-film {
   }
 }
 
-@keyframes film-dock {
-  from {
-    transform: none;
-    opacity: 1;
-  }
-  to {
-    transform: translateY(calc(var(--film-seam) - 49vh)) scaleY(.05);
-    opacity: .8;
-  }
+@keyframes film-release {
+  from { transform: scale(1); opacity: 1; filter: blur(0); }
+  to { transform: scale(.96); opacity: 0; filter: blur(8px); }
 }
 
 @keyframes film-coordinate-in {
@@ -729,3 +700,165 @@ body.day-film {
     display: none;
   }
 }
+
+/* The cinematic sequence shares the site's persistent masthead. */
+.film-brand, .day-arrival-film .day-arrival-skip { display: none !important; }
+body.day-film .site-masthead {
+  position: relative;
+  z-index: 1100;
+  border-bottom-color: rgba(241,239,230,.16);
+  background: rgba(7,17,29,.72);
+  color: #f1efe6;
+  backdrop-filter: blur(14px);
+}
+body.day-film .masthead-launch,
+body.day-film .masthead-dock { visibility: hidden; }
+body.day-film .masthead-brand,
+body.day-film .masthead-nav a,
+body.day-film .masthead-now,
+body.day-film .site-menu summary { color: #f1efe6; }
+body.day-film .masthead-brand .dokkit-mark { filter: brightness(0) invert(1); }
+body.day-film .masthead-nav-index { color: rgba(241,239,230,.5); }
+body.day-film .masthead-signin { color: rgba(241,239,230,.8); }
+body.day-film .masthead-cta { background: #2451d4; color: #fff; }
+.masthead-skip {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 36px;
+  padding: .55rem .9rem; border: 1px solid rgba(241,239,230,.28);
+  border-radius: 999px; background: transparent; color: #f1efe6;
+  font: 500 11px/1 var(--font-inter),sans-serif; cursor: pointer;
+}
+.masthead-skip:hover { border-color: rgba(241,239,230,.7); background: rgba(241,239,230,.08); }
+
+/* A guided arrival: the visitor moves through the idea, not past a timed clip. */
+.day-arrival-film {
+  z-index: 1050;
+  opacity: 1;
+  transition: opacity 850ms cubic-bezier(.7,0,.2,1);
+}
+.day-arrival-film.is-leaving { opacity: 0; pointer-events: none; }
+body.day-film { overflow: hidden; }
+.day-arrival-film .film-flap { animation: none; opacity: 1; }
+.day-arrival-film .film-atmosphere {
+  opacity: 1;
+  animation: film-atmosphere-hold 3.2s ease-out both;
+}
+@keyframes film-atmosphere-hold {
+  0% { opacity: 0; transform: scale(.72); }
+  55% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: .72; transform: scale(1); }
+}
+.day-arrival-film .film-grain { animation: film-grain-drift 12s linear infinite; }
+.day-arrival-film .film-title,
+.day-arrival-film .film-act-two { display: none; }
+.day-arrival-film .film-scene-wrap { animation: none; }
+.day-arrival-film .film-scene {
+  opacity: 1;
+  animation: film-scene-settle 1.8s cubic-bezier(.16,.78,.22,1) both;
+  transform: translate(-50%,-50%) scale(1);
+}
+@keyframes film-scene-settle {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(1.16); filter: blur(16px); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); filter: blur(0); }
+}
+.day-arrival-film .film-work-cards { animation: film-cards-in 850ms cubic-bezier(.16,.78,.22,1) 1.2s both; }
+.day-arrival-film .film-footer { animation: film-copy-in 800ms ease 1.2s both; }
+.day-arrival-film .film-interface {
+  position: absolute;
+  z-index: 8;
+  top: clamp(6.5rem, 15vh, 10rem);
+  left: 50%;
+  width: min(88vw, 860px);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.4rem, 4vh, 3rem);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.film-stage-copy { max-width: 760px; animation: film-copy-in 600ms cubic-bezier(.2,.7,.2,1) both; }
+.film-stage-copy p {
+  margin: 0 0 .9rem;
+  color: #9bb3ff;
+  font: 500 9px/1.4 var(--font-jetbrains-mono),monospace;
+  letter-spacing: .2em;
+}
+.film-stage-copy h2 {
+  margin: 0 0 .8rem;
+  color: #f1efe6;
+  font: 550 clamp(2rem,5.4vw,4.6rem)/.98 var(--font-inter),sans-serif;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.film-stage-copy span {
+  display: block;
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(210,222,239,.72);
+  font: 400 clamp(.82rem,1.4vw,1rem)/1.6 var(--font-inter),sans-serif;
+}
+.film-stage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem,4vw,3rem);
+}
+.film-stage-progress { display:flex; align-items:center; gap:8px; }
+.film-stage-progress button {
+  width: 28px; height: 28px; display:grid; place-items:center;
+  padding:0; border:0; background:transparent; cursor:pointer;
+}
+.film-stage-progress button span {
+  display:block; width:18px; height:2px;
+  background:rgba(210,222,239,.25); transition:width 250ms ease,background 250ms ease;
+}
+.film-stage-progress button.is-active span { width:28px; background:#9bb3ff; }
+.film-stage-progress button.is-complete span { background:rgba(155,179,255,.7); }
+.film-stage-progress button:focus-visible,.film-stage-next:focus-visible {
+  outline:2px solid #c7d5ff; outline-offset:4px;
+}
+.film-stage-next {
+  display:inline-flex; align-items:center; gap:1.4rem;
+  min-height:46px; padding:0 18px;
+  border:1px solid rgba(190,205,226,.42); border-radius:2px;
+  background:rgba(36,81,212,.9); color:#fff;
+  font:600 12px var(--font-inter),sans-serif; cursor:pointer;
+  transition:background 180ms ease,border-color 180ms ease,transform 180ms ease;
+}
+.film-stage-next:hover { background:#3864e4; border-color:#9bb3ff; transform:translateY(-2px); }
+.film-scene-stage-0 .film-work-cards { opacity:.24; }
+.film-scene-stage-1 .film-work-card-flex { opacity:.24; }
+.film-scene-stage-1 .film-fixed-anchor { filter:drop-shadow(0 0 14px rgba(155,179,255,.7)); }
+.film-scene-stage-2 .film-work-card-fixed { opacity:.5; }
+.film-scene-stage-2 .film-flex-node { filter:drop-shadow(0 0 14px rgba(155,179,255,.8)); }
+.film-scene-stage-3 .film-work-cards { opacity:1; }
+.film-scene-stage-3 .film-convergence { filter:drop-shadow(0 0 12px rgba(120,153,255,.5)); }
+@media (max-width:700px) {
+  .day-arrival-film .film-interface {
+    top: 12%;
+    width: calc(100vw - 2rem);
+    gap: 1rem;
+  }
+  .film-stage-copy h2 { font-size:clamp(2rem,9vw,3.2rem); }
+  .film-stage-copy span { max-width:34ch; font-size:12px; }
+  .film-stage-controls { flex-direction:column; gap:.7rem; }
+  .film-stage-next { min-height:42px; }
+  .day-arrival-film .film-scene {
+    top: 56%; width: 155vw; height: 62vh;
+    transform:translate(-50%,-50%) scale(1);
+  }
+  .day-arrival-film .film-footer { bottom:1.25rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .day-arrival-film { display:none; }
+}
+
+/* Mobile retains the actual work cards; stage emphasis is applied without
+   fighting the entrance animation's opacity fill mode. */
+@media (max-width:700px) {
+  .day-arrival-film .film-work-cards { display:block; }
+}
+.film-scene-stage-0 .film-work-cards { filter:brightness(.55) saturate(.55); }
+.film-scene-stage-1 .film-work-card-flex { filter:brightness(.42) saturate(.5); }
+.film-scene-stage-1 .film-work-card-fixed { filter:brightness(1.15); }
+.film-scene-stage-2 .film-work-card-fixed { filter:brightness(.58) saturate(.55); }
+.film-scene-stage-2 .film-work-card-flex { filter:brightness(1.2); }
+.film-scene-stage-3 .film-work-cards { filter:brightness(1.15); }

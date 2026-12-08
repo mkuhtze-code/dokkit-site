@@ -36,8 +36,7 @@ export default function DayArrival() {
   return (
     <div
       className="day-arrival"
-      role="dialog"
-      aria-modal="true"
+      role="region"
       aria-label="Dokkit opening sequence"
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) setVisible(false);

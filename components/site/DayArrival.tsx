@@ -91,13 +91,13 @@ export default function DayArrival() {
             <g className="arrival-period period-morning">
               <rect className="arrival-period-bg" x="440" y="316" width="640" height="48" rx="5" />
               <text className="arrival-period-name" x="458" y="345">MORNING</text>
-              <rect className="arrival-task" x="610" y="327" width="204" height="26" rx="4" />
-              <text className="arrival-task-label" x="622" y="344">Harbour St quote</text>
-              <text className="arrival-task-duration" x="800" y="344" textAnchor="end">45m</text>
-              <rect className="arrival-fixed-task" x="831" y="327" width="230" height="26" rx="4" />
-              <circle className="arrival-fixed-indicator" cx="846" cy="340" r="4" />
-              <text className="arrival-fixed-label" x="858" y="344">SITE VISIT · 9AM</text>
-              <text className="arrival-fixed-tag" x="1048" y="344" textAnchor="end">FIXED</text>
+              <rect className="arrival-fixed-task" x="610" y="327" width="204" height="26" rx="4" />
+              <circle className="arrival-fixed-indicator" cx="625" cy="340" r="4" />
+              <text className="arrival-fixed-label" x="637" y="344">SITE VISIT · 9AM</text>
+              <text className="arrival-fixed-tag" x="800" y="344" textAnchor="end">FIXED</text>
+              <rect className="arrival-task" x="831" y="327" width="230" height="26" rx="4" />
+              <text className="arrival-task-label" x="843" y="344">Harbour St quote</text>
+              <text className="arrival-task-duration" x="1048" y="344" textAnchor="end">45m</text>
             </g>
             <g className="arrival-period period-midday">
               <rect className="arrival-period-bg" x="440" y="372" width="640" height="40" rx="5" />
@@ -163,10 +163,10 @@ export default function DayArrival() {
             <g className="arrival-period period-morning">
               <rect className="arrival-period-bg" x="54" y="520" width="592" height="42" rx="5"/>
               <text className="arrival-period-name" x="68" y="546">MORNING</text>
-              <rect className="arrival-task" x="190" y="529" width="190" height="24" rx="4"/>
-              <text className="arrival-task-label" x="202" y="545">Harbour St quote</text>
-              <rect className="arrival-fixed-task" x="390" y="529" width="244" height="24" rx="4"/>
-              <text className="arrival-fixed-label" x="402" y="545">SITE VISIT · 9AM · FIXED</text>
+              <rect className="arrival-fixed-task" x="190" y="529" width="190" height="24" rx="4"/>
+              <text className="arrival-fixed-label" x="202" y="545">SITE VISIT · 9AM · FIXED</text>
+              <rect className="arrival-task" x="390" y="529" width="244" height="24" rx="4"/>
+              <text className="arrival-task-label" x="402" y="545">Harbour St quote · 45m</text>
             </g>
             <g className="arrival-period period-midday">
               <rect className="arrival-period-bg" x="54" y="568" width="592" height="34" rx="5"/>

@@ -46,18 +46,22 @@ export default function DokkitExperience() {
       <section className="experience-hero" id="top">
         <div className="hero-index"><span>01</span><i /> A BETTER WAY TO HOLD THE DAY</div>
         <div className="hero-copy">
-          <h1>Work happens.<br /><em>Make the day</em><br />make sense.</h1>
-          <div className="hero-aside">
-            <p>Not another list to keep tidy. A living picture of the work, commitments and time you actually have.</p>
-            <a href="#day" className="hero-discover"><span>Explore the day</span><b>↓</b></a>
+          <div className="hero-statement">
+            <h1>Work happens.<br /><em>Make the day</em><br />make sense.</h1>
+            <div className="hero-aside">
+              <p>Not another list to keep tidy. A living picture of the work, commitments and time you actually have.</p>
+              <a href="#system" className="hero-discover"><span>See how the day holds together</span><b>↓</b></a>
+            </div>
+          </div>
+          <div className="hero-product" id="day">
+            <div className="hero-product-top"><span><i /> THE DAY, IN VIEW</span><span>INTERACTIVE / SAMPLE DATA</span></div>
+            <DayConsole />
+            <div className="hero-product-foot"><span>FIXED TIME HOLDS</span><span>FLEXIBLE WORK FINDS ROOM</span></div>
           </div>
         </div>
         <div className="hero-bottomline">
           <span>CAPTURE → UNDERSTAND → FIT → ADAPT</span>
-          <span className="hero-coordinate">A DAY INSTRUMENT / 01—24</span>
-        </div>
-        <div className="hero-rail" aria-hidden="true">
-          <span className="rail-time">09</span><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><span className="rail-time">18</span>
+          <span className="hero-coordinate">THE DAY IS THE PRIMARY OBJECT.</span>
         </div>
       </section>
 
@@ -70,19 +74,6 @@ export default function DokkitExperience() {
             <p>Dokkit gives those pieces one place to make sense—then keeps that picture honest as the day changes.</p>
           </div>
         </div>
-      </section>
-
-      <section className="experience-live" id="day">
-        <div className="live-heading">
-          <div><p className="section-kicker"><span>03</span> PUT IT TO WORK</p><h2>Give it your day.</h2></div>
-          <p>Change the clock. Add work. Remove something. Watch the day respond.</p>
-        </div>
-        <div className="live-frame">
-          <div className="live-frame-top"><span><i /> LIVE DAY MODEL</span><span>INTERACTIVE / SAMPLE DATA</span></div>
-          <DayConsole />
-          <div className="live-frame-foot"><span>FIXED COMMITMENTS HOLD</span><span>FLEXIBLE WORK FINDS ROOM</span><span>OVERFLOW IS CARRIED FORWARD</span></div>
-        </div>
-        <div className="live-caption"><span>THE DAY IS THE PRIMARY OBJECT.</span><span>NOT THE TASK LIST.</span></div>
       </section>
 
       <section className="experience-logic">
@@ -99,7 +90,7 @@ export default function DokkitExperience() {
 
       <section className="experience-lenses" id="lenses">
         <div className="lenses-head">
-          <div><p className="section-kicker"><span>05</span> ONE DAY. MANY LENSES.</p><h2>Everything connected.<br /><em>Nothing duplicated.</em></h2></div>
+          <div><p className="section-kicker"><span>04</span> ONE DAY. MANY LENSES.</p><h2>Everything connected.<br /><em>Nothing duplicated.</em></h2></div>
           <p>Move between the parts of your work without losing the day they belong to.</p>
         </div>
         <div className="lens-explorer">
@@ -119,12 +110,12 @@ export default function DokkitExperience() {
 
       <section className="experience-memory">
         <div className="memory-mark"><DokkitMark decorative /><span>THE LONG VIEW</span></div>
-        <div><p className="section-kicker"><span>06</span> EXPERIENCE ACCUMULATES</p><h2>Tomorrow starts<br />with <em>what today taught.</em></h2></div>
+        <div><p className="section-kicker"><span>05</span> EXPERIENCE ACCUMULATES</p><h2>Tomorrow starts<br />with <em>what today taught.</em></h2></div>
         <p className="memory-copy">Time estimates, repeated work and what tends to move become useful context. Not a productivity score. Not a judgement. Just a better starting point for the next day.</p>
       </section>
 
       <section className="experience-faq">
-        <div><p className="section-kicker"><span>07</span> NO MYSTERY</p><h2>Built for<br /><em>real work.</em></h2><p>Dokkit is a tool, not a temple. It should fit the work—not ask you to organise your life around it.</p><Link href="/how-it-works" className="experience-text-link">See how it works ↗</Link></div>
+        <div><p className="section-kicker"><span>06</span> NO MYSTERY</p><h2>Built for<br /><em>real work.</em></h2><p>Dokkit is a tool, not a temple. It should fit the work—not ask you to organise your life around it.</p><Link href="/how-it-works" className="experience-text-link">See how it works ↗</Link></div>
         <div className="faq-panel"><FaqList /></div>
       </section>
 

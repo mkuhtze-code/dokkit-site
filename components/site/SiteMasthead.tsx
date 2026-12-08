@@ -53,7 +53,7 @@ function Menu() {
   );
 }
 
-function Bar({ now }: Readonly<{ now: Date | null }>) {
+function Bar({ now, arrivalActive = false }: Readonly<{ now: Date | null; arrivalActive?: boolean }>) {
   const clock = now ? `${pad(now.getHours())}:${pad(now.getMinutes())}` : '--:--';
 
   return (
@@ -66,6 +66,7 @@ function Bar({ now }: Readonly<{ now: Date | null }>) {
         <NavLinks />
       </nav>
       <div className="masthead-actions">
+        {arrivalActive ? <button className="masthead-skip" type="button" onClick={() => window.dispatchEvent(new Event('dokkit:arrival-skip'))}>Skip intro <span aria-hidden="true">↗</span></button> : null}
         <span className="masthead-now mono">{clock}</span>
         <AppLink className="btn btn-ghost masthead-signin">Sign in</AppLink>
         <AppLink className="btn btn-steel masthead-cta">Try Dokkit</AppLink>
@@ -86,7 +87,19 @@ export default function SiteMasthead() {
   const mastheadRef = useRef<HTMLElement>(null);
   const [now, setNow] = useState<Date | null>(null);
   const [docked, setDocked] = useState(false);
+  const [arrivalActive, setArrivalActive] = useState(false);
   const [threshold, setThreshold] = useState(90);
+
+  useEffect(() => {
+    const onArrivalActive = () => setArrivalActive(true);
+    const onArrivalEnded = () => setArrivalActive(false);
+    window.addEventListener('dokkit:arrival-active', onArrivalActive);
+    window.addEventListener('dokkit:arrival-ended', onArrivalEnded);
+    return () => {
+      window.removeEventListener('dokkit:arrival-active', onArrivalActive);
+      window.removeEventListener('dokkit:arrival-ended', onArrivalEnded);
+    };
+  }, []);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -149,7 +162,7 @@ export default function SiteMasthead() {
   return (
     <>
       <header ref={mastheadRef} className={`site-masthead${cover ? ' is-cover' : ''}`}>
-        <Bar now={now} />
+        <Bar now={now} arrivalActive={arrivalActive} />
         {cover ? (
           <div className="masthead-launch">
             <div className="masthead-launch-inner">
@@ -203,7 +216,7 @@ export default function SiteMasthead() {
         ) : null}
       </header>
       <div className={`masthead-dock${docked ? ' is-docked' : ''}`}>
-        <Bar now={now} />
+        <Bar now={now} arrivalActive={arrivalActive} />
       </div>
     </>
   );

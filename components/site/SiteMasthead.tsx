@@ -66,7 +66,7 @@ function Bar({ now, arrivalActive = false }: Readonly<{ now: Date | null; arriva
         <NavLinks />
       </nav>
       <div className="masthead-actions">
-        {arrivalActive ? <button className="masthead-skip" type="button" onClick={() => window.dispatchEvent(new Event('dokkit:arrival-skip'))}>Skip intro <span aria-hidden="true">↗</span></button> : null}
+        {arrivalActive ? <button className="masthead-skip" type="button" onClick={() => window.dispatchEvent(new Event('dokkit:arrival-skip'))}>Enter site <span aria-hidden="true">↗</span></button> : null}
         <span className="masthead-now mono">{clock}</span>
         <AppLink className="btn btn-ghost masthead-signin">Sign in</AppLink>
         <AppLink className="btn btn-steel masthead-cta">Try Dokkit</AppLink>

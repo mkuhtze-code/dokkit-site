@@ -27,6 +27,10 @@ export default function DayArrival() {
     setVisible(true);
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLeaving(true);
+      const target = event.target;
+      const isControl = target instanceof HTMLElement &&
+        (target.closest('button,a,input,select,textarea,[contenteditable="true"]') !== null);
+      if (isControl) return;
       if (event.key === 'ArrowRight' || event.key === 'Enter') {
         setStage((current) => Math.min(3, current + 1));
       }
@@ -99,7 +103,8 @@ export default function DayArrival() {
             "The day becomes a live instrument: clear enough to act on, flexible enough to change."
           ][stage]}</span>
         </div>
-        <div className="film-stage-controls">
+      </div>
+      <div className="film-stage-controls">
           <div className="film-stage-progress" aria-label="Introduction chapters">
             {["Work arrives", "Fixed time", "Room to move", "The day"].map((label, index) => (
               <button key={label} type="button" className={index === stage ? "is-active" : index < stage ? "is-complete" : ""}
@@ -111,7 +116,6 @@ export default function DayArrival() {
             onClick={() => stage === 3 ? setLeaving(true) : setStage((current) => Math.min(3, current + 1))}>
             {stage === 3 ? "Enter the day" : "Continue"} <span aria-hidden="true">↗</span>
           </button>
-        </div>
       </div>
       <div className="film-scene-wrap">
       <svg className={`film-scene film-scene-stage-${stage}`} viewBox="0 0 1440 900" role="img"

@@ -263,17 +263,14 @@
   padding-top: var(--space-12);
   padding-bottom: var(--space-8);
 }
-.film-landing-hero .eyebrow,
-.film-landing-hero h1,
-.film-landing-hero .section-lead,
-.film-landing-hero .console {
+.film-landing-hero .day-hero-inner {
   opacity: 0;
-  animation: landing-content-resolve 720ms cubic-bezier(.2,.7,.2,1) both;
+  animation: landing-content-resolve 850ms cubic-bezier(.2,.7,.2,1) 7.45s both;
 }
-.film-landing-hero .eyebrow { animation-delay: 7.45s; }
-.film-landing-hero h1 { animation-delay: 7.58s; }
-.film-landing-hero .section-lead { animation-delay: 7.72s; }
-.film-landing-hero .console { animation-delay: 7.9s; }
+.film-landing-console-reveal {
+  opacity: 0;
+  animation: landing-content-resolve 850ms cubic-bezier(.2,.7,.2,1) 7.95s both;
+}
 .film-landing-hero .console { margin-top: var(--space-6); }
 .film-landing-hero .console-head,
 .film-landing-hero .console-grid,

@@ -13,6 +13,7 @@ import FaqList from '@/components/site/FaqList';
 import DokkitMark from '@/components/site/DokkitMark';
 import DayArrival from '@/components/site/DayArrival';
 import DaySpineProgress from '@/components/site/DaySpineProgress';
+import DayStorySequence from '@/components/site/DayStorySequence';
 import DayHud from '@/components/site/DayHud';
 import Magnetic from '@/components/site/Magnetic';
 import Tilt from '@/components/site/Tilt';
@@ -90,6 +91,8 @@ export default function Home() {
               changes and decisions that shape the day.
             </p>
           </Moment>
+
+          <DayStorySequence />
 
           <Moment time="09:15">
             <p className="eyebrow">Adapts</p>

@@ -86,9 +86,6 @@ body:has(.experience) {
   color: var(--ink);
   background: var(--paper);
 }
-.experience :where(h1,h2,h3,h4,p,a,button,span,strong,small,li) {
-  font-family: inherit;
-}
 .experience :where(h1,h2,h3,h4) {
   color: inherit;
   font-weight: 650;

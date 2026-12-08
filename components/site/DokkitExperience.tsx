@@ -41,7 +41,6 @@ export default function DokkitExperience() {
           <a href="#lenses">The lenses</a>
         </nav>
         <AppLink className="experience-nav-cta">Open Dokkit <span>↗</span></AppLink>
-        <div className="masthead-day" aria-hidden="true"><span /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><b /></div>
       </header>
 
       <section className="experience-hero" id="top">

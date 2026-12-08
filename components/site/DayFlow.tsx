@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+const phases = ['problem', 'adapt', 'understand', 'remember', 'lenses', 'reality', 'principles', 'people', 'questions'];
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -29,11 +31,7 @@ export default function DayFlow() {
       if (index === active || !moments[index]) return;
       active = index;
       const moment = moments[index];
-      const label = moment.querySelector<HTMLElement>('.eyebrow')?.textContent
-        ?.replace(/\\s+/g, ' ')
-        .trim()
-        .toLowerCase() ?? 'today';
-      page.dataset.flowPhase = label.split(' ')[0];
+      page.dataset.flowPhase = phases[index] ?? 'today';
       page.dataset.flowIndex = String(index + 1).padStart(2, '0');
       moments.forEach((item, position) => {
         item.classList.toggle('is-flow-active', position === index);

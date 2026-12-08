@@ -68,8 +68,7 @@ export default function DayArrival() {
       role="region"
       aria-label="Dokkit cinematic opening simulation"
     >
-      <div className="film-flap is-top" aria-hidden="true" />
-      <div className="film-flap is-bottom" aria-hidden="true" />
+      <div className="film-flap" aria-hidden="true" />
       <div className="film-atmosphere" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
       <div className="film-brand" aria-hidden="true">

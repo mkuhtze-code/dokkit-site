@@ -396,3 +396,32 @@ body.day-film .masthead-nav { margin-left: auto; }
   body.day-film .masthead-bar { min-height: 64px; }
   body.day-film .masthead-skip { min-height: 32px; padding: .45rem .65rem; font-size: 10px; }
 }
+
+/* During arrival only the compact navigation bar floats above the film.
+   The full homepage cover and the fixed dock must not create a second layer. */
+body.day-film .site-masthead {
+  position: relative;
+  z-index: 1101;
+  height: 72px;
+  min-height: 72px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+body.day-film .site-masthead .masthead-bar {
+  position: relative;
+  z-index: 2;
+  min-height: 72px;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  background: rgba(7,17,29,.78);
+  border-bottom: 1px solid rgba(190,205,226,.15);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+body.day-film .site-masthead .masthead-launch,
+body.day-film .masthead-dock {
+  display: none !important;
+}
+@media (max-width: 620px) {
+  body.day-film .site-masthead { height: 64px; min-height: 64px; }
+  body.day-film .site-masthead .masthead-bar { min-height: 64px; }
+}

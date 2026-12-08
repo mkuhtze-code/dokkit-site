@@ -74,6 +74,7 @@ export default function DayArrival() {
         <h2>A day takes shape.</h2>
         <span>SIMULATION 01 <b>／</b> CAPTURE · FIT · ADAPT</span>
       </div>
+      <div className="film-act-two" aria-hidden="true"><span>02 / THE DAY MODEL</span>Fixed time holds. The rest finds room.</div>
       <svg className="film-scene" viewBox="0 0 1440 900" role="img"
         aria-label="A cinematic simulation of separate pieces of work converging into one structured day, with fixed commitments holding their place as flexible work finds room">
         <defs>
@@ -197,7 +198,7 @@ export default function DayArrival() {
             <section className="console" aria-label="Today sample instrument">
               <div className="console-head">
                 <p className="console-head-title"><span className="console-live-dot" />Today <span className="console-head-time mono">14:30</span><span className="console-sample-tag">sample</span></p>
-                <div className="console-meta"><span>1h 45m of 3h 30m</span><span className="console-meter"><span style={{ width: '50%' }} /></span><span className="mono">50%</span></div>
+                <div className="console-meta"><span>2h 15m of 3h 30m</span><span className="console-meter"><span style={{ width: '64%' }} /></span><span className="mono">50%</span></div>
               </div>
               <div className="console-grid">
                 <div className="console-pane">
@@ -220,7 +221,7 @@ export default function DayArrival() {
                   <div className="console-period"><div className="console-period-head"><span className="console-period-name">Evening</span><span className="console-period-range mono">18–</span><span className="console-period-count mono">—</span></div></div>
                 </div>
               </div>
-              <div className="console-readout"><DokkitMark decorative /><p>A sample day — 1h 45m of the 3h 30m left. Drag the day or type yours in.</p></div>
+              <div className="console-readout"><DokkitMark decorative /><p>A sample day — 2h 15m of the 3h 30m left. Drag the day or type yours in.</p></div>
             </section>
           </div>
         </section>

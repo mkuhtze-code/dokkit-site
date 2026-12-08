@@ -1,14 +1,11 @@
 /* ------------------------------------------------------------------
    Cinematic arrival
-   A dark field resolves into the day, collapses onto the masthead's own
-   day rail, and the cover is revealed from that line outward. The last
-   beat is measured against the real header, so there is no strip, no
-   second entrance and no cut: the opening and the cover share a rail.
+   A dark field resolves into the day, then clears to reveal the actual
+   homepage and its live day instrument underneath.
    ------------------------------------------------------------------ */
 
 .day-arrival-film {
   --film-ink: #07111d;
-  --film-seam: 280px;
   background: transparent;
   animation: none;
 }
@@ -19,38 +16,18 @@ body.day-film {
   overflow: hidden;
 }
 
-/* The dark screen, in two halves that part along the header rail ----- */
+/* One curtain clears to reveal the actual homepage beneath it. */
 .film-flap {
   position: absolute;
-  right: 0;
-  left: 0;
+  inset: 0;
   z-index: 0;
   background: var(--film-ink);
-  will-change: transform;
+  animation: film-curtain-clear 1000ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
+  will-change: opacity;
 }
 
-.film-flap.is-top {
-  top: 0;
-  height: var(--film-seam);
-  animation: film-lift-top 950ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
-}
-
-.film-flap.is-bottom {
-  top: var(--film-seam);
-  bottom: 0;
-  animation: film-lift-bottom 950ms cubic-bezier(.72, 0, .24, 1) 7.05s both;
-}
-
-@keyframes film-lift-top {
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes film-lift-bottom {
-  to {
-    transform: translateY(100%);
-  }
+@keyframes film-curtain-clear {
+  to { opacity: 0; }
 }
 
 .film-atmosphere {
@@ -176,7 +153,7 @@ body.day-film {
   inset: 0;
   z-index: 3;
   transform-origin: 50% 49%;
-  animation: film-dock 700ms cubic-bezier(.7, 0, .24, 1) 6.4s both;
+  animation: film-release 900ms cubic-bezier(.7, 0, .24, 1) 6.35s both;
   will-change: transform, opacity;
 }
 
@@ -528,15 +505,9 @@ body.day-film {
   }
 }
 
-@keyframes film-dock {
-  from {
-    transform: none;
-    opacity: 1;
-  }
-  to {
-    transform: translateY(calc(var(--film-seam) - 49vh)) scaleY(.05);
-    opacity: .8;
-  }
+@keyframes film-release {
+  from { transform: scale(1); opacity: 1; filter: blur(0); }
+  to { transform: scale(.96); opacity: 0; filter: blur(8px); }
 }
 
 @keyframes film-coordinate-in {

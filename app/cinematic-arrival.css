@@ -3,7 +3,7 @@
   --film-ink: #07111d;
   --film-blue: #7899ff;
   background: var(--film-ink);
-  animation: film-curtain 8.8s cubic-bezier(.76, 0, .24, 1) both;
+  animation: film-curtain 9.5s cubic-bezier(.76, 0, .24, 1) both;
 }
 
 .film-atmosphere {
@@ -14,7 +14,7 @@
     radial-gradient(ellipse at 50% 49%, rgba(102, 137, 255, .16), transparent 48%),
     radial-gradient(ellipse at 50% 100%, rgba(7, 17, 29, .2), #07111d 68%);
   opacity: 0;
-  animation: film-atmosphere-in 8.8s ease both;
+  animation: film-atmosphere-in 9.5s ease both;
 }
 
 .film-grain {
@@ -53,7 +53,7 @@
   text-align: center;
   transform: translateX(-50%);
   opacity: 0;
-  animation: film-title-in 950ms cubic-bezier(.2,.7,.2,1) 700ms both;
+  animation: film-title-in 6.4s cubic-bezier(.2,.7,.2,1) 700ms both;
 }
 .film-title p, .film-title > span {
   margin: 0;

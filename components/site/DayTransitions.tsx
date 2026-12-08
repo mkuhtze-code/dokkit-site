@@ -68,7 +68,7 @@ export default function DayTransitions() {
     <div className="handoff-scene">
       <div className="handoff-rail" style={{'--day-progress':dayProgress} as CSSProperties}>
         <span className="handoff-rail-line"/>
-        {HOURS.map(hour=><span className={`handoff-tick${hour%6===0?' is-major':''}`} key={hour} style={{left:`${hour/24*100}%`}/>)}
+        {HOURS.map((hour) => <span className={`handoff-tick${hour % 6 === 0 ? ' is-major' : ''}`} key={hour} style={{ left: `${(hour / 24) * 100}%` }} />)}
         <span className="handoff-rail-marker"/>
       </div>
       <div className="handoff-copy"><span className="handoff-kicker mono">Day / Transfer</span><span className="handoff-destination">{label||'Dokkit'}</span></div>

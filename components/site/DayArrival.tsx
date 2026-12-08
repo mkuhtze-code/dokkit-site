@@ -135,6 +135,58 @@ export default function DayArrival() {
             </g>
           </g>
         </svg>
+        <svg className="day-arrival-scene day-arrival-scene-mobile" viewBox="0 0 700 820" role="img" aria-label="Dokkit capture and day plan">
+          <rect className="arrival-window" x="24" y="48" width="652" height="724" rx="16" />
+          <path className="arrival-window-rule" d="M 24 112 H 676" />
+          <g className="arrival-brand"><text x="54" y="88">DOKKIT</text><path d="M 137 74 V 94" /><text x="158" y="88">TODAY</text></g>
+          <g className="arrival-top-readout"><text x="646" y="88" textAnchor="end">14:30 · LIVE DAY</text></g>
+          <g className="arrival-capture">
+            <text className="arrival-eyebrow" x="54" y="152">01 / CAPTURE</text>
+            <text className="arrival-panel-title" x="54" y="184">Get it out of your head.</text>
+            <rect className="arrival-input" x="54" y="202" width="592" height="42" rx="6" />
+            <text className="arrival-input-prompt" x="72" y="228">What's on today?</text>
+            <g className="arrival-capture-row capture-one"><circle cx="64" cy="278" r="4"/><text x="82" y="283">Finish the Harbour St quote</text><text className="arrival-row-meta" x="644" y="283" textAnchor="end">45m</text></g>
+            <path className="arrival-row-rule" d="M 54 298 H 646"/>
+            <g className="arrival-capture-row capture-two"><circle className="arrival-fixed-dot" cx="64" cy="326" r="4"/><text x="82" y="331">Site visit</text><text className="arrival-row-meta" x="644" y="331" textAnchor="end">9am</text></g>
+            <path className="arrival-row-rule" d="M 54 346 H 646"/>
+            <g className="arrival-capture-row capture-three"><circle cx="64" cy="374" r="4"/><text x="82" y="379">Invoice run</text><text className="arrival-row-meta" x="644" y="379" textAnchor="end">30m</text></g>
+          </g>
+          <g className="arrival-day">
+            <text className="arrival-eyebrow" x="54" y="432">02 / FIT THE DAY</text>
+            <text className="arrival-panel-title" x="54" y="464">A day with room to move.</text>
+            <g className="arrival-capacity">
+              <text x="646" y="432" textAnchor="end">1H 45M BOOKED / 3H 30M AVAILABLE</text>
+              <rect x="54" y="482" width="592" height="4" rx="2"/>
+              <rect className="arrival-capacity-fill" x="54" y="482" width="379" height="4" rx="2"/>
+              <text className="arrival-capacity-spare" x="646" y="504" textAnchor="end">2H 15M SPARE</text>
+            </g>
+            <g className="arrival-period period-morning">
+              <rect className="arrival-period-bg" x="54" y="520" width="592" height="42" rx="5"/>
+              <text className="arrival-period-name" x="68" y="546">MORNING</text>
+              <rect className="arrival-task" x="190" y="529" width="190" height="24" rx="4"/>
+              <text className="arrival-task-label" x="202" y="545">Harbour St quote</text>
+              <rect className="arrival-fixed-task" x="390" y="529" width="244" height="24" rx="4"/>
+              <text className="arrival-fixed-label" x="402" y="545">SITE VISIT · 9AM · FIXED</text>
+            </g>
+            <g className="arrival-period period-midday">
+              <rect className="arrival-period-bg" x="54" y="568" width="592" height="34" rx="5"/>
+              <text className="arrival-period-name" x="68" y="590">MIDDAY</text>
+              <path className="arrival-empty-line" d="M 190 585 H 630"/>
+            </g>
+            <g className="arrival-period period-afternoon">
+              <rect className="arrival-period-bg" x="54" y="608" width="592" height="42" rx="5"/>
+              <text className="arrival-period-name" x="68" y="634">AFTERNOON</text>
+              <rect className="arrival-task arrival-task-secondary" x="190" y="617" width="156" height="24" rx="4"/>
+              <text className="arrival-task-label" x="202" y="633">Invoice run</text>
+            </g>
+            <g className="arrival-period period-evening">
+              <rect className="arrival-period-bg" x="54" y="656" width="592" height="34" rx="5"/>
+              <text className="arrival-period-name" x="68" y="678">EVENING</text>
+              <path className="arrival-empty-line" d="M 190 673 H 630"/>
+            </g>
+            <g className="arrival-carry"><path d="M 54 704 H 646"/><text x="54" y="726">CARRYING FORWARD</text><text className="arrival-carry-status" x="646" y="726" textAnchor="end">NOTHING DROPPED</text></g>
+          </g>
+        </svg>
       </div>
       <button className="day-arrival-skip" type="button" onClick={() => setVisible(false)}>
         Skip intro <span aria-hidden="true">↗</span>

@@ -161,6 +161,7 @@ export default function DayStage() {
   const [narrow, setNarrow] = useState(false);
   const [overrides, setOverrides] = useState<Record<string, number>>({});
   const [drag, setDrag] = useState<{ id: string; start: number } | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [rejected, setRejected] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [draft, setDraft] = useState('');
@@ -204,7 +205,12 @@ export default function DayStage() {
   const dayItems = useMemo(() => (withCall ? [...items, THE_CALL] : items), [items, withCall]);
   const layout = useMemo(() => layoutDay(dayItems, overrides), [dayItems, overrides]);
   const carriedMinutes = layout.carried.reduce((total, block) => total + block.mins, 0);
-  const interactive = chapterIndex >= 3 && !narrow;
+  // A pointer drags. A finger taps a block, then a gap or the arrows.
+  const canDrag = chapterIndex >= 3 && !narrow;
+  const canSelect = chapterIndex >= 3 && narrow && chapter.id !== 'tomorrow';
+  const selectedBlock = canSelect
+    ? layout.blocks.find((block) => block.id === selected && !block.fixed) ?? null
+    : null;
 
   const anchors = layout.blocks.filter((block) => block.fixed);
   const annot = (() => {
@@ -236,6 +242,43 @@ export default function DayStage() {
     window.setTimeout(() => setRejected((current) => (current === id ? null : current)), 620);
   };
 
+  // On a phone the rail is a strip that scrolls sideways. Keep the moved
+  // block in view so the reader sees where it went.
+  const revealBlock = (id: string) => {
+    const rail = railRef.current;
+    const element = rail?.querySelector<HTMLElement>(`[data-block="${id}"]`);
+    if (!rail || !element || rail.scrollWidth <= rail.clientWidth + 8) return;
+    rail.scrollTo({ left: Math.max(0, element.offsetLeft + element.offsetWidth / 2 - rail.clientWidth / 2), behavior: 'smooth' });
+  };
+
+  // Scroll the strip so the block in hand and the nearest gap that can take it
+  // are on screen. On a phone the day is wider than the viewport, so the
+  // answer is often off screen after the tap.
+  const revealSelection = (id: string) => {
+    const rail = railRef.current;
+    const block = rail?.querySelector<HTMLElement>(`[data-block="${id}"]`);
+    if (!rail || !block || rail.scrollWidth <= rail.clientWidth + 8) return;
+    let left = block.offsetLeft;
+    let right = block.offsetLeft + block.offsetWidth;
+    const gaps = Array.from(rail.querySelectorAll<HTMLElement>('.day-gap.is-target'));
+    const wide = gaps.filter((gap) => gap.classList.contains('is-holds'));
+    const nearest = (wide.length ? wide : gaps).sort(
+      (a, b) => Math.abs(a.offsetLeft - block.offsetLeft) - Math.abs(b.offsetLeft - block.offsetLeft)
+    )[0];
+    if (nearest) {
+      const unionLeft = Math.min(left, nearest.offsetLeft);
+      const unionRight = Math.max(right, nearest.offsetLeft + nearest.offsetWidth);
+      if (unionRight - unionLeft <= rail.clientWidth - 32) {
+        left = unionLeft;
+        right = unionRight;
+      } else {
+        left = nearest.offsetLeft;
+        right = nearest.offsetLeft + nearest.offsetWidth;
+      }
+    }
+    rail.scrollTo({ left: Math.max(0, left + (right - left) / 2 - rail.clientWidth / 2), behavior: 'smooth' });
+  };
+
   const tryStart = (block: DayBlock, start: number) => {
     if (start === block.start) return;
     if (hitsFixed(layout, block, start)) {
@@ -248,10 +291,37 @@ export default function DayStage() {
     }
     setOverrides((current) => ({ ...current, [block.id]: start }));
     setNotice(`${block.title} moved to ${formatClock(start)}. The rest of the day re-solved.`);
+    // Wait for the rail to redraw at the new time before scrolling to it.
+    if (narrow) window.setTimeout(() => revealBlock(block.id), 120);
+  };
+
+  const selectBlock = (block: DayBlock) => {
+    if (!canSelect) return;
+    if (selected === block.id) {
+      setSelected(null);
+      setNotice('Put down. Nothing moved.');
+      return;
+    }
+    setSelected(block.id);
+    const room = layout.gaps.some((gap) => gap.end - gap.start >= block.mins);
+    setNotice(
+      room
+        ? `${block.title} picked up. Tap a gap, or step it with the arrows.`
+        : `${block.title} picked up. No gap is big enough — step it with the arrows.`
+    );
+    window.setTimeout(() => revealSelection(block.id), 60);
+  };
+
+  const placeInGap = (block: DayBlock, gapStart: number, gapMins: number) => {
+    if (gapMins < block.mins) {
+      reject(block.id, `That gap holds ${formatMinutes(gapMins)}. ${block.title} needs ${formatMinutes(block.mins)}. Step it with the arrows.`);
+      return;
+    }
+    tryStart(block, gapStart);
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLElement>, block: DayBlock) => {
-    if (!interactive || block.fixed) return;
+    if (!canDrag || block.fixed) return;
     const rail = railRef.current;
     if (!rail) return;
     event.preventDefault();
@@ -333,7 +403,7 @@ export default function DayStage() {
   const railStyle = { '--now': pct(clock), '--rail-visible': clock >= DAY_START ? 1 : 0 } as CSSProperties;
 
   return (
-    <div className="day-track" ref={trackRef} data-phase={chapter.id}>
+    <div className="day-track" ref={trackRef} data-phase={chapter.id} data-selecting={selectedBlock ? 'true' : 'false'}>
       <div className="day-stage">
         <DayField progress={progress} intensity={0.2 + 0.8 * Math.min(1, progress / 0.3)} railFraction={narrow ? 0.56 : 0.6} accent={isSample ? 'sample' : 'yours'} />
         <DayBar />
@@ -358,11 +428,32 @@ export default function DayStage() {
               ? 'Drag a block into a gap, or push it past an anchor. Fixed time holds. The rest re-solves around what you decide.'
               : chapter.body}
           </p>
-          {chapterIndex >= 3 && (
-            <p className="day-hint mono">
-              {narrow ? 'Swipe the day. Add work below.' : 'Drag a block · ← → to nudge · ⌫ to remove'}
-            </p>
-          )}
+          {chapterIndex >= 3 &&
+            (selectedBlock ? (
+              <div className="day-move">
+                <p className="day-move-name">
+                  <b>{selectedBlock.title}</b>
+                  <span className="mono">
+                    {formatMinutes(selectedBlock.mins)} · from {formatClock(selectedBlock.start)}
+                  </span>
+                </p>
+                <div className="day-move-keys">
+                  <button type="button" onClick={() => nudge(selectedBlock, -1)} aria-label={`Move ${selectedBlock.title} earlier`}>
+                    ← Earlier
+                  </button>
+                  <button type="button" onClick={() => nudge(selectedBlock, 1)} aria-label={`Move ${selectedBlock.title} later`}>
+                    Later →
+                  </button>
+                  <button type="button" className="day-move-done" onClick={() => setSelected(null)}>
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="day-hint mono">
+                {narrow ? 'Tap a block to move it · swipe the day to scroll' : 'Drag a block · ← → to nudge · ⌫ to remove'}
+              </p>
+            ))}
         </div>
 
         <div className="day-rail" ref={railRef} style={railStyle}>
@@ -380,16 +471,42 @@ export default function DayStage() {
             <span className="mono">{formatClock(clock)}</span>
           </div>
 
-          {layout.gaps.map((gap) => (
-            <span
-              key={`${gap.start}-${gap.end}`}
-              className="day-gap"
-              style={{ '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties}
-              aria-hidden="true"
-            >
-              {gap.end - gap.start >= 45 ? <i>{formatMinutes(gap.end - gap.start)} free</i> : null}
-            </span>
-          ))}
+          {layout.gaps.map((gap) => {
+            const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
+            const gapMins = gap.end - gap.start;
+            if (!selectedBlock) {
+              return (
+                <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
+                  {gapMins >= 45 ? <i>{formatMinutes(gapMins)} free</i> : null}
+                </span>
+              );
+            }
+            const holds = gapMins >= selectedBlock.mins;
+            return (
+              <button
+                key={`${gap.start}-${gap.end}`}
+                type="button"
+                className={`day-gap is-target${holds ? ' is-holds' : ' is-tight'}`}
+                style={style}
+                onClick={() => placeInGap(selectedBlock, gap.start, gapMins)}
+                aria-label={
+                  holds
+                    ? `Put ${selectedBlock.title} at ${formatClock(gap.start)}`
+                    : `Gap from ${formatClock(gap.start)} holds ${formatMinutes(gapMins)}. Too short for ${selectedBlock.title}.`
+                }
+              >
+                <i>
+                  {holds
+                    ? gapMins >= 45
+                      ? `place at ${formatClock(gap.start)}`
+                      : 'place'
+                    : gapMins >= 30
+                      ? `${formatMinutes(gapMins)} free`
+                      : null}
+                </i>
+              </button>
+            );
+          })}
 
           {layout.blocks.map((block) => {
             const style = {
@@ -427,14 +544,16 @@ export default function DayStage() {
                 key={block.id}
                 type="button"
                 data-block={block.id}
-                className={`day-block is-flex${isDragging ? ' is-dragging' : ''}${invalid ? ' is-invalid' : ''}${rejected === block.id ? ' is-rejected' : ''}`}
+                className={`day-block is-flex${isDragging ? ' is-dragging' : ''}${invalid ? ' is-invalid' : ''}${rejected === block.id ? ' is-rejected' : ''}${selectedBlock?.id === block.id ? ' is-selected' : ''}`}
                 style={style}
                 onPointerDown={(event) => onPointerDown(event, block)}
                 onPointerMove={onPointerMove}
                 onPointerUp={() => endDrag(block)}
                 onPointerCancel={() => endDrag(block)}
+                onClick={() => selectBlock(block)}
                 onKeyDown={(event) => onBlockKey(event, block)}
-                aria-label={`${block.title}, ${formatMinutes(block.mins)}, from ${formatClock(block.start)}. Move with arrow keys.`}
+                aria-pressed={canSelect ? selectedBlock?.id === block.id : undefined}
+                aria-label={`${block.title}, ${formatMinutes(block.mins)}, from ${formatClock(block.start)}. ${narrow ? 'Tap to move it.' : 'Move with arrow keys.'}`}
               >
                 <span className="day-block-time mono">{formatClock(shownStart)}</span>
                 <span className="day-block-title">{block.title}</span>

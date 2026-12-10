@@ -1,18 +1,19 @@
 import DayProvider from '@/components/site/DayContext';
-import DayArrival from '@/components/site/DayArrival';
+import DayStage from '@/components/site/DayStage';
+import DayFacts from '@/components/site/DayFacts';
 import CommandPalette from '@/components/site/CommandPalette';
-import DokkitExperience from '@/components/site/DokkitExperience';
-import './landing.css';
-import './day-instrument.css';
-import './day-flow.css';
-import './experience.css';
+import './day.css';
 
 export default function Home() {
   return (
-    <DayProvider>
-      <DayArrival />
-      <DokkitExperience />
-      <CommandPalette />
-    </DayProvider>
+    <>
+      <DayProvider>
+        <main className="day-page">
+          <DayStage />
+        </main>
+        <CommandPalette />
+      </DayProvider>
+      <DayFacts />
+    </>
   );
 }

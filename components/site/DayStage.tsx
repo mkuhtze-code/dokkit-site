@@ -654,7 +654,7 @@ export default function DayStage() {
         </div>
 
         {chapter.id === 'arrive' ? (
-          <p className="day-open mono" aria-hidden="true">
+          <p className="day-open mono">
             <b>{formatMinutes(DAY_MINUTES)}</b> ahead · nothing claimed yet
           </p>
         ) : null}

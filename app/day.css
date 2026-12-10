@@ -971,6 +971,11 @@ body:has(.day-stage) {
   opacity: 0.78;
 }
 
+/* The open day: the shape of chapter one when nothing is on it yet. */
+.day-open {
+  display: none;
+}
+
 /* The right column: one fact per chapter, so the field is never empty. */
 .day-annot {
   position: absolute;
@@ -1342,6 +1347,25 @@ body:has(.day-stage) .site-footer {
     display: none;
   }
 
+  /* Chapter one has nothing on the day yet. A bare line there reads like a
+     missing timeline, so the strip shows its hours instead. */
+  .day-track[data-phase='arrive'] .day-rail-hours {
+    display: block;
+  }
+
+  .day-track[data-phase='arrive'] .day-rail-hours span {
+    top: 108px;
+    color: rgba(241, 239, 230, 0.6);
+  }
+
+  .day-track[data-phase='arrive'] .day-rail-hours i {
+    background: rgba(241, 239, 230, 0.3);
+  }
+
+  .day-track[data-phase='arrive'] .day-rail-hours span.is-major i {
+    background: rgba(241, 239, 230, 0.55);
+  }
+
   .day-rail-now {
     top: 22px;
     height: 104px;
@@ -1403,6 +1427,40 @@ body:has(.day-stage) .site-footer {
     top: calc(var(--rail) + 40px);
     left: 6vw;
     max-width: 88vw;
+  }
+
+  /* Nothing is carried on chapter one, and the lone "nothing yet" line sat in
+     the empty band. Hide it until there is something to carry. */
+  .day-track[data-phase='arrive'] .day-carry[data-empty='true'] {
+    display: none;
+  }
+
+  /* Chapter one has no blocks, so the shelf is drawn as the open day it is:
+     a dashed place where the work will sit, and a plain statement. */
+  .day-track[data-phase='arrive'] .day-open {
+    position: absolute;
+    top: calc(var(--rail) - 74px);
+    right: 6vw;
+    left: 6vw;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 56px;
+    margin: 0;
+    border: 1px dashed rgba(141, 168, 255, 0.32);
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(36, 81, 212, 0.14), rgba(36, 81, 212, 0.04));
+    color: rgba(206, 220, 255, 0.62);
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .day-track[data-phase='arrive'] .day-open b {
+    color: rgba(226, 234, 255, 0.9);
+    font-weight: 600;
   }
 
   .day-carry ul {
@@ -1707,6 +1765,17 @@ body:has(.day-stage) .site-footer {
 
   .day-add-chips::-webkit-scrollbar {
     display: none;
+  }
+
+  /* A short phone has less room above the rail, and chapter one's copy is
+     long. Its rail sits lower so the open-day shelf clears the text. */
+  .day-track[data-phase='arrive'] {
+    --rail: 62%;
+  }
+
+  .day-track[data-phase='arrive'] .day-open {
+    top: calc(var(--rail) - 66px);
+    height: 44px;
   }
 
   /* One short line in the space between the tray and the input. */

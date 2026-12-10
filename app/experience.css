@@ -414,3 +414,231 @@ body:has(.experience) {
   .hero-product,.lens-tabs button,.lens-display,.lens-display-copy,.lens-display-product,
   .hero-product .console-chip { animation:none; transition:none; }
 }
+
+/* ================================================================
+   Canvas pass
+   The hero still inherited the old 860px landing column, so on a
+   desktop screen half of the dark canvas sat empty and the live day
+   was squeezed into a narrow card. Give the day the canvas.
+   ================================================================ */
+.experience .hero-copy {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 801px) {
+  .experience .hero-copy {
+    grid-template-columns: minmax(300px, 0.4fr) minmax(0, 0.6fr);
+    gap: clamp(22px, 3vw, 52px);
+  }
+  .experience .hero-copy h1 {
+    max-width: 620px;
+    font-size: clamp(44px, 4.4vw, 76px);
+    letter-spacing: -0.075em;
+  }
+  .experience .hero-product {
+    min-width: 0;
+  }
+  .experience .hero-product .console-grid {
+    grid-template-columns: minmax(248px, 0.78fr) minmax(0, 1.22fr);
+  }
+}
+
+/* Tighter vertical rhythm: the sections were spaced like posters and
+   left more empty paper than content on a laptop screen. */
+.experience-intro,
+.experience-logic,
+.experience-lenses,
+.experience-memory,
+.experience-faq {
+  padding: clamp(56px, 6.5vw, 96px) clamp(22px, 6vw, 92px);
+}
+
+.experience .section-kicker {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.intro-grid h2,
+.logic-head h2,
+.lenses-head h2,
+.experience-memory h2,
+.experience-faq h2 {
+  font-size: clamp(38px, 4.6vw, 78px);
+}
+
+.logic-head,
+.lenses-head {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.experience-intro .intro-grid {
+  gap: clamp(32px, 6vw, 96px);
+}
+
+/* The day, still running: a quiet band between the cover and the
+   argument, so the opening hands over to the page without a dead gap. */
+.hero-ticker {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(241, 239, 230, 0.16);
+  background: var(--x-ink);
+  color: rgba(241, 239, 230, 0.56);
+}
+
+.hero-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: hero-ticker 46s linear infinite;
+}
+
+.hero-ticker-set {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 40px);
+  padding: 13px clamp(10px, 1.4vw, 22px);
+}
+
+.hero-ticker-set span {
+  font-family: var(--font-space-mono), "Space Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-ticker-set b {
+  color: #9bb2ff;
+  font-weight: 400;
+}
+
+.hero-ticker-set i {
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(155, 178, 255, 0.7);
+}
+
+@keyframes hero-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Keep the hour scale off the screen edge. */
+.masthead-day {
+  margin-inline: clamp(1rem, 3vw, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track { animation: none; }
+}
+
+/* The right pane of the live day should share its height between the
+   four periods instead of leaving one blank column beside the capture
+   pane. */
+@media (min-width: 801px) {
+  .experience .hero-product .console-board {
+    justify-content: stretch;
+  }
+  .experience .hero-product .console-period {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* The day band is a marquee, so its edges fade instead of cutting words. */
+.hero-ticker {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker {
+    mask-image: none;
+  }
+}
+
+/* Align the problem statement with its copy so the section does not open
+   with half a screen of empty paper. */
+.experience-intro .intro-grid {
+  align-items: start;
+}
+
+.experience-intro .intro-grid h2 {
+  margin-top: -0.08em;
+}
+
+/* Keep the live day inside its own card at tablet widths. */
+.hero-product .console-grid,
+.hero-product .console-pane,
+.hero-product .console-board,
+.hero-product .console-items,
+.hero-product .console-items li,
+.hero-product .console-period {
+  min-width: 0;
+}
+
+@media (min-width: 801px) and (max-width: 1180px) {
+  .experience .hero-product .console-pane,
+  .experience .hero-product .console-board {
+    padding: 16px;
+  }
+  .experience .hero-product .console-items li {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+}
+
+/* The long-view mark is an image, so the old svg sizing never reached
+   it and the brand sat at icon-text size. Give it presence. */
+.experience .memory-mark {
+  align-self: start;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.experience .memory-mark .dokkit-mark {
+  width: 58px;
+  height: 58px;
+  opacity: 0.92;
+}
+
+.experience .memory-mark span {
+  padding-top: 12px;
+  border-top: 1px solid var(--x-line);
+  letter-spacing: 0.16em;
+}
+
+/* A way to reach a person, so the quiet column under the questions is
+   useful rather than empty. */
+.experience-faq-contact {
+  display: grid;
+  gap: 4px;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-top: 14px;
+  border-top: 1px solid var(--x-line);
+  max-width: 330px;
+}
+
+.experience-faq-contact span {
+  color: var(--x-muted);
+  font-family: var(--font-space-mono), "Space Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.experience-faq-contact a {
+  color: var(--x-blue);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid currentColor;
+  justify-self: start;
+  padding-bottom: 2px;
+  transition: color 180ms var(--ease);
+}
+
+.experience-faq-contact a:hover {
+  color: var(--ink);
+}

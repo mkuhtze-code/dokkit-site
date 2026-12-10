@@ -78,9 +78,14 @@ export default function DayField({
     let leanY = 0;
     let started = performance.now();
     let last = started;
+    let lastDraw = 0;
+    let onScreen = true;
 
     const resize = () => {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      // A phone draws this field at a lower density: the haze and dust do not
+      // need a retina canvas, and the frame time is what makes scrolling stutter.
+      const cap = window.innerWidth <= 860 ? 1.25 : 1.75;
+      const ratio = Math.min(cap, window.devicePixelRatio || 1);
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
@@ -226,8 +231,14 @@ export default function DayField({
     };
 
     const tick = (time: number) => {
-      draw(time);
-      if (running && !reduced.matches) frame = window.requestAnimationFrame(tick);
+      // 30fps on a phone, 60 elsewhere: the sweep and the dust are slow enough
+      // that half the frames look the same.
+      const step = window.innerWidth <= 860 ? 32 : 15;
+      if (!lastDraw || time - lastDraw >= step) {
+        draw(time);
+        lastDraw = time;
+      }
+      if (running && onScreen && !reduced.matches) frame = window.requestAnimationFrame(tick);
       else frame = 0;
     };
 
@@ -250,17 +261,20 @@ export default function DayField({
       pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
       pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
     };
+    const gate = () => {
+      if (running && onScreen && !reduced.matches) start();
+      else stop();
+    };
     const onVisibility = () => {
       running = !document.hidden;
-      if (running) start();
-      else stop();
+      gate();
     };
     const onMotion = () => {
       if (reduced.matches) {
         stop();
         draw(performance.now());
-      } else if (running) {
-        start();
+      } else {
+        gate();
       }
     };
 
@@ -272,6 +286,18 @@ export default function DayField({
             draw(performance.now());
           });
 
+    // Nothing to draw while the field is off screen or covered.
+    const screenObserver =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(
+            (entries) => {
+              onScreen = entries.some((entry) => entry.isIntersecting);
+              gate();
+            },
+            { rootMargin: '120px' }
+          );
+
     resize();
     started = performance.now();
     last = started;
@@ -279,6 +305,7 @@ export default function DayField({
     if (!reduced.matches) start();
 
     resizeObserver?.observe(canvas);
+    screenObserver?.observe(canvas);
     window.addEventListener('resize', onResize);
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
@@ -288,6 +315,7 @@ export default function DayField({
       running = false;
       stop();
       resizeObserver?.disconnect();
+      screenObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVisibility);

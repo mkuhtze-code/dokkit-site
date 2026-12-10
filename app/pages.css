@@ -1,54 +1,40 @@
 /* ------------------------------------------------------------------
    Subpages
-   How it works, Features, About and FAQ carry the same paper, ink and
-   display scale as the day instrument. One dark cover, then numbered
-   sections on paper. No new colours.
+   How it works, Features, About and FAQ are the same night as the day
+   instrument: a dark field, one steel horizon, hairline rules, hour
+   ticks and mono labels. The values live in globals.css; nothing here
+   invents a second palette.
    ------------------------------------------------------------------ */
 
 body:has(.pg) {
-  color-scheme: light;
-  --paper: #f1efe6;
-  --paper-raised: #fffefa;
-  --ink: #1a2933;
-  --ink-soft: #4e5d66;
-  --ink-faint: #65737b;
-  --line: #d8d4c8;
-  --line-strong: #b9b5a9;
-  --steel: #2451d4;
-  --steel-dark: #1b3fae;
-  --steel-wash: #e3e9fb;
-  --steel-fill: #2451d4;
-  --steel-fill-hover: #1b3fae;
-  --hazard: #b94b13;
-  --hazard-bg: #f8e6d8;
-  --moss: #237448;
-  --moss-bg: #dcebe1;
-  --paper-rgb: 241, 239, 230;
-  background: var(--paper);
-  color: var(--ink);
+  color-scheme: dark;
 }
 
 .pg {
   position: relative;
   overflow: clip;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-inter), Inter, sans-serif;
 }
 
 .pg ::selection {
   background: var(--steel);
-  color: #fffefa;
+  color: #05070f;
 }
 
 /* Cover ------------------------------------------------------------- */
 .pg-hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  padding: clamp(48px, 6vw, 88px) clamp(22px, 6vw, 92px) clamp(34px, 4vw, 56px);
-  border-bottom: 1px solid rgba(241, 239, 230, 0.14);
+  background:
+    radial-gradient(130% 120% at 18% 108%, rgba(36, 81, 212, 0.44), transparent 60%),
+    radial-gradient(90% 90% at 92% 0%, rgba(141, 168, 255, 0.16), transparent 62%),
+    linear-gradient(180deg, #060a14 0%, #0a1226 58%, #060810 100%);
+  color: var(--ink);
+  padding: clamp(48px, 6vw, 88px) clamp(22px, 6vw, 92px) clamp(44px, 5vw, 68px);
+  border-bottom: 1px solid var(--line);
 }
 
 .pg-hero::before {
@@ -56,12 +42,29 @@ body:has(.pg) {
   inset: 0;
   content: "";
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.55;
+  background: linear-gradient(90deg, rgba(241, 239, 230, 0.06) 1px, transparent 1px);
+  background-size: 148px 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+}
+
+/* The hour ticks that close the cover: the same mark the rail uses. */
+.pg-hero::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 11px;
+  content: "";
+  border-bottom: 1px solid rgba(241, 239, 230, 0.28);
   background:
-    radial-gradient(120% 90% at 85% 0%, rgba(36, 81, 212, 0.42), transparent 58%),
-    linear-gradient(90deg, rgba(241, 239, 230, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 140px 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 40%);
+    repeating-linear-gradient(90deg, rgba(241, 239, 230, 0.26) 0 1px, transparent 1px 37px),
+    linear-gradient(90deg, rgba(141, 168, 255, 0) 0%, rgba(141, 168, 255, 0.5) 50%, rgba(141, 168, 255, 0) 100%);
+  background-size: 37px 6px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: repeat-x, no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 .pg-hero-grid {
@@ -81,7 +84,7 @@ body:has(.pg) {
   align-items: center;
   gap: 12px;
   margin: 0 0 clamp(24px, 3.4vw, 44px);
-  color: rgba(241, 239, 230, 0.62);
+  color: rgba(241, 239, 230, 0.7);
   font-family: var(--font-space-mono), "Space Mono", monospace;
   font-size: 10px;
   letter-spacing: 0.16em;
@@ -89,7 +92,7 @@ body:has(.pg) {
 }
 
 .pg-eyebrow span {
-  color: #9bb2ff;
+  color: var(--steel);
 }
 
 .pg-eyebrow::after {
@@ -103,7 +106,7 @@ body:has(.pg) {
   grid-column: 1;
   max-width: 15ch;
   margin: 0;
-  color: var(--paper);
+  color: var(--ink);
   font-size: clamp(42px, 6vw, 92px);
   font-weight: 650;
   letter-spacing: -0.07em;
@@ -112,7 +115,7 @@ body:has(.pg) {
 }
 
 .pg-title em {
-  color: #9bb2ff;
+  color: var(--steel);
   font-style: normal;
 }
 
@@ -285,11 +288,11 @@ body:has(.pg) {
 .pg-step-visual {
   min-width: 0;
   padding: clamp(18px, 2.2vw, 30px);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  background: var(--paper-raised);
-  box-shadow: 0 22px 56px rgba(26, 41, 51, 0.07);
-  transition: transform 460ms var(--ease), box-shadow 460ms var(--ease);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.94), rgba(5, 7, 15, 0.72));
+  box-shadow: 0 0 0 1px rgba(141, 168, 255, 0.05), 0 24px 70px rgba(0, 0, 0, 0.42);
+  transition: transform 460ms var(--ease), box-shadow 460ms var(--ease), border-color 460ms var(--ease);
 }
 
 .pg-step:nth-child(even) .pg-step-copy {
@@ -309,7 +312,8 @@ body:has(.pg) {
 @media (hover: hover) and (pointer: fine) {
   .pg-step-visual:hover {
     transform: translateY(-3px);
-    box-shadow: 0 30px 70px rgba(26, 41, 51, 0.11);
+    border-color: rgba(141, 168, 255, 0.34);
+    box-shadow: 0 0 0 1px rgba(141, 168, 255, 0.14), 0 32px 90px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -378,7 +382,7 @@ body:has(.pg) {
 .rc-row.is-done .rc-mark {
   border-color: var(--moss);
   background: var(--moss);
-  color: #fff;
+  color: #05070f;
 }
 
 .rc-row.is-moved .rc-mark {
@@ -508,10 +512,10 @@ body:has(.pg) {
 .fx-panel {
   min-width: 0;
   padding: clamp(20px, 2.6vw, 36px);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  background: var(--paper-raised);
-  box-shadow: 0 24px 60px rgba(26, 41, 51, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.94), rgba(5, 7, 15, 0.7));
+  box-shadow: 0 0 0 1px rgba(141, 168, 255, 0.05), 0 24px 70px rgba(0, 0, 0, 0.42);
   animation: fx-arrive 420ms var(--ease) both;
 }
 
@@ -934,10 +938,28 @@ body:has(.pg) {
 
 /* Closing band ------------------------------------------------------ */
 .pg-cta {
+  position: relative;
+  overflow: hidden;
   margin-top: clamp(48px, 6vw, 84px);
   padding: clamp(48px, 6.4vw, 96px) clamp(22px, 6vw, 92px);
-  background: var(--steel);
-  color: #fffefa;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(90% 130% at 50% 0%, rgba(36, 81, 212, 0.44), transparent 68%),
+    linear-gradient(180deg, #070c18, #05070f);
+  color: var(--ink);
+}
+
+.pg-cta::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  content: "";
+  background: repeating-linear-gradient(90deg, rgba(241, 239, 230, 0.16) 0 1px, transparent 1px 37px);
+  background-size: 37px 7px;
+  background-repeat: repeat-x;
+  pointer-events: none;
 }
 
 .pg-cta-inner {
@@ -950,13 +972,14 @@ body:has(.pg) {
 }
 
 .pg-cta .pg-eyebrow {
+  position: relative;
   margin: 0;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(241, 239, 230, 0.7);
 }
 
 .pg-cta .pg-eyebrow span {
-  color: #fffefa;
+  color: var(--steel);
 }
 
 .pg-cta .pg-eyebrow::after {
@@ -965,7 +988,7 @@ body:has(.pg) {
 
 .pg-cta h2 {
   margin: 0;
-  color: #fffefa;
+  color: var(--ink);
   font-size: clamp(32px, 4.4vw, 60px);
   font-weight: 650;
   letter-spacing: -0.065em;
@@ -976,7 +999,7 @@ body:has(.pg) {
 .pg-cta p {
   max-width: 46ch;
   margin: 0;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -990,21 +1013,21 @@ body:has(.pg) {
 }
 
 .pg-cta .btn-steel {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--steel-fill);
+  color: #f1efe6;
 }
 
 .pg-cta .btn-steel:hover {
-  background: #fffefa;
+  background: var(--steel-fill-hover);
 }
 
 .pg-cta .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: #fffefa;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
 }
 
 .pg-cta .btn-ghost:hover {
-  border-color: #fffefa;
+  border-color: rgba(241, 239, 230, 0.55);
 }
 
 /* Responsive -------------------------------------------------------- */
@@ -1204,4 +1227,96 @@ body:has(.pg) {
    not repeat its title or leave a lone capacity ring floating. */
 .fx-demo .period-demo__header {
   display: none;
+}
+
+/* Legal pages -------------------------------------------------------
+   Privacy and Terms keep their plain text and take the same night:
+   mono section labels, hairline rules, readable body copy. */
+.page-main {
+  max-width: 780px;
+  padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 32px) clamp(64px, 9vw, 120px);
+}
+
+.page-intro {
+  margin-bottom: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-intro .eyebrow {
+  color: var(--steel);
+}
+
+.page-intro h1 {
+  margin-bottom: var(--space-4);
+  color: var(--ink);
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.page-intro p:not(.eyebrow),
+.legal-copy p,
+.legal-copy li {
+  color: var(--ink-soft);
+  line-height: 1.72;
+}
+
+.legal-copy h2 {
+  margin: clamp(36px, 4vw, 52px) 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.legal-copy h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.legal-copy h3 {
+  margin: 26px 0 8px;
+  color: var(--steel);
+  font-family: var(--font-space-mono), var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.legal-copy ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+}
+
+.legal-copy li {
+  margin-bottom: 7px;
+}
+
+.legal-copy strong {
+  color: var(--ink);
+}
+
+.legal-copy a {
+  color: var(--steel);
+  text-decoration: underline;
+  text-decoration-color: rgba(141, 168, 255, 0.42);
+  text-underline-offset: 3px;
+}
+
+.legal-copy a:hover {
+  text-decoration-color: var(--steel);
+}
+
+.page-note {
+  color: var(--ink-faint);
+}
+
+.rc-note,
+.snapshot-note {
+  font-style: normal;
 }

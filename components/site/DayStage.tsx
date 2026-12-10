@@ -157,7 +157,11 @@ export default function DayStage() {
   const dragRef = useRef<{ id: string; start: number; origin: number; width: number; mins: number } | null>(null);
   const targetRef = useRef(0);
 
-  const [progress, setProgress] = useState(0);
+  // Scroll is read every frame, but the stage only redraws when the clock
+  // reaches a new five minutes or the chapter changes. Everything else on the
+  // rail is DOM and CSS, so a phone is not asked to rebuild the day 800 times.
+  const progressRef = useRef(0);
+  const [reading, setReading] = useState(() => ({ clock: clockAt(0), index: 0 }));
   const [narrow, setNarrow] = useState(false);
   const [overrides, setOverrides] = useState<Record<string, number>>({});
   const [drag, setDrag] = useState<{ id: string; start: number } | null>(null);
@@ -174,7 +178,12 @@ export default function DayStage() {
       if (!track) return;
       const distance = track.offsetHeight - window.innerHeight;
       const next = distance > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / distance)) : 0;
-      setProgress((current) => (Math.abs(next - current) > 0.0012 ? next : current));
+      progressRef.current = next;
+      const clock = clockAt(next);
+      const index = chapterAt(next);
+      setReading((current) =>
+        current.clock === clock && current.index === index ? current : { clock, index }
+      );
     };
     const request = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -197,9 +206,11 @@ export default function DayStage() {
     return () => query.removeEventListener('change', sync);
   }, []);
 
-  const chapterIndex = chapterAt(progress);
+  const chapterIndex = reading.index;
   const chapter = CHAPTERS[chapterIndex];
-  const clock = clockAt(progress);
+  const clock = reading.clock;
+  // The field needs only a coarse progress, and the clock already carries it.
+  const progress = Math.min(1, Math.max(0, 0.04 + ((clock - 570) / 510) * 0.9));
   const withCall = chapterIndex >= 4 && isSample;
 
   const dayItems = useMemo(() => (withCall ? [...items, THE_CALL] : items), [items, withCall]);

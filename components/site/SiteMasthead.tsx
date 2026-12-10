@@ -149,6 +149,9 @@ export default function SiteMasthead() {
     };
   }, [threshold]);
 
+  // The homepage carries its own bar: the day is the page.
+  if (pathname === '/') return null;
+
   const hours = now ? pad(now.getHours()) : '--';
   const minutes = now ? pad(now.getMinutes()) : '--';
   const seconds = now ? pad(now.getSeconds()) : '--';

@@ -17,10 +17,14 @@ type Action = {
 };
 
 const SECTION_LINKS: { id: string; label: string; hint: string; keywords: string }[] = [
-  { id: 'top', label: 'Top of the page', hint: 'Section', keywords: 'home hero start beginning landing' },
-  { id: 'system', label: 'The problem with planning', hint: 'Section', keywords: 'system why problem list fits intro' },
-  { id: 'lenses', label: 'One day, many lenses', hint: 'Section', keywords: 'lenses jobs meetings travel patterns' },
-  { id: 'day', label: 'The live day console', hint: 'Section', keywords: 'day console demo try plan board' },
+  { id: 'arrive', label: 'The day, already running', hint: 'Chapter 01', keywords: 'start top beginning open hero home' },
+  { id: 'lands', label: 'Work arrives', hint: 'Chapter 02', keywords: 'arrive capture everything lands inbox' },
+  { id: 'holds', label: '9:00 is 9:00', hint: 'Chapter 03', keywords: 'fixed time anchor commitment holds' },
+  { id: 'fits', label: 'The rest finds room', hint: 'Chapter 04', keywords: 'fit capacity room gaps plan' },
+  { id: 'changes', label: 'The day changes', hint: 'Chapter 05', keywords: 'change drag move phone call reshuffle' },
+  { id: 'carry', label: 'What does not fit carries', hint: 'Chapter 06', keywords: 'carry tomorrow over overflow nothing lost' },
+  { id: 'tomorrow', label: 'Tomorrow starts with today', hint: 'Chapter 07', keywords: 'tomorrow learn pattern duration' },
+  { id: 'close', label: 'Know what fits', hint: 'Close', keywords: 'close price try start sign up faq questions' },
 ];
 
 const PAGE_LINKS: { href: string; label: string; hint: string; keywords: string }[] = [
@@ -111,7 +115,7 @@ export default function CommandPalette() {
       keywords: phrase.keywords,
       run: () => {
         addText(phrase.text);
-        goThen('section', 'day');
+        goThen('section', 'changes');
       },
     }));
 

@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -43,17 +44,41 @@ const PERIOD_ORDER: Record<PeriodId, number> = {
   evening: 3,
 };
 
+const STORE_KEY = 'dokkit-day-v2';
+
+/** A real day: two anchors, 7h of flexible work, and 30 minutes to spare. */
 const SAMPLE_ITEMS: DayItem[] = [
-  { id: 'sample-quote', title: 'Finish the Harbour St quote', mins: 45, period: 'morning' },
   {
     id: 'sample-visit',
     title: 'Site visit',
     mins: 60,
     period: 'morning',
     fixed: true,
-    fixedLabel: '9am',
+    fixedLabel: '9:00am',
   },
+  {
+    id: 'sample-call',
+    title: 'Client call',
+    mins: 30,
+    period: 'midday',
+    fixed: true,
+    fixedLabel: '11:30am',
+  },
+  {
+    id: 'sample-lunch',
+    title: 'Lunch',
+    mins: 30,
+    period: 'midday',
+    fixed: true,
+    fixedLabel: '12:30pm',
+  },
+  { id: 'sample-quote', title: 'Finish the Harbour St quote', mins: 60, period: 'morning' },
+  { id: 'sample-henderson', title: 'Price the Henderson job', mins: 90, period: 'morning' },
+  { id: 'sample-materials', title: 'Order the materials', mins: 45, period: 'afternoon' },
+  { id: 'sample-michael', title: 'Call Michael', mins: 30, period: 'midday' },
   { id: 'sample-invoice', title: 'Invoice run', mins: 30, period: 'afternoon' },
+  { id: 'sample-report', title: 'Write up the site report', mins: 60, period: 'afternoon' },
+  { id: 'sample-crew', title: 'Prep tomorrow’s crew list', mins: 45, period: 'evening' },
 ];
 
 const DURATION_RULES: { test: RegExp; mins: number }[] = [
@@ -271,7 +296,37 @@ function readDay(items: DayItem[], plan: Plan, isSample: boolean) {
 export default function DayProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<DayItem[]>(SAMPLE_ITEMS);
   const [isSample, setIsSample] = useState(true);
+  const [restored, setRestored] = useState(false);
   const [now, setNowMinutes] = useState(DEFAULT_FROM);
+
+  // The day the reader typed is theirs for the session, across every page.
+  // The read happens after the first paint, so server and client agree.
+  useEffect(() => {
+    const restore = () => {
+      try {
+        const raw = window.sessionStorage.getItem(STORE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw) as { items?: DayItem[]; isSample?: boolean };
+          if (Array.isArray(saved.items)) setItems(saved.items);
+          if (typeof saved.isSample === 'boolean') setIsSample(saved.isSample);
+        }
+      } catch {
+        // Storage can be off; the sample day still works.
+      }
+      setRestored(true);
+    };
+    const timer = window.setTimeout(restore, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      window.sessionStorage.setItem(STORE_KEY, JSON.stringify({ items, isSample }));
+    } catch {
+      // Ignore a full or blocked store.
+    }
+  }, [items, isSample, restored]);
 
   const capacity = Math.max(MIN_WINDOW_MINUTES, DAY_ENDS_AT - now);
   const plan = useMemo(() => buildPlan(items, capacity), [items, capacity]);

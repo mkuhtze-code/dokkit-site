@@ -40,11 +40,12 @@ export default function DayTransitions() {
     if (!pending.current || pathname !== pending.current) return;
     pending.current = null;
     window.clearTimeout(safetyTimer.current);
-    setPhase('leaving');
+    const enter = window.setTimeout(() => setPhase('leaving'), 0);
     leaveTimer.current = window.setTimeout(() => {
       setPhase('idle');
       setLabel('');
     }, 460);
+    return () => window.clearTimeout(enter);
   }, [pathname]);
 
   useEffect(() => {

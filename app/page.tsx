@@ -6,14 +6,12 @@ import './day.css';
 
 export default function Home() {
   return (
-    <>
-      <DayProvider>
-        <main className="day-page">
-          <DayStage />
-        </main>
-        <CommandPalette />
-      </DayProvider>
-      <DayFacts />
-    </>
+    <DayProvider>
+      <main className="day-page">
+        <DayStage />
+        <DayFacts />
+      </main>
+      <CommandPalette />
+    </DayProvider>
   );
 }

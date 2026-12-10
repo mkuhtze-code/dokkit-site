@@ -642,3 +642,50 @@ body:has(.experience) {
 .experience-faq-contact a:hover {
   color: var(--ink);
 }
+
+/* ------------------------------------------------------------------
+   The day, in space
+   A canvas behind the dark hero draws the same day the console is
+   planning: fixed commitments hold the horizon, flexible work floats,
+   work that cannot fit sinks below. The canvas carries no information
+   on its own, so it is hidden from assistive tech.
+   ------------------------------------------------------------------ */
+.day-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.experience-hero > .hero-index,
+.experience-hero > .hero-copy,
+.experience-hero > .hero-bottomline {
+  z-index: 1;
+}
+
+@media (max-width: 800px) {
+  .day-scene { opacity: 0.58; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-scene { opacity: 0.6; }
+}
+
+/* The command palette lives in the keyboard, so it only needs a home in
+   the bar while there is room for it. */
+@media (max-width: 1000px) {
+  .masthead-actions .cmdk-trigger { display: none; }
+}
+
+body.day-film .cmdk-trigger {
+  border-color: rgba(241, 239, 230, 0.28);
+  color: rgba(241, 239, 230, 0.82);
+}
+
+body.day-film .cmdk-trigger kbd {
+  border-color: rgba(241, 239, 230, 0.24);
+  color: rgba(241, 239, 230, 0.7);
+}

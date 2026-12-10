@@ -4,6 +4,7 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import DokkitMark from './DokkitMark';
 import DayConsole from './DayConsole';
+import DayScene from './DayScene';
 import DayClose from './DayClose';
 import JobsSnapshot from './JobsSnapshot';
 import MeetingsSnapshot from './MeetingsSnapshot';
@@ -43,6 +44,7 @@ export default function DokkitExperience() {
       <div className="experience-grain" aria-hidden="true" />
 
       <section className="experience-hero" id="top">
+        <DayScene />
         <div className="hero-index"><span>01</span><i /> A BETTER WAY TO HOLD THE DAY</div>
         <div className="hero-copy">
           <div className="hero-statement">

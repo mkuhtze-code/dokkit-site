@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import DokkitMark from './DokkitMark';
+import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
 
 const links = [
@@ -54,6 +55,7 @@ function Menu() {
 }
 
 function Bar({ now, arrivalActive = false }: Readonly<{ now: Date | null; arrivalActive?: boolean }>) {
+  const pathname = usePathname();
   const clock = now ? `${pad(now.getHours())}:${pad(now.getMinutes())}` : '--:--';
 
   return (
@@ -67,6 +69,7 @@ function Bar({ now, arrivalActive = false }: Readonly<{ now: Date | null; arriva
       </nav>
       <div className="masthead-actions">
         {arrivalActive ? <button className="masthead-skip" type="button" onClick={() => window.dispatchEvent(new Event('dokkit:arrival-skip'))}>Enter site <span aria-hidden="true">↗</span></button> : null}
+        {pathname === '/' ? <CommandTrigger /> : null}
         <span className="masthead-now mono">{clock}</span>
         <AppLink className="btn btn-ghost masthead-signin">Sign in</AppLink>
         <AppLink className="btn btn-steel masthead-cta">Try Dokkit</AppLink>

@@ -265,6 +265,62 @@ body:has(.day-stage) {
   animation: day-fade 700ms 300ms ease forwards;
 }
 
+/* Tap to move: the block is picked up, and the ways to move it show. */
+.day-move {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.day-move-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--bone);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.day-move-name span {
+  color: var(--steel-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-move-keys {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.day-move-keys button {
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(141, 168, 255, 0.42);
+  border-radius: 100px;
+  background: rgba(36, 81, 212, 0.22);
+  color: var(--bone);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.day-move-keys button:active {
+  border-color: rgba(180, 199, 255, 0.9);
+  background: rgba(98, 132, 255, 0.42);
+}
+
+.day-move-keys .day-move-done {
+  border-color: rgba(241, 239, 230, 0.26);
+  background: transparent;
+  color: var(--steel-soft);
+}
+
 .day-track[data-phase='arrive'] .day-title {
   font-size: clamp(2.6rem, 5.8vw, 5rem);
   line-height: 0.94;
@@ -1290,6 +1346,52 @@ body:has(.day-stage) .site-footer {
     bottom: 78px;
     height: 56px;
     touch-action: pan-x;
+  }
+
+  /* The picked-up block, and the gaps that can take it. */
+  .day-block.is-selected {
+    border-color: var(--bone);
+    background: linear-gradient(180deg, rgba(120, 152, 255, 0.52), rgba(36, 81, 212, 0.36));
+    box-shadow: 0 0 0 2px rgba(180, 199, 255, 0.4), 0 10px 26px rgba(5, 7, 15, 0.5);
+  }
+
+  .day-gap.is-target {
+    bottom: 20px;
+    align-items: flex-start;
+    height: 62px;
+    padding-top: 5px;
+    border: 1px dashed rgba(141, 168, 255, 0.55);
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(36, 81, 212, 0.26), rgba(36, 81, 212, 0.05));
+    cursor: pointer;
+  }
+
+  .day-gap.is-target i {
+    position: static;
+    color: rgba(206, 220, 255, 0.85);
+    font-size: 0.5rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .day-gap.is-target.is-tight {
+    border-color: rgba(241, 239, 230, 0.16);
+    background: rgba(5, 7, 15, 0.45);
+  }
+
+  .day-gap.is-target.is-tight i {
+    color: rgba(241, 239, 230, 0.34);
+  }
+
+  /* While a block is in hand, the tray steps back so the gaps read clean. */
+  .day-track[data-selecting='true'] .day-carry {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .day-move {
+    margin-top: 0.7rem;
   }
 
   .day-carry {

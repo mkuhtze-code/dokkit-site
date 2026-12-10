@@ -52,9 +52,9 @@ function gapsOf(busy: [number, number][]): DayGap[] {
 /**
  * Builds one day. Fixed commitments keep their clock time; flexible work takes
  * the first room that holds it; anything left over is carried to tomorrow with
- * its time still on it. `preferred` holds the starts a reader has dragged to.
+ * its time still on it.
  */
-export function layoutDay(items: DayItem[], preferred: Record<string, number> = {}): DayLayout {
+export function layoutDay(items: DayItem[]): DayLayout {
   const busy: [number, number][] = [];
   const blocks: DayBlock[] = [];
   const flexible: DayItem[] = [];
@@ -80,10 +80,6 @@ export function layoutDay(items: DayItem[], preferred: Record<string, number> = 
   }
 
   busy.sort((a, b) => a[0] - b[0]);
-  const isFree = (start: number, mins: number) =>
-    start >= DAY_START &&
-    start + mins <= DAY_END &&
-    busy.every(([busyStart, busyEnd]) => start >= busyEnd || start + mins <= busyStart);
 
   const firstRoom = (mins: number) => {
     let cursor = DAY_START;
@@ -95,28 +91,8 @@ export function layoutDay(items: DayItem[], preferred: Record<string, number> = 
   };
 
   const carried: DayBlock[] = [];
-  const placed = new Set<string>();
-
-  // Work the reader has put somewhere goes in first. The rest of the day packs
-  // around it, so placing a block never fails because the gap was too short.
-  for (const item of flexible) {
-    const wanted = preferred[item.id];
-    if (wanted === undefined || !isFree(wanted, item.mins)) continue;
-    busy.push([wanted, wanted + item.mins]);
-    busy.sort((a, b) => a[0] - b[0]);
-    blocks.push({
-      id: item.id,
-      title: item.title,
-      mins: item.mins,
-      start: wanted,
-      end: wanted + item.mins,
-      fixed: false,
-    });
-    placed.add(item.id);
-  }
 
   for (const item of flexible) {
-    if (placed.has(item.id)) continue;
     const start = firstRoom(item.mins);
     if (start === null) {
       carried.push({
@@ -152,23 +128,4 @@ export function layoutDay(items: DayItem[], preferred: Record<string, number> = 
     used,
     spare: Math.max(0, DAY_MINUTES - used),
   };
-}
-
-/** True when a dragged block would collide with a fixed commitment. */
-export function hitsFixed(layout: DayLayout, block: DayBlock, start: number) {
-  return layout.blocks.some(
-    (other) =>
-      other.fixed &&
-      other.id !== block.id &&
-      start < other.end &&
-      start + block.mins > other.start
-  );
-}
-
-/** True when a block can sit at `start` without touching anything else. */
-export function freeAt(layout: DayLayout, id: string, start: number, mins: number) {
-  if (start < DAY_START || start + mins > DAY_END) return false;
-  return layout.blocks.every(
-    (other) => other.id === id || start >= other.end || start + mins <= other.start
-  );
 }

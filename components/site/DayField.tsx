@@ -18,8 +18,6 @@ export type DayFieldProps = {
   intensity: number;
   /** Where the day's horizon sits, as a fraction of canvas height. */
   railFraction: number;
-  /** 'yours' warms the field slightly: the visitor has put their own work in. */
-  accent?: 'sample' | 'yours';
 };
 
 const NAVY_TOP = '#05070f';
@@ -28,7 +26,6 @@ const NAVY_LOW = '#060810';
 const BLUE = '143, 169, 255';
 const STEEL = '36, 81, 212';
 const PAPER = '241, 239, 230';
-const WARM = '206, 138, 86';
 const DUST_COUNT = 80;
 const FLOOR_RAYS = 9;
 const FLOOR_LINES = 5;
@@ -39,18 +36,13 @@ function hash(value: number) {
   return raw - Math.floor(raw);
 }
 
-export default function DayField({
-  progress,
-  intensity,
-  railFraction,
-  accent = 'sample',
-}: DayFieldProps) {
+export default function DayField({ progress, intensity, railFraction }: DayFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const propsRef = useRef({ progress, intensity, railFraction, accent });
+  const propsRef = useRef({ progress, intensity, railFraction });
 
   useEffect(() => {
-    propsRef.current = { progress, intensity, railFraction, accent };
-  }, [progress, intensity, railFraction, accent]);
+    propsRef.current = { progress, intensity, railFraction };
+  }, [progress, intensity, railFraction]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -104,8 +96,7 @@ export default function DayField({
       last = time;
       const seconds = (time - started) / 1000;
       const calm = reduced.matches;
-      const { progress: pageProgress, intensity: level, railFraction: rail, accent: tone } =
-        propsRef.current;
+      const { progress: pageProgress, intensity: level, railFraction: rail } = propsRef.current;
 
       const awake = Math.max(0, Math.min(1, level));
       leanX += (pointerX - leanX) * 0.04;
@@ -153,21 +144,6 @@ export default function DayField({
       bloom.addColorStop(1, `rgba(${PAPER}, 0)`);
       context.fillStyle = bloom;
       context.fillRect(0, 0, width, height);
-
-      if (tone === 'yours') {
-        const warm = context.createRadialGradient(
-          width * 0.62,
-          horizon + height * 0.02,
-          0,
-          width * 0.62,
-          horizon + height * 0.02,
-          Math.max(width, height) * 0.34
-        );
-        warm.addColorStop(0, `rgba(${WARM}, ${0.1 * awake})`);
-        warm.addColorStop(1, `rgba(${WARM}, 0)`);
-        context.fillStyle = warm;
-        context.fillRect(0, 0, width, height);
-      }
 
       // 3. A floor of faint lines, so the field has depth and not just glow.
       context.lineWidth = 1;

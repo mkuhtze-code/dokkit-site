@@ -31,6 +31,7 @@ const HOURS = Array.from({ length: 10 }, (_, index) => DAY_START + index * 60);
 export default function VerticalClose() {
   const { items } = useDay();
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [reading, setReading] = useState({ clock: DAY_START, step: 0 });
 
   useEffect(() => {
@@ -40,7 +41,10 @@ export default function VerticalClose() {
       const section = sectionRef.current;
       if (!section) return;
       const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight);
+      // The stage is what stays on screen. A phone address bar changes
+      // window.innerHeight, so read the stage instead: no jump at the change.
+      const stageHeight = stageRef.current?.offsetHeight || window.innerHeight;
+      const travel = Math.max(1, rect.height - stageHeight);
       const next = Math.min(1, Math.max(0, -rect.top / travel));
       section.style.setProperty('--v', next.toFixed(4));
       const clock = Math.round((DAY_START + next * DAY_MINUTES) / 5) * 5;
@@ -68,7 +72,7 @@ export default function VerticalClose() {
 
   return (
     <section className="day-vertical" ref={sectionRef} aria-label="The close, as a day">
-      <div className="day-vertical-stage">
+      <div className="day-vertical-stage" ref={stageRef}>
         <div className="day-vertical-copy">
           <p className="day-vertical-kicker mono">
             The close

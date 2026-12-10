@@ -95,12 +95,29 @@ export function layoutDay(items: DayItem[], preferred: Record<string, number> = 
   };
 
   const carried: DayBlock[] = [];
+  const placed = new Set<string>();
 
+  // Work the reader has put somewhere goes in first. The rest of the day packs
+  // around it, so placing a block never fails because the gap was too short.
   for (const item of flexible) {
     const wanted = preferred[item.id];
-    let start: number | null = null;
-    if (wanted !== undefined && isFree(wanted, item.mins)) start = wanted;
-    if (start === null) start = firstRoom(item.mins);
+    if (wanted === undefined || !isFree(wanted, item.mins)) continue;
+    busy.push([wanted, wanted + item.mins]);
+    busy.sort((a, b) => a[0] - b[0]);
+    blocks.push({
+      id: item.id,
+      title: item.title,
+      mins: item.mins,
+      start: wanted,
+      end: wanted + item.mins,
+      fixed: false,
+    });
+    placed.add(item.id);
+  }
+
+  for (const item of flexible) {
+    if (placed.has(item.id)) continue;
+    const start = firstRoom(item.mins);
     if (start === null) {
       carried.push({
         id: item.id,

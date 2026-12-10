@@ -152,7 +152,14 @@ function chapterAt(progress: number) {
 export default function DayStage() {
   const { items, isSample, addText, removeItem, reset } = useDay();
   const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLElement | null>(null);
+  const narrowRef = useRef(false);
+  const selectedRef = useRef<string | null>(null);
+  // A finger on the strip wins over the scroll for a moment, so a swipe to
+  // look around is not snapped back under the hand.
+  const holdRef = useRef(0);
   const dragRef = useRef<{ id: string; start: number; origin: number; width: number; mins: number } | null>(null);
   const targetRef = useRef(0);
 
@@ -175,8 +182,21 @@ export default function DayStage() {
       frame = 0;
       const track = trackRef.current;
       if (!track) return;
-      const distance = track.offsetHeight - window.innerHeight;
+      // The sticky stage is the height that stays on screen. window.innerHeight
+      // grows when a phone hides its address bar, and that made the clock jump.
+      const stageHeight = stageRef.current?.offsetHeight || window.innerHeight;
+      const distance = track.offsetHeight - stageHeight;
       const next = distance > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / distance)) : 0;
+
+      // The strip is a window on the day. Move it with the scroll, every frame,
+      // so the day slides smoothly instead of stepping once every five minutes.
+      const rail = railRef.current;
+      if (narrowRef.current && rail && !selectedRef.current && performance.now() > holdRef.current) {
+        if (!stripRef.current) stripRef.current = rail.querySelector<HTMLElement>('.day-rail-track');
+        const strip = stripRef.current;
+        if (strip) rail.scrollLeft = next * strip.offsetWidth;
+      }
+
       progressRef.current = next;
       const clock = clockAt(next);
       const index = chapterAt(next);
@@ -199,10 +219,34 @@ export default function DayStage() {
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 860px)');
-    const sync = () => setNarrow(query.matches);
+    const sync = () => {
+      narrowRef.current = query.matches;
+      setNarrow(query.matches);
+    };
     sync();
     query.addEventListener('change', sync);
     return () => query.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  // A touch on the strip pauses the automatic centring, then lets it go.
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const hold = () => {
+      holdRef.current = performance.now() + 1500;
+    };
+    rail.addEventListener('pointerdown', hold, { passive: true });
+    rail.addEventListener('pointerup', hold, { passive: true });
+    rail.addEventListener('pointercancel', hold, { passive: true });
+    return () => {
+      rail.removeEventListener('pointerdown', hold);
+      rail.removeEventListener('pointerup', hold);
+      rail.removeEventListener('pointercancel', hold);
+    };
   }, []);
 
   const chapterIndex = reading.index;
@@ -308,7 +352,13 @@ export default function DayStage() {
     setOverrides((current) => ({ ...current, [block.id]: start }));
     setNotice(`${block.title} moved to ${formatClock(start)}. The rest of the day re-solved.`);
     // Wait for the rail to redraw at the new time before scrolling to it.
-    if (narrow) window.setTimeout(() => revealBlock(block.id), 120);
+    if (narrow) {
+      window.setTimeout(() => {
+        // Let the strip finish its own slide before the scroll takes it back.
+        holdRef.current = performance.now() + 2200;
+        revealBlock(block.id);
+      }, 120);
+    }
   };
 
   const selectBlock = (block: DayBlock) => {
@@ -413,28 +463,10 @@ export default function DayStage() {
     tryStart(block, next);
   };
 
-  // On a phone the rail is a window on the day. Keep the clock at the centre
-  // of the screen and let the day slide under it, so the current time never
-  // walks off the edge. The strip is padded by half a screen, so 09:00 and
-  // 18:00 can reach the middle too. While a block is in hand the reader
-  // drives the strip, so the clock lets go.
-  useEffect(() => {
-    if (!narrow || selectedBlock) return;
-    const rail = railRef.current;
-    const track = rail?.querySelector<HTMLElement>('.day-rail-track');
-    if (!rail || !track) return;
-    const place = () => {
-      rail.scrollLeft = (pct(clock) / 100) * track.offsetWidth;
-    };
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, [clock, narrow, selectedBlock]);
-
   const seek = (index: number) => {
     const track = trackRef.current;
     if (!track) return;
-    const distance = track.offsetHeight - window.innerHeight;
+    const distance = track.offsetHeight - (stageRef.current?.offsetHeight || window.innerHeight);
     window.scrollTo({ top: track.offsetTop + CHAPTERS[index].at * distance + 2, behavior: 'smooth' });
   };
 
@@ -467,7 +499,7 @@ export default function DayStage() {
 
   return (
     <div className="day-track" ref={trackRef} data-phase={chapter.id} data-selecting={selectedBlock ? 'true' : 'false'}>
-      <div className="day-stage">
+      <div className="day-stage" ref={stageRef}>
         <DayField progress={progress} intensity={0.2 + 0.8 * Math.min(1, progress / 0.3)} railFraction={narrow ? 0.56 : 0.6} accent={isSample ? 'sample' : 'yours'} />
         <DayBar />
 

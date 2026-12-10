@@ -80,6 +80,10 @@ export default function DayField({
     let last = started;
     let lastDraw = 0;
     let onScreen = true;
+    // The page is moving: hold the field still until the scroll rests. The dust
+    // and the sweep are slow, so a short pause cannot be seen, and the scroll
+    // keeps the whole frame on a phone.
+    let stillUntil = 0;
 
     const resize = () => {
       // A phone draws this field at a lower density: the haze and dust do not
@@ -231,12 +235,16 @@ export default function DayField({
     };
 
     const tick = (time: number) => {
-      // 30fps on a phone, 60 elsewhere: the sweep and the dust are slow enough
-      // that half the frames look the same.
-      const step = window.innerWidth <= 860 ? 32 : 15;
-      if (!lastDraw || time - lastDraw >= step) {
-        draw(time);
-        lastDraw = time;
+      if (time < stillUntil) {
+        last = time;
+      } else {
+        // 30fps on a phone, 60 elsewhere: the sweep and the dust are slow enough
+        // that half the frames look the same.
+        const step = window.innerWidth <= 860 ? 32 : 15;
+        if (!lastDraw || time - lastDraw >= step) {
+          draw(time);
+          lastDraw = time;
+        }
       }
       if (running && onScreen && !reduced.matches) frame = window.requestAnimationFrame(tick);
       else frame = 0;
@@ -260,6 +268,9 @@ export default function DayField({
     const onMove = (event: PointerEvent) => {
       pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
       pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+    };
+    const onScroll = () => {
+      stillUntil = performance.now() + 180;
     };
     const gate = () => {
       if (running && onScreen && !reduced.matches) start();
@@ -307,6 +318,7 @@ export default function DayField({
     resizeObserver?.observe(canvas);
     screenObserver?.observe(canvas);
     window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     reduced.addEventListener('change', onMotion);
@@ -317,6 +329,7 @@ export default function DayField({
       resizeObserver?.disconnect();
       screenObserver?.disconnect();
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVisibility);
       reduced.removeEventListener('change', onMotion);

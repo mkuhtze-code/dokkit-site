@@ -8,8 +8,10 @@
 .site-masthead {
   position: relative;
   z-index: 60;
-  border-bottom: 1px solid rgba(125, 140, 148, 0.2);
-  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 15, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
 }
 
 .masthead-bar {
@@ -70,7 +72,7 @@
 }
 
 .masthead-now {
-  color: var(--ink-soft);
+  color: var(--steel);
   font-size: 10px;
   letter-spacing: 0.12em;
   opacity: 0;
@@ -251,9 +253,10 @@
   right: 0;
   left: 0;
   z-index: 70;
-  border-bottom: 1px solid rgba(125, 140, 148, 0.22);
-  background: rgba(var(--paper-rgb), 0.82);
-  box-shadow: 0 8px 26px rgba(26, 41, 51, 0.05);
+  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 15, 0.82);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
   backdrop-filter: blur(20px) saturate(130%);
   transform: translateY(-104%);
   visibility: hidden;
@@ -273,6 +276,11 @@
 .masthead-dock .masthead-brand {
   gap: 0.5rem;
   font-size: 1.02rem;
+}
+
+.masthead-brand,
+.masthead-brand .dokkit-mark {
+  color: var(--ink);
 }
 
 .masthead-dock .masthead-brand .dokkit-mark {

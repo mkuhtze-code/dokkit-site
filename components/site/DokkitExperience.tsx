@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import DokkitMark from './DokkitMark';
 import DayConsole from './DayConsole';
@@ -17,6 +17,15 @@ const lenses = [
   { id: 'travel', number: '03', name: 'Travel', line: 'The day can move with you.', description: 'Places, routes, stops and the work around them remain part of one continuous plan.', Component: TravelSnapshot },
   { id: 'patterns', number: '04', name: 'Patterns', line: 'Experience becomes context.', description: 'See what tends to take time, what moves and what tomorrow should know—without a scorecard.', Component: PatternsSnapshot },
 ] as const;
+
+const promises = [
+  'Fixed time holds',
+  'Flexible work finds room',
+  'Nothing quietly disappears',
+  'The day is the source of truth',
+  'Jobs, meetings and travel stay attached',
+  'Experience becomes context',
+];
 
 const principles = [
   ['Fixed time stays fixed', 'Appointments and commitments hold their place. Flexible work has to fit around reality.'],
@@ -54,6 +63,23 @@ export default function DokkitExperience() {
           <span className="hero-coordinate">THE DAY IS THE PRIMARY OBJECT.</span>
         </div>
       </section>
+
+      <div className="hero-ticker" aria-hidden="true">
+        <div className="hero-ticker-track">
+          {[0, 1].map((copy) => (
+            <div className="hero-ticker-set" key={copy}>
+              {promises.map((promise, index) => (
+                <Fragment key={`${copy}-${promise}`}>
+                  <span>
+                    <b>{String(index + 1).padStart(2, '0')}</b> {promise}
+                  </span>
+                  <i />
+                </Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <section className="experience-intro" id="system">
         <p className="section-kicker"><span>02</span> THE PROBLEM WITH PLANNING</p>
@@ -105,7 +131,7 @@ export default function DokkitExperience() {
       </section>
 
       <section className="experience-faq">
-        <div><p className="section-kicker"><span>06</span> NO MYSTERY</p><h2>Built for<br /><em>real work.</em></h2><p>Dokkit is a tool, not a temple. It should fit the work—not ask you to organise your life around it.</p><Link href="/how-it-works" className="experience-text-link">See how it works ↗</Link></div>
+        <div><p className="section-kicker"><span>06</span> NO MYSTERY</p><h2>Built for<br /><em>real work.</em></h2><p>Dokkit is a tool, not a temple. It should fit the work—not ask you to organise your life around it.</p><Link href="/how-it-works" className="experience-text-link">See how it works ↗</Link><div className="experience-faq-contact"><span>Still unsure?</span><a href="mailto:support@dokkit.space">support@dokkit.space</a></div></div>
         <div className="faq-panel"><FaqList /></div>
       </section>
 

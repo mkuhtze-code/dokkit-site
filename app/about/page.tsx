@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppLink } from '@/components/site/SiteChrome';
+import { PageShell } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -7,54 +7,117 @@ export const metadata: Metadata = {
     'Dokkit exists so people can carry less in their heads and make better decisions about what fits.',
 };
 
+const nots = [
+  ['A chatbot', 'There is no assistant to prompt. The engine is deterministic and quiet.'],
+  ['A scoreboard', 'Nothing is graded. A moved task is a decision, not a failure.'],
+  ['Another system of record', 'Jobs, meetings and travel sit on the day, not beside it.'],
+  ['A list to keep tidy', 'The day changes. The plan is allowed to change with it.'],
+] as const;
+
 export default function AboutPage() {
   return (
-    <main className="page-main">
-      <section className="page-intro">
-        <p className="eyebrow">About Dokkit</p>
-        <h1>Built because the list was never the hard part.</h1>
-        <p>
-          The hard part was knowing whether the work on it still belonged in the day that
-          was actually unfolding.
-        </p>
+    <PageShell
+      index="03"
+      label="About Dokkit"
+      title={
+        <>
+          Built because the list
+          <br />
+          <em>was never the hard part.</em>
+        </>
+      }
+      lead="The hard part was knowing whether the work on it still belonged in the day that was actually unfolding."
+      indexItems={[
+        { href: '#why', label: 'Why it exists' },
+        { href: '#principle', label: 'The principle' },
+        { href: '#not', label: 'What it is not' },
+        { href: '#where', label: 'Where it sits' },
+      ]}
+    >
+      <section className="pg-section" id="why">
+        <div className="pg-section-head">
+          <p className="pg-section-no">Why</p>
+          <div>
+            <h2>Real life does not follow the plan.</h2>
+            <p>
+              Some things wait on someone else. Some jobs take longer than expected. A visit
+              moves, a call arrives, a route changes, or something more important appears.
+            </p>
+          </div>
+        </div>
+        <div className="pg-columns">
+          <p>
+            Dokkit was built around that simple fact. Instead of asking you to constantly
+            reorganise your life to fit the tool, Dokkit is designed to understand what is
+            happening, recognise what tends to happen, and help you see what actually fits.
+          </p>
+          <p>
+            It gives you somewhere to get things out of your head, a clearer view of what
+            matters now, and a way to check plans against reality. When reality changes, Dokkit
+            learns from it rather than treating the plan as something you failed to follow.
+          </p>
+          <p>
+            Dokkit isn’t trying to replace every tool you already use. It is a quieter layer
+            underneath them—helping you decide what belongs in your day, what can wait, and what
+            you can realistically take on.
+          </p>
+          <p>
+            The aim is simple: less to carry in your head, and plans that make more sense in the
+            life you’re actually living.
+          </p>
+        </div>
       </section>
 
-      <section className="prose-section">
-        <p>
-          Some things wait on someone else. Some jobs take longer than expected. A visit
-          moves, a call arrives, a route changes, or something more important appears.
-          Real life doesn&apos;t follow the plan.
-        </p>
+      <figure className="pg-pull" id="principle">
+        <p className="pg-section-no">The principle</p>
+        <div>
+          <blockquote>
+            The day is the primary object. <em>Everything else is context.</em>
+          </blockquote>
+          <figcaption>One picture. Many lenses. Nothing duplicated.</figcaption>
+        </div>
+      </figure>
 
-        <p>
-          Dokkit was built around that simple fact. Instead of asking you to constantly
-          reorganise your life to fit the tool, Dokkit is designed to understand what is
-          happening, recognise what tends to happen, and help you see what actually fits.
-        </p>
-
-        <p>
-          It gives you somewhere to get things out of your head, a clearer view of what
-          matters now, and a way to check plans against reality. When reality changes,
-          Dokkit learns from it rather than treating the plan as something you failed to
-          follow.
-        </p>
-
-        <p>
-          Dokkit isn&apos;t trying to replace every tool you already use. It is a quieter
-          layer underneath them — helping you decide what belongs in your day, what can
-          wait, and what you can realistically take on.
-        </p>
-
-        <p>
-          The aim is simple: less to carry in your head, and plans that make more sense in
-          the life you&apos;re actually living.
-        </p>
+      <section className="pg-section" id="not">
+        <div className="pg-section-head">
+          <p className="pg-section-no">What it is not</p>
+          <div>
+            <h2>Four things Dokkit will not ask of you.</h2>
+            <p>These are boundaries, not features. They keep the tool quiet enough to use.</p>
+          </div>
+        </div>
+        <ul className="pg-nots">
+          {nots.map(([title, body]) => (
+            <li key={title}>
+              <i aria-hidden="true">×</i>
+              <span>
+                <b>{title}.</b> {body}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="final-cta compact-cta">
-        <h2>Make room for what fits.</h2>
-        <AppLink>Try Dokkit</AppLink>
+      <section className="pg-section" id="where">
+        <div className="pg-section-head">
+          <p className="pg-section-no">Where it sits</p>
+          <div>
+            <h2>Under the tools you already trust.</h2>
+            <p>
+              Dokkit is not a replacement for your calendar, your notes or your job file. It is
+              the layer that decides what belongs in the hours you have—and learns from what
+              actually happened there.
+            </p>
+          </div>
+        </div>
+        <p className="pg-note">
+          <b>Made for real work.</b>
+          <span>
+            Trades, contractors, field and service work, independent operators—days that move
+            before you finish planning them.
+          </span>
+        </p>
       </section>
-    </main>
+    </PageShell>
   );
 }

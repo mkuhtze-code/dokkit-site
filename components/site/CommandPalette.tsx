@@ -201,6 +201,31 @@ export default function CommandPalette() {
     []
   );
 
+  // Tab must not walk out of the dialog into the page behind it.
+  const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const stops = Array.from(
+      panel.querySelectorAll<HTMLElement>('input, button, a[href], [tabindex]:not([tabindex="-1"])')
+    ).filter((element) => !element.hasAttribute('disabled'));
+    if (!stops.length) return;
+
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const current = document.activeElement;
+
+    if (event.shiftKey && (current === first || !panel.contains(current))) {
+      event.preventDefault();
+      last.focus();
+      return;
+    }
+    if (!event.shiftKey && current === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const onFieldKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (!results.length) {
       if (event.key === 'Escape') close();
@@ -241,6 +266,7 @@ export default function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cmdk-title"
+        onKeyDown={onPanelKeyDown}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <h2 className="cmdk-sr-only" id="cmdk-title">Command palette</h2>

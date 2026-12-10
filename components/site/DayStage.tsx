@@ -242,13 +242,15 @@ export default function DayStage() {
     window.setTimeout(() => setRejected((current) => (current === id ? null : current)), 620);
   };
 
-  // On a phone the rail is a strip that scrolls sideways. Keep the moved
-  // block in view so the reader sees where it went.
+  // On a phone the rail is a strip that slides. Keep the moved block in view
+  // so the reader sees where it went.
   const revealBlock = (id: string) => {
     const rail = railRef.current;
     const element = rail?.querySelector<HTMLElement>(`[data-block="${id}"]`);
     if (!rail || !element || rail.scrollWidth <= rail.clientWidth + 8) return;
-    rail.scrollTo({ left: Math.max(0, element.offsetLeft + element.offsetWidth / 2 - rail.clientWidth / 2), behavior: 'smooth' });
+    const railBox = rail.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    rail.scrollTo({ left: rail.scrollLeft + box.left + box.width / 2 - (railBox.left + rail.clientWidth / 2), behavior: 'smooth' });
   };
 
   // Scroll the strip so the block in hand and the nearest gap that can take it
@@ -258,25 +260,29 @@ export default function DayStage() {
     const rail = railRef.current;
     const block = rail?.querySelector<HTMLElement>(`[data-block="${id}"]`);
     if (!rail || !block || rail.scrollWidth <= rail.clientWidth + 8) return;
-    let left = block.offsetLeft;
-    let right = block.offsetLeft + block.offsetWidth;
+    const railBox = rail.getBoundingClientRect();
+    const blockBox = block.getBoundingClientRect();
+    let left = blockBox.left;
+    let right = blockBox.right;
     const gaps = Array.from(rail.querySelectorAll<HTMLElement>('.day-gap.is-target'));
     const wide = gaps.filter((gap) => gap.classList.contains('is-holds'));
     const nearest = (wide.length ? wide : gaps).sort(
-      (a, b) => Math.abs(a.offsetLeft - block.offsetLeft) - Math.abs(b.offsetLeft - block.offsetLeft)
+      (a, b) =>
+        Math.abs(a.getBoundingClientRect().left - blockBox.left) - Math.abs(b.getBoundingClientRect().left - blockBox.left)
     )[0];
     if (nearest) {
-      const unionLeft = Math.min(left, nearest.offsetLeft);
-      const unionRight = Math.max(right, nearest.offsetLeft + nearest.offsetWidth);
+      const gapBox = nearest.getBoundingClientRect();
+      const unionLeft = Math.min(left, gapBox.left);
+      const unionRight = Math.max(right, gapBox.right);
       if (unionRight - unionLeft <= rail.clientWidth - 32) {
         left = unionLeft;
         right = unionRight;
       } else {
-        left = nearest.offsetLeft;
-        right = nearest.offsetLeft + nearest.offsetWidth;
+        left = gapBox.left;
+        right = gapBox.right;
       }
     }
-    rail.scrollTo({ left: Math.max(0, left + (right - left) / 2 - rail.clientWidth / 2), behavior: 'smooth' });
+    rail.scrollBy({ left: (left + right) / 2 - (railBox.left + rail.clientWidth / 2), behavior: 'smooth' });
   };
 
   const tryStart = (block: DayBlock, start: number) => {
@@ -368,6 +374,24 @@ export default function DayStage() {
     reject(block.id, direction > 0 ? 'No room later today.' : 'No room earlier today.');
   };
 
+  // On a phone the rail is a window on the day. Keep the clock at the centre
+  // of the screen and let the day slide under it, so the current time never
+  // walks off the edge. The strip is padded by half a screen, so 09:00 and
+  // 18:00 can reach the middle too. While a block is in hand the reader
+  // drives the strip, so the clock lets go.
+  useEffect(() => {
+    if (!narrow || selectedBlock) return;
+    const rail = railRef.current;
+    const track = rail?.querySelector<HTMLElement>('.day-rail-track');
+    if (!rail || !track) return;
+    const place = () => {
+      rail.scrollLeft = (pct(clock) / 100) * track.offsetWidth;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [clock, narrow, selectedBlock]);
+
   const seek = (index: number) => {
     const track = trackRef.current;
     if (!track) return;
@@ -451,7 +475,7 @@ export default function DayStage() {
               </div>
             ) : (
               <p className="day-hint mono">
-                {narrow ? 'Tap a block to move it · swipe the day to scroll' : 'Drag a block · ← → to nudge · ⌫ to remove'}
+                {narrow ? 'Tap a block to move it · swipe to look around' : 'Drag a block · ← → to nudge · ⌫ to remove'}
               </p>
             ))}
         </div>
@@ -562,21 +586,22 @@ export default function DayStage() {
             );
           })}
 
-          <div className="day-carry" data-empty={layout.carried.length === 0}>
-            <p className="day-carry-label mono">
-              <span aria-hidden="true">↧</span> To tomorrow
-              <i>{carriedMinutes ? formatMinutes(carriedMinutes) : 'nothing yet'}</i>
-            </p>
-            <ul>
-              {layout.carried.map((block) => (
-                <li key={block.id}>
-                  <span className="mono">{formatMinutes(block.mins)}</span>
-                  {block.title}
-                </li>
-              ))}
-            </ul>
           </div>
-          </div>
+        </div>
+
+        <div className="day-carry" data-empty={layout.carried.length === 0}>
+          <p className="day-carry-label mono">
+            <span aria-hidden="true">↧</span> To tomorrow
+            <i>{carriedMinutes ? formatMinutes(carriedMinutes) : 'nothing yet'}</i>
+          </p>
+          <ul>
+            {layout.carried.map((block) => (
+              <li key={block.id}>
+                <span className="mono">{formatMinutes(block.mins)}</span>
+                {block.title}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {annot ? (

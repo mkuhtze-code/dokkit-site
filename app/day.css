@@ -595,8 +595,9 @@ body:has(.day-stage) {
 
 .day-carry {
   position: absolute;
-  top: 84px;
-  left: 0;
+  top: calc(var(--rail) + 84px);
+  left: 5vw;
+  z-index: 5;
   display: flex;
   align-items: baseline;
   gap: 0.9rem;
@@ -1301,7 +1302,9 @@ body:has(.day-stage) .site-footer {
     font-size: 0.6rem;
   }
 
-  /* A phone keeps the timeline: the day is a strip you swipe. */
+  /* A phone keeps the timeline: the day is a strip, and the clock holds the
+     middle of the screen while the day slides under it. Half a screen of
+     padding on each side lets 09:00 and 18:00 reach the middle as well. */
   .day-rail {
     top: calc(var(--rail) - 100px);
     right: 0;
@@ -1309,10 +1312,10 @@ body:has(.day-stage) .site-footer {
     height: 160px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0 6vw;
+    padding: 0 50vw;
     -ms-overflow-style: none;
     scrollbar-width: none;
-    scroll-snap-type: x proximity;
+    scroll-behavior: auto;
   }
 
   .day-rail::-webkit-scrollbar {
@@ -1394,8 +1397,16 @@ body:has(.day-stage) .site-footer {
     margin-top: 0.7rem;
   }
 
+  /* The tray rides with the screen, not the day, so it stays in view when the
+     clock is late and the strip has slid past 09:00. */
   .day-carry {
-    top: 118px;
+    top: calc(var(--rail) - 100px + 118px);
+    left: 6vw;
+    max-width: 88vw;
+  }
+
+  .day-carry ul {
+    flex-wrap: wrap;
   }
 
   .day-carry-label {

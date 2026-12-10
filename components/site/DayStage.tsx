@@ -17,7 +17,6 @@ import {
   DAY_END,
   DAY_MINUTES,
   DAY_START,
-  freeAt,
   hitsFixed,
   layoutDay,
   type DayBlock,
@@ -276,8 +275,7 @@ export default function DayStage() {
     let left = blockBox.left;
     let right = blockBox.right;
     const gaps = Array.from(rail.querySelectorAll<HTMLElement>('.day-gap.is-target'));
-    const wide = gaps.filter((gap) => gap.classList.contains('is-holds'));
-    const nearest = (wide.length ? wide : gaps).sort(
+    const nearest = gaps.sort(
       (a, b) =>
         Math.abs(a.getBoundingClientRect().left - blockBox.left) - Math.abs(b.getBoundingClientRect().left - blockBox.left)
     )[0];
@@ -296,14 +294,15 @@ export default function DayStage() {
     rail.scrollBy({ left: (left + right) / 2 - (railBox.left + rail.clientWidth / 2), behavior: 'smooth' });
   };
 
+  // A move only fails at an anchor. Flexible work in the way is pushed later,
+  // so a drop always lands where the reader put it.
   const tryStart = (block: DayBlock, start: number) => {
-    if (start === block.start) return;
-    if (hitsFixed(layout, block, start)) {
-      reject(block.id, `${formatClock(start)} is held. Fixed time does not move.`);
+    if (start === block.start) {
+      setNotice(`${block.title} already sits at ${formatClock(start)}.`);
       return;
     }
-    if (!freeAt(layout, block.id, start, block.mins)) {
-      reject(block.id, `No room at ${formatClock(start)}. Drop it in a gap.`);
+    if (hitsFixed(layout, block, start)) {
+      reject(block.id, `${formatClock(start)} is held. Fixed time does not move.`);
       return;
     }
     setOverrides((current) => ({ ...current, [block.id]: start }));
@@ -320,22 +319,53 @@ export default function DayStage() {
       return;
     }
     setSelected(block.id);
-    const room = layout.gaps.some((gap) => gap.end - gap.start >= block.mins);
-    setNotice(
-      room
-        ? `${block.title} picked up. Tap a gap, or step it with the arrows.`
-        : `${block.title} picked up. No gap is big enough — step it with the arrows.`
-    );
+    setNotice(`${block.title} picked up. Tap where it should go, or step it with the arrows.`);
     window.setTimeout(() => revealSelection(block.id), 60);
   };
 
-  const placeInGap = (block: DayBlock, gapStart: number, gapMins: number) => {
-    if (gapMins < block.mins) {
-      reject(block.id, `That gap holds ${formatMinutes(gapMins)}. ${block.title} needs ${formatMinutes(block.mins)}. Step it with the arrows.`);
+  // Where a block would really land if the reader drops it at `wanted`: the
+  // spot itself, or the far side of the anchor in the way. Null when the hours
+  // left cannot hold it at all.
+  const dropStart = (block: DayBlock, wanted: number): number | null => {
+    const anchorAt = (start: number) =>
+      layout.blocks.find(
+        (other) =>
+          other.fixed && other.id !== block.id && start < other.end && start + block.mins > other.start
+      ) ?? null;
+    // A drop late in the day still has to fit before the day ends.
+    const start = Math.min(Math.max(wanted, DAY_START), DAY_END - block.mins);
+    const clash = anchorAt(start);
+    if (!clash) return start;
+    for (const candidate of [clash.end, clash.start - block.mins]) {
+      if (candidate < DAY_START || candidate + block.mins > DAY_END) continue;
+      if (!anchorAt(candidate)) return candidate;
+    }
+    return null;
+  };
+
+  const placeInGap = (block: DayBlock, gapStart: number) => {
+    const start = dropStart(block, gapStart);
+    if (start === null) {
+      reject(block.id, `The hours left do not hold ${formatMinutes(block.mins)}. Step it with the arrows.`);
       return;
     }
-    tryStart(block, gapStart);
+    tryStart(block, start);
   };
+
+  // Every place a block can actually go. A gap too short for it still offers
+  // the far side of the anchor, because the work in the way moves.
+  const dropTargets: { start: number; mins: number; landing: number }[] = [];
+  if (selectedBlock) {
+    const offer = (start: number, mins: number) => {
+      const landing = dropStart(selectedBlock, start);
+      if (landing === null || landing === selectedBlock.start) return;
+      if (dropTargets.some((target) => target.landing === landing)) return;
+      dropTargets.push({ start, mins, landing });
+    };
+    layout.gaps.forEach((gap) => offer(gap.start, gap.end - gap.start));
+    layout.blocks.filter((block) => block.fixed).forEach((block) => offer(block.end, 45));
+    dropTargets.sort((a, b) => a.start - b.start);
+  }
 
   const onPointerDown = (event: ReactPointerEvent<HTMLElement>, block: DayBlock) => {
     if (!canDrag || block.fixed) return;
@@ -375,14 +405,12 @@ export default function DayStage() {
   // Arrow keys walk to the next place the block actually fits, so a reader
   // never presses a key and gets nothing.
   const nudge = (block: DayBlock, direction: -1 | 1) => {
-    const limit = direction > 0 ? DAY_END - block.mins : DAY_START;
-    for (let start = block.start + direction * 15; direction > 0 ? start <= limit : start >= limit; start += direction * 15) {
-      if (freeAt(layout, block.id, start, block.mins)) {
-        tryStart(block, start);
-        return;
-      }
+    const next = block.start + direction * 15;
+    if (next < DAY_START || next + block.mins > DAY_END) {
+      reject(block.id, direction > 0 ? 'No room later today.' : 'No room earlier today.');
+      return;
     }
-    reject(block.id, direction > 0 ? 'No room later today.' : 'No room earlier today.');
+    tryStart(block, next);
   };
 
   // On a phone the rail is a window on the day. Keep the clock at the centre
@@ -506,42 +534,38 @@ export default function DayStage() {
             <span className="mono">{formatClock(clock)}</span>
           </div>
 
-          {layout.gaps.map((gap) => {
-            const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
-            const gapMins = gap.end - gap.start;
-            if (!selectedBlock) {
-              return (
-                <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
-                  {gapMins >= 45 ? <i>{formatMinutes(gapMins)} free</i> : null}
-                </span>
-              );
-            }
-            const holds = gapMins >= selectedBlock.mins;
-            return (
-              <button
-                key={`${gap.start}-${gap.end}`}
-                type="button"
-                className={`day-gap is-target${holds ? ' is-holds' : ' is-tight'}`}
-                style={style}
-                onClick={() => placeInGap(selectedBlock, gap.start, gapMins)}
-                aria-label={
-                  holds
-                    ? `Put ${selectedBlock.title} at ${formatClock(gap.start)}`
-                    : `Gap from ${formatClock(gap.start)} holds ${formatMinutes(gapMins)}. Too short for ${selectedBlock.title}.`
-                }
-              >
-                <i>
-                  {holds
-                    ? gapMins >= 45
-                      ? `place at ${formatClock(gap.start)}`
-                      : 'place'
-                    : gapMins >= 30
-                      ? `${formatMinutes(gapMins)} free`
-                      : null}
-                </i>
-              </button>
-            );
-          })}
+          {selectedBlock
+            ? dropTargets.map((target) => {
+                const style = {
+                  '--x': pct(target.start),
+                  '--w': Math.max(1.6, (target.mins / DAY_MINUTES) * 100),
+                } as CSSProperties;
+                const label =
+                  target.landing === target.start
+                    ? `place at ${formatClock(target.landing)}`
+                    : `shift to ${formatClock(target.landing)}`;
+                return (
+                  <button
+                    key={`${target.start}-${target.landing}`}
+                    type="button"
+                    className="day-gap is-target"
+                    style={style}
+                    onClick={() => placeInGap(selectedBlock, target.start)}
+                    aria-label={`Put ${selectedBlock.title} at ${formatClock(target.landing)}`}
+                  >
+                    <i>{target.mins >= 45 ? label : 'place'}</i>
+                  </button>
+                );
+              })
+            : layout.gaps.map((gap) => {
+                const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
+                const gapMins = gap.end - gap.start;
+                return (
+                  <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
+                    {gapMins >= 45 ? <i>{formatMinutes(gapMins)} free</i> : null}
+                  </span>
+                );
+              })}
 
           {layout.blocks.map((block) => {
             const style = {
@@ -550,11 +574,8 @@ export default function DayStage() {
             } as CSSProperties;
             const isDragging = drag?.id === block.id;
             const shownStart = isDragging && drag ? drag.start : block.start;
-            const invalid =
-              isDragging && drag
-                ? hitsFixed(layout, block, drag.start) ||
-                  !freeAt(layout, block.id, drag.start, block.mins)
-                : false;
+            // Only an anchor refuses a drop; flexible work moves out of the way.
+            const invalid = isDragging && drag ? hitsFixed(layout, block, drag.start) : false;
 
             if (block.fixed) {
               return (

@@ -321,8 +321,7 @@ export default function DayStage() {
           </div>
         </div>
 
-        <div className="day-carry">
-          <p className="day-carry-label mono">
+        <div className="day-carry">          <p className="day-carry-label mono">
             <span aria-hidden="true">↧</span> To tomorrow
             <i>{carriedMinutes ? formatMinutes(carriedMinutes) : 'nothing yet'}</i>
           </p>

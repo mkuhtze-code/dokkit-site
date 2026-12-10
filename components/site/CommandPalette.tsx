@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useDay } from './DayContext';
 import '../../app/command.css';
 
-type Group = 'Go to' | 'Try the day';
+type Group = 'Go to';
 
 type Action = {
   id: string;
@@ -34,13 +33,6 @@ const PAGE_LINKS: { href: string; label: string; hint: string; keywords: string 
   { href: '/faq', label: 'Questions and answers', hint: 'Page', keywords: 'faq questions answers support help' },
 ];
 
-const PHRASES = [
-  { text: 'Site visit at 9', keywords: 'site visit nine fixed anchor' },
-  { text: 'Finish the quote', keywords: 'quote proposal finish work' },
-  { text: 'Call Michael', keywords: 'call michael meeting phone' },
-  { text: 'Invoice run', keywords: 'invoice admin paperwork money' },
-];
-
 function prefersReducedMotion() {
   return typeof window !== 'undefined'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +50,6 @@ function scrollToSection(id: string) {
 /** A small, keyboard-first launcher for the whole site. */
 export default function CommandPalette() {
   const router = useRouter();
-  const { addText } = useDay();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -107,20 +98,8 @@ export default function CommandPalette() {
       run: () => goThen('page', () => router.push(link.href)),
     }));
 
-    const phrases: Action[] = PHRASES.map((phrase) => ({
-      id: `phrase-${phrase.text}`,
-      group: 'Try the day',
-      label: phrase.text,
-      hint: 'Add to the day',
-      keywords: phrase.keywords,
-      run: () => {
-        addText(phrase.text);
-        goThen('section', 'changes');
-      },
-    }));
-
-    return [...sections, ...pages, ...phrases];
-  }, [addText, goThen, router]);
+    return [...sections, ...pages];
+  }, [goThen, router]);
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -253,7 +232,7 @@ export default function CommandPalette() {
 
   if (!open) return null;
 
-  const groups: Group[] = ['Go to', 'Try the day'];
+  const groups: Group[] = ['Go to'];
   let index = -1;
   const activeId = results[activeIndex] ? `cmdk-option-${results[activeIndex].id}` : undefined;
 
@@ -287,7 +266,7 @@ export default function CommandPalette() {
               setActive(0);
             }}
             onKeyDown={onFieldKeyDown}
-            placeholder="Go anywhere, or start a day…"
+            placeholder="Go to a page or a chapter…"
             autoComplete="off"
             spellCheck={false}
             role="combobox"
@@ -302,7 +281,7 @@ export default function CommandPalette() {
 
         <div className="cmdk-list" id="cmdk-list" role="listbox" aria-label="Commands">
           {results.length === 0 && (
-            <p className="cmdk-empty">Nothing matches “{query.trim()}”. Try a page or a task.</p>
+            <p className="cmdk-empty">Nothing matches “{query.trim()}”. Try a page or a chapter.</p>
           )}
 
           {groups.map((group) => {

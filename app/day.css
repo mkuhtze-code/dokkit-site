@@ -255,75 +255,15 @@ body:has(.day-stage) {
   animation: day-fade 900ms 140ms ease forwards;
 }
 
-.day-hint {
-  margin: 1rem 0 0;
-  color: var(--steel-soft);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0;
-  animation: day-fade 700ms 300ms ease forwards;
-}
-
-/* Tap to move: the block is picked up, and the ways to move it show. */
-.day-move {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.85rem;
-  margin-top: 0.9rem;
-}
-
-.day-move-name {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  color: var(--bone);
-  font-size: 0.8rem;
-  line-height: 1.2;
-}
-
-.day-move-name span {
-  color: var(--steel-soft);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.day-move-keys {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.day-move-keys button {
-  min-height: 40px;
-  padding: 0 0.85rem;
-  border: 1px solid rgba(141, 168, 255, 0.42);
-  border-radius: 100px;
-  background: rgba(36, 81, 212, 0.22);
-  color: var(--bone);
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-
-.day-move-keys button:active {
-  border-color: rgba(180, 199, 255, 0.9);
-  background: rgba(98, 132, 255, 0.42);
-}
-
-.day-move-keys .day-move-done {
-  border-color: rgba(241, 239, 230, 0.26);
-  background: transparent;
-  color: var(--steel-soft);
-}
-
 .day-track[data-phase='arrive'] .day-title {
-  font-size: clamp(2.6rem, 5.8vw, 5rem);
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
   line-height: 0.94;
+}
+
+/* The whole day is on the rail from chapter one, so the floating clock label
+   above it would land in the copy. The readout still carries the clock. */
+.day-track[data-phase='arrive'] .day-rail-now span {
+  display: none;
 }
 
 .day-track[data-phase='arrive'] .day-copy {
@@ -512,38 +452,6 @@ body:has(.day-stage) {
 .day-block.is-flex {
   background: linear-gradient(180deg, rgba(78, 112, 232, 0.34), rgba(36, 81, 212, 0.22));
   border-color: rgba(141, 168, 255, 0.42);
-  cursor: grab;
-  touch-action: pan-y;
-}
-
-.day-block.is-flex:hover,
-.day-block.is-flex:focus-visible {
-  background: linear-gradient(180deg, rgba(98, 132, 255, 0.46), rgba(36, 81, 212, 0.3));
-  border-color: rgba(180, 199, 255, 0.75);
-}
-
-.day-block.is-flex:focus-visible {
-  outline: 2px solid rgba(180, 199, 255, 0.9);
-  outline-offset: 2px;
-}
-
-.day-block.is-dragging {
-  z-index: 9;
-  background: linear-gradient(180deg, rgba(120, 152, 255, 0.6), rgba(36, 81, 212, 0.44));
-  border-color: var(--bone);
-  cursor: grabbing;
-  transform: translateY(-2px);
-  transition: none;
-}
-
-.day-block.is-invalid {
-  border-color: rgba(234, 88, 12, 0.85);
-  background: rgba(234, 88, 12, 0.2);
-}
-
-.day-block.is-rejected {
-  border-color: rgba(234, 88, 12, 0.9);
-  animation: day-reject 400ms ease;
 }
 
 /* Fixed time: an anchor pinned through the rail. */
@@ -649,117 +557,6 @@ body:has(.day-stage) {
   font-size: 0.6rem;
 }
 
-/* ------------------------------------------------------------- the input */
-
-.day-add {
-  position: absolute;
-  bottom: 100px;
-  left: 5vw;
-  z-index: 7;
-  width: min(460px, 44vw);
-}
-
-.day-add > label {
-  display: block;
-  margin-bottom: 5px;
-  color: rgba(241, 239, 230, 0.72);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.day-add-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 6px 0 10px;
-  border-bottom: 1px solid rgba(241, 239, 230, 0.44);
-  transition: border-color 200ms ease, background 200ms ease;
-}
-
-.day-add-field:focus-within {
-  border-color: var(--bone);
-  background: rgba(241, 239, 230, 0.04);
-}
-
-.day-add-field > span {
-  color: var(--steel-soft);
-  font-size: 0.9rem;
-}
-
-.day-add-field input {
-  flex: 1;
-  min-width: 0;
-  height: 38px;
-  border: 0;
-  background: none;
-  color: var(--bone);
-  font-family: inherit;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-.day-add-field input::placeholder {
-  color: rgba(241, 239, 230, 0.6);
-}
-
-.day-add-field button {
-  height: 30px;
-  padding: 0 13px;
-  border: 1px solid rgba(241, 239, 230, 0.42);
-  border-radius: 999px;
-  background: rgba(241, 239, 230, 0.13);
-  color: var(--bone);
-  font-family: inherit;
-  font-size: 0.74rem;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, opacity 160ms ease;
-}
-
-.day-add-field button:hover:enabled {
-  background: var(--bone);
-  color: #080c18;
-}
-
-.day-add-field button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.day-add-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
-
-/* The suggestions are the first thing a reader clicks. They need to look made
-   for a finger: a real border, a readable label, and a screen-height target. */
-.day-add-chips button {
-  min-height: 30px;
-  padding: 5px 11px;
-  border: 1px solid rgba(241, 239, 230, 0.34);
-  border-radius: 999px;
-  background: rgba(241, 239, 230, 0.1);
-  color: rgba(241, 239, 230, 0.94);
-  font-family: inherit;
-  font-size: 0.72rem;
-  cursor: pointer;
-  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
-}
-
-.day-add-chips button:hover,
-.day-add-chips button:focus-visible {
-  border-color: rgba(180, 199, 255, 0.85);
-  background: rgba(141, 168, 255, 0.24);
-  color: #fff;
-}
-
-.day-add-chips .day-add-reset {
-  border-color: rgba(241, 239, 230, 0.2);
-  color: rgba(241, 239, 230, 0.62);
-}
-
 /* ------------------------------------------------------------ the readout */
 
 .day-readout {
@@ -860,20 +657,6 @@ body:has(.day-stage) {
   transform: scaleX(1.5);
 }
 
-.day-notice {
-  position: absolute;
-  right: 5vw;
-  bottom: 100px;
-  z-index: 7;
-  max-width: 300px;
-  margin: 0;
-  color: var(--steel-soft);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.64rem;
-  line-height: 1.45;
-  text-align: right;
-}
-
 .day-day-badge {
   position: absolute;
   top: calc(var(--bar-h) + 14px);
@@ -888,11 +671,6 @@ body:has(.day-stage) {
   letter-spacing: 0.06em;
 }
 
-.day-day-badge[data-yours='true'] {
-  border-color: rgba(141, 168, 255, 0.45);
-  color: var(--steel-soft);
-}
-
 .day-anchor {
   position: absolute;
   left: 0;
@@ -902,10 +680,6 @@ body:has(.day-stage) {
 }
 
 /* ---------------------------------------------------------------- phases */
-
-.day-track[data-phase='arrive'] .day-block {
-  opacity: 0;
-}
 
 .day-track[data-phase='arrive'] .day-rail-hours {
   opacity: 0.85;
@@ -947,33 +721,15 @@ body:has(.day-stage) {
   opacity: 0.24;
 }
 
-.day-track[data-phase='tomorrow'] .day-carry,
-.day-track[data-phase='tomorrow'] .day-add {
+.day-track[data-phase='tomorrow'] .day-carry {
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
-}
-
-.day-track[data-phase='tomorrow'] .day-hint {
-  display: none;
 }
 
 .day-track[data-phase='lands'] .day-gap,
 .day-track[data-phase='holds'] .day-gap {
   opacity: 0;
-}
-
-.day-track[data-phase='arrive'] .day-gap,
-.day-track[data-phase='arrive'] .day-rail-now {
-  opacity: 0;
-}
-
-.day-carry[data-empty='true'] {
-  opacity: 0.78;
-}
-
-/* The open day: the shape of chapter one when nothing is on it yet. */
-.day-open {
-  display: none;
 }
 
 /* The right column: one fact per chapter, so the field is never empty. */
@@ -1306,11 +1062,6 @@ body:has(.day-stage) .site-footer {
     font-size: 0.9rem;
   }
 
-  .day-hint {
-    margin-top: 0.7rem;
-    font-size: 0.6rem;
-  }
-
   /* A phone keeps the timeline: the day is a strip, and the clock holds the
      middle of the screen while the day slides under it. Half a screen of
      padding on each side lets 09:00 and 18:00 reach the middle as well. */
@@ -1383,43 +1134,6 @@ body:has(.day-stage) .site-footer {
     touch-action: manipulation;
   }
 
-  /* The picked-up block, and the gaps that can take it. */
-  .day-block.is-selected {
-    border-color: var(--bone);
-    background: linear-gradient(180deg, rgba(120, 152, 255, 0.52), rgba(36, 81, 212, 0.36));
-    box-shadow: 0 0 0 2px rgba(180, 199, 255, 0.4), 0 10px 26px rgba(5, 7, 15, 0.5);
-  }
-
-  .day-gap.is-target {
-    bottom: 20px;
-    align-items: flex-start;
-    height: 62px;
-    padding-top: 5px;
-    border: 1px dashed rgba(141, 168, 255, 0.55);
-    border-radius: 5px;
-    background: linear-gradient(180deg, rgba(36, 81, 212, 0.26), rgba(36, 81, 212, 0.05));
-    cursor: pointer;
-  }
-
-  .day-gap.is-target i {
-    position: static;
-    color: rgba(206, 220, 255, 0.85);
-    font-size: 0.5rem;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  /* While a block is in hand, the tray steps back so the gaps read clean. */
-  .day-track[data-selecting='true'] .day-carry {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .day-move {
-    margin-top: 0.7rem;
-  }
-
   /* The tray rides with the screen, not the day, so it stays in view when the
      clock is late and the strip has slid past 09:00. */
   /* Under the strip, so the label never crosses the rail line. */
@@ -1427,40 +1141,6 @@ body:has(.day-stage) .site-footer {
     top: calc(var(--rail) + 40px);
     left: 6vw;
     max-width: 88vw;
-  }
-
-  /* Nothing is carried on chapter one, and the lone "nothing yet" line sat in
-     the empty band. Hide it until there is something to carry. */
-  .day-track[data-phase='arrive'] .day-carry[data-empty='true'] {
-    display: none;
-  }
-
-  /* Chapter one has no blocks, so the shelf is drawn as the open day it is:
-     a dashed place where the work will sit, and a plain statement. */
-  .day-track[data-phase='arrive'] .day-open {
-    position: absolute;
-    top: calc(var(--rail) - 74px);
-    right: 6vw;
-    left: 6vw;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    height: 56px;
-    margin: 0;
-    border: 1px dashed rgba(141, 168, 255, 0.32);
-    border-radius: 5px;
-    background: linear-gradient(180deg, rgba(36, 81, 212, 0.14), rgba(36, 81, 212, 0.04));
-    color: rgba(206, 220, 255, 0.62);
-    font-size: 0.56rem;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-
-  .day-track[data-phase='arrive'] .day-open b {
-    color: rgba(226, 234, 255, 0.9);
-    font-weight: 600;
   }
 
   .day-carry ul {
@@ -1474,22 +1154,6 @@ body:has(.day-stage) .site-footer {
 
   .day-carry ul {
     flex-wrap: nowrap;
-  }
-
-  .day-add {
-    right: 6vw;
-    bottom: 92px;
-    left: 6vw;
-    width: auto;
-  }
-
-  .day-add-chips {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .day-add-chips button {
-    white-space: nowrap;
   }
 
   .day-readout {
@@ -1508,13 +1172,6 @@ body:has(.day-stage) .site-footer {
 
   .day-readout-load {
     display: none;
-  }
-
-  .day-notice {
-    right: 6vw;
-    bottom: 236px;
-    max-width: 220px;
-    font-size: 0.58rem;
   }
 
   .day-day-badge {
@@ -1598,15 +1255,32 @@ body:has(.day-stage) .site-footer {
   }
 }
 
+/* A laptop screen leaves less room between the hero copy and the day. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .day-track[data-phase='arrive'] .day-title {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+}
+
+@media (min-width: 861px) and (max-height: 740px) {
+  .day-track[data-phase='arrive'] .day-title {
+    font-size: clamp(1.8rem, 2.9vw, 2.7rem);
+  }
+}
+
+/* A very short screen keeps only the headline: the day itself is the message. */
+@media (min-width: 861px) and (max-height: 660px) {
+  .day-track[data-phase='arrive'] .day-body {
+    display: none;
+  }
+}
+
 @media (max-height: 620px) and (min-width: 861px) {
   .day-copy {
     top: calc(var(--bar-h) + 2vh);
   }
   .day-body {
     margin-top: 0.7rem;
-  }
-  .day-add {
-    bottom: 96px;
   }
   .day-title {
     font-size: clamp(1.6rem, 3.2vw, 2.4rem);
@@ -1626,23 +1300,9 @@ body:has(.day-stage) .site-footer {
   }
 }
 
-@keyframes day-reject {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  60% {
-    transform: translateX(3px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .day-title span,
-  .day-body,
-  .day-hint {
+  .day-body {
     opacity: 1;
     transform: none;
     animation: none;
@@ -1654,9 +1314,6 @@ body:has(.day-stage) .site-footer {
     transition: none;
   }
 
-  .day-block.is-rejected {
-    animation: none;
-  }
 }
 
 /* ------------------------------------------------------- the close as a day */
@@ -1715,26 +1372,6 @@ body:has(.day-stage) .site-footer {
   transform: translateY(-50%);
 }
 
-/* Each part of the close arrives as it comes into view. CloseRail adds .is-in. */
-.day-close [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 640ms ease, transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.day-close [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .day-close [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 @media (max-width: 860px) {
   /* A blurred bar over a moving canvas costs a frame on a phone. */
   .day-bar {
@@ -1750,44 +1387,6 @@ body:has(.day-stage) .site-footer {
 
   .day-close-rail {
     display: none;
-  }
-}
-
-/* Short phones: keep the chips on one row so the tray and the input never
-   crowd each other. The row scrolls sideways instead of wrapping. */
-@media (max-width: 860px) and (max-height: 720px) {
-  .day-add-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .day-add-chips::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* A short phone has less room above the rail, and chapter one's copy is
-     long. Its rail sits lower so the open-day shelf clears the text. */
-  .day-track[data-phase='arrive'] {
-    --rail: 62%;
-  }
-
-  .day-track[data-phase='arrive'] .day-open {
-    top: calc(var(--rail) - 66px);
-    height: 44px;
-  }
-
-  /* One short line in the space between the tray and the input. */
-  .day-notice {
-    bottom: 194px;
-    max-width: 250px;
-    font-size: 0.52rem;
-    line-height: 1.3;
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 }
 
@@ -2166,3 +1765,198 @@ body:has(.day-stage) .site-footer {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------ the lower homepage */
+
+/* The page keeps going after Know what fits: what the day holds, then the loop
+   in three moves. Same night, same rail of hours, no new input. */
+
+.home-pieces,
+.home-loop {
+  padding: 10vh 6vw;
+  border-top: 1px solid var(--line);
+  background: #05070f;
+  color: var(--ink);
+}
+
+.home-kicker {
+  margin: 0 0 1.4rem;
+  color: var(--ink-faint);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.home-pieces-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: end;
+}
+
+.home-pieces h2,
+.home-loop h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.home-pieces h2 em,
+.home-loop h2 em {
+  color: var(--steel);
+  font-style: normal;
+}
+
+.home-pieces-head > p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.home-pieces-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 4rem 0 0;
+  padding: 0;
+  background: var(--line);
+  list-style: none;
+}
+
+.home-pieces-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.6rem 1.4rem 2rem;
+  background: #070a14;
+}
+
+.home-piece-no {
+  color: var(--steel-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.home-pieces-grid h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.home-piece-line {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.home-piece-body {
+  margin: 0.3rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.home-more {
+  display: inline-block;
+  margin-top: 2rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.home-more:hover {
+  color: var(--ink);
+}
+
+.home-loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 8vw;
+  align-items: start;
+}
+
+.home-loop-lede {
+  max-width: 42ch;
+  margin: 1.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.home-loop-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-loop-steps li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-loop-steps li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.home-loop-steps span {
+  grid-row: 1 / 3;
+  color: var(--steel-soft);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+}
+
+.home-loop-steps h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.home-loop-steps p {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .home-pieces,
+  .home-loop {
+    padding: 8vh 6vw;
+  }
+
+  .home-pieces-head,
+  .home-loop {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .home-pieces-grid {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2.4rem;
+  }
+
+  .home-pieces-grid li {
+    padding: 1.2rem 1rem 1.4rem;
+  }
+
+  .home-loop-steps {
+    margin-top: 1.6rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-pieces-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -653,6 +653,12 @@ export default function DayStage() {
           </div>
         </div>
 
+        {chapter.id === 'arrive' ? (
+          <p className="day-open mono" aria-hidden="true">
+            <b>{formatMinutes(DAY_MINUTES)}</b> ahead · nothing claimed yet
+          </p>
+        ) : null}
+
         <div className="day-carry" data-empty={layout.carried.length === 0}>
           <p className="day-carry-label mono">
             <span aria-hidden="true">↧</span> To tomorrow

@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Space_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/site/SiteChrome';
-import SiteMasthead from '@/components/site/SiteMasthead';
+import SiteHeader from '@/components/site/SiteHeader';
+import CommandPalette from '@/components/site/CommandPalette';
 import DayTransitions from '@/components/site/DayTransitions';
 import './dokkit-tokens.css';
 import './globals.css';
+import './bar.css';
 import './handoff.css';
-import './masthead.css';
 import './pages.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -62,9 +63,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceMono.variable}`}>
       <body>
-        <SiteMasthead />
+        <SiteHeader />
         {children}
         <SiteFooter />
+        <CommandPalette />
         <DayTransitions />
       </body>
     </html>

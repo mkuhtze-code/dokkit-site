@@ -1,0 +1,54 @@
+{
+  "before": {
+    "360": {
+      "scrollHeight": 11393,
+      "bodyHeight": 11393,
+      "innerHeight": 800,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "horizontalOverflow": false
+    },
+    "390": {
+      "scrollHeight": 11806,
+      "bodyHeight": 11806,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false
+    },
+    "1280": {
+      "scrollHeight": 11781,
+      "bodyHeight": 11781,
+      "innerHeight": 900,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "horizontalOverflow": false
+    }
+  },
+  "after": {
+    "360": {
+      "scrollHeight": 8784,
+      "bodyHeight": 8784,
+      "innerHeight": 800,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "horizontalOverflow": false
+    },
+    "390": {
+      "scrollHeight": 9085,
+      "bodyHeight": 9085,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontalOverflow": false
+    },
+    "1280": {
+      "scrollHeight": 8631,
+      "bodyHeight": 8631,
+      "innerHeight": 900,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "horizontalOverflow": false
+    }
+  }
+}

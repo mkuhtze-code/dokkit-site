@@ -1,0 +1,82 @@
+/* dokkit-tokens v1 */
+/* Shared values from task-manager docs/DESIGN_ALIGNMENT.md section 2.
+   The site is night-only, so tokens with paper/night variants use the night values. */
+:root {
+  --dk-paper: #f1efe6;
+  --dk-surface: #fffefa;
+  --dk-surface-strong: #ffffff;
+  --dk-ink: #1a2933;
+  --dk-ink-2: #5b646b;
+  --dk-line: rgba(26, 41, 51, 0.15);
+  --dk-line-strong: rgba(26, 41, 51, 0.24);
+  --dk-night: #05070f;
+  --dk-night-raised: #0b1120;
+  --dk-on-night: #f1efe6;
+  --dk-on-night-2: rgba(241, 239, 230, 0.74);
+  --dk-on-night-3: rgba(241, 239, 230, 0.60);
+  --dk-night-line: rgba(241, 239, 230, 0.13);
+  --dk-night-line-strong: rgba(241, 239, 230, 0.30);
+  --dk-accent: #2451d4;
+  --dk-accent-hover: #1b3fae;
+  --dk-accent-on-night: #8da8ff;
+  --dk-accent-on-night-2: #b6c7ff;
+  --dk-accent-wash: rgba(141, 168, 255, 0.13);
+  --dk-over: #efb36f;
+  --dk-over-wash: color-mix(in srgb, var(--dk-over) 14%, transparent);
+  --dk-danger: #ff8f85;
+
+  --dk-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dk-font-mono: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dk-font-label: Space Mono, ui-monospace, monospace;
+  --dk-text-kicker: 0.625rem;
+  --dk-text-meta: 0.75rem;
+  --dk-text-sm: 0.8125rem;
+  --dk-text-body: 0.9375rem;
+  --dk-text-md: 1rem;
+  --dk-text-lg: 1.25rem;
+  --dk-text-title: clamp(1.5rem, 5vw, 2.25rem);
+  --dk-text-display-sm: clamp(2rem, 5vw, 2.75rem);
+  --dk-text-display-lg: clamp(2.4rem, 5.2vw, 4rem);
+  --dk-weight-body: 400;
+  --dk-weight-medium: 560;
+  --dk-weight-strong: 650;
+  --dk-weight-display: 760;
+
+  --dk-space-1: 4px;
+  --dk-space-2: 8px;
+  --dk-space-3: 12px;
+  --dk-space-4: 16px;
+  --dk-space-5: 20px;
+  --dk-space-6: 24px;
+  --dk-space-7: 32px;
+  --dk-space-8: 40px;
+  --dk-space-9: 48px;
+  --dk-space-10: 64px;
+  --dk-space-11: 80px;
+  --dk-space-12: 96px;
+
+  --dk-radius-sm: 8px;
+  --dk-radius-md: 12px;
+  --dk-radius-lg: 16px;
+  --dk-radius-xl: 24px;
+  --dk-radius-pill: 999px;
+
+  --dk-shadow-card: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --dk-shadow-float: 0 12px 40px rgba(0, 0, 0, 0.45);
+
+  --dk-rail-fixed-bg: rgba(241, 239, 230, 0.14);
+  --dk-rail-fixed-line: rgba(241, 239, 230, 0.50);
+  --dk-rail-flex-bg: linear-gradient(180deg, rgba(78, 112, 232, 0.34), rgba(36, 81, 212, 0.22));
+  --dk-rail-flex-line: rgba(141, 168, 255, 0.42);
+  --dk-rail-now: var(--dk-on-night);
+  --dk-rail-gap-line: rgba(241, 239, 230, 0.16);
+
+  --dk-dur-press: 80ms;
+  --dk-dur-ui: 160ms;
+  --dk-dur-settle: 260ms;
+  --dk-dur-enter: 420ms;
+  --dk-dur-story: 720ms;
+  --dk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dk-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --dk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

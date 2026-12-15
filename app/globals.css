@@ -440,28 +440,8 @@ h2 { margin-bottom: var(--space-6); font-size: var(--text-display-sm); font-weig
   color: var(--period-muted);
   font-size: 0.83rem;
 }
-.period-demo__capacity {
-  display: grid;
-  width: 76px;
-  height: 76px;
-  flex: 0 0 76px;
-  align-content: center;
-  justify-items: center;
-  border: 5px solid color-mix(in srgb, var(--period-blue) 22%, var(--paper-raised));
-  border-top-color: var(--period-blue);
-  border-right-color: var(--period-blue);
-  border-radius: 50%;
-  background: var(--paper-raised);
-  transform: rotate(0deg);
-}
-.period-demo__capacity strong {
-  font-size: 1.08rem;
-  line-height: 1.1;
-}
-.period-demo__capacity span {
-  margin-top: 0.15rem;
-  color: var(--period-muted);
-  font-size: 0.62rem;
+.period-demo__header .period-demo__ring {
+  --ring-size: 76px;
 }
 .period-demo__cards {
   display: grid;
@@ -717,10 +697,8 @@ h2 { margin-bottom: var(--space-6); font-size: var(--text-display-sm); font-weig
   .period-demo__header {
     align-items: flex-start;
   }
-  .period-demo__capacity {
-    width: 66px;
-    height: 66px;
-    flex-basis: 66px;
+  .period-demo__header .period-demo__ring {
+    --ring-size: 66px;
   }
   .period-demo__rest-row {
     align-items: flex-start;

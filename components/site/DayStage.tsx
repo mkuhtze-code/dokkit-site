@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import CapacityRing from './CapacityRing';
 import DayBar from './DayBar';
 import DayField from './DayField';
 import { formatClock, formatMinutes, useDay } from './DayContext';
+import { capacityFromLayout } from './day-capacity';
 import { DAY_END, DAY_MINUTES, DAY_START, layoutDay, type DayLayout } from './day-plan';
 
 type Chapter = {
@@ -157,27 +159,7 @@ export default function DayStage() {
 
   const layout = useMemo(() => layoutDay(items), [items]);
   const carriedMinutes = layout.carried.reduce((total, block) => total + block.mins, 0);
-  const anchors = layout.blocks.filter((block) => block.fixed);
-  const heldMinutes = anchors.reduce((total, block) => total + block.mins, 0);
-
-  const annot = (() => {
-    switch (chapter.id) {
-      case 'holds':
-        return {
-          value: formatMinutes(layout.used),
-          unit: 'placed',
-          note: `${formatMinutes(heldMinutes)} held · ${formatMinutes(layout.spare)} spare`,
-        };
-      case 'tomorrow':
-        return { value: formatMinutes(carriedMinutes), unit: 'carried', note: 'not lost' };
-      default:
-        return {
-          value: String(layout.blocks.length + layout.carried.length),
-          unit: 'pieces',
-          note: 'one picture, not a list',
-        };
-    }
-  })();
+  const capacity = capacityFromLayout(layout);
 
   const seek = (index: number) => {
     const track = trackRef.current;
@@ -194,7 +176,7 @@ export default function DayStage() {
         <DayField
           progress={progress}
           intensity={0.2 + 0.8 * Math.min(1, progress / 0.3)}
-          railFraction={narrow ? 0.56 : 0.6}
+          railFraction={narrow ? 0.72 : 0.74}
         />
         <DayBar />
 
@@ -215,105 +197,135 @@ export default function DayStage() {
           </p>
         </div>
 
-        <div className="day-rail" ref={railRef} style={railStyle}>
-          <div className="day-rail-track">
-            <div className="day-rail-hours" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, index) => DAY_START + index * 60).map((minute) => (
-                <span
-                  key={minute}
-                  style={{ '--x': pct(minute) } as CSSProperties}
-                  className={minute % 180 === 0 ? 'is-major' : ''}
-                >
-                  <i />
-                  {minute % 180 === 0 ? formatClock(minute) : ''}
-                </span>
-              ))}
+        <section className="today-panel" aria-label="Today context">
+          <div className="today-hero">
+            <div className="today-hero-copy">
+              <p className="today-hero-kicker mono">Workday</p>
+              <h2 className="today-hero-title">Today</h2>
+              <p className="today-hero-read">{capacity.read}</p>
             </div>
-            <div className="day-rail-line" aria-hidden="true" />
-            <div className="day-rail-now" aria-hidden="true" />
+            <CapacityRing
+              className="today-hero-ring"
+              progress={capacity.progress}
+              state={capacity.state}
+              label={capacity.ringLabel}
+            />
+          </div>
 
-            {layout.gaps.map((gap) => {
-              const gapMins = gap.end - gap.start;
-              // A gap too small for its label would render as an empty band.
-              if (gapMins < 45) return null;
-              const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
-              return (
-                <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
-                  <i>{formatMinutes(gapMins)} free</i>
-                </span>
-              );
-            })}
+          <div className="today-runway" data-runway-state={capacity.state} aria-hidden="true">
+            <span style={{ width: `${Math.round(capacity.progress * 100)}%` }} />
+          </div>
 
-            {layout.blocks.map((block) => {
-              const style = {
-                '--x': pct(block.start),
-                '--w': Math.max(1.2, pct(block.end) - pct(block.start)),
-              } as CSSProperties;
+          <div className="today-metrics" aria-label="Committed demand and remaining workday time">
+            <div className="today-metric">
+              <span>Committed</span>
+              <strong>{formatMinutes(capacity.committedMinutes)}</strong>
+            </div>
+            <div className="today-metric">
+              <span>Workday left</span>
+              <strong>{formatMinutes(capacity.workdayLeftMinutes)}</strong>
+            </div>
+            {capacity.carriedMinutes > 0 ? (
+              <div className="today-metric today-metric--carry">
+                <span>To tomorrow</span>
+                <strong>{formatMinutes(capacity.carriedMinutes)}</strong>
+              </div>
+            ) : null}
+          </div>
 
-              if (block.fixed) {
-                return (
-                  <div
-                    key={block.id}
-                    className="day-block is-fixed"
-                    style={style}
-                    title={`${block.title} · ${formatClock(block.start)} — fixed`}
+          <div className="day-rail" ref={railRef} style={railStyle}>
+            <div className="day-rail-track">
+              <div className="day-rail-hours" aria-hidden="true">
+                {Array.from({ length: 10 }, (_, index) => DAY_START + index * 60).map((minute) => (
+                  <span
+                    key={minute}
+                    style={{ '--x': pct(minute) } as CSSProperties}
+                    className={minute % 180 === 0 ? 'is-major' : ''}
                   >
-                    <span className="day-block-stem" aria-hidden="true" />
-                    <span className="day-block-ring" aria-hidden="true" />
+                    <i />
+                    {minute % 180 === 0 ? formatClock(minute) : ''}
+                  </span>
+                ))}
+              </div>
+              <div className="day-rail-line" aria-hidden="true" />
+              <div className="day-rail-now" aria-hidden="true" />
+
+              {layout.gaps.map((gap) => {
+                const gapMins = gap.end - gap.start;
+                // A gap too small for its label would render as an empty band.
+                if (gapMins < 45) return null;
+                const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
+                return (
+                  <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
+                    <i>{formatMinutes(gapMins)} free</i>
+                  </span>
+                );
+              })}
+
+              {layout.blocks.map((block) => {
+                const style = {
+                  '--x': pct(block.start),
+                  '--w': Math.max(1.2, pct(block.end) - pct(block.start)),
+                } as CSSProperties;
+
+                if (block.fixed) {
+                  return (
+                    <div
+                      key={block.id}
+                      className="day-block is-fixed"
+                      style={style}
+                      title={`${block.title} · ${formatClock(block.start)} — fixed`}
+                    >
+                      <span className="day-block-stem" aria-hidden="true" />
+                      <span className="day-block-ring" aria-hidden="true" />
+                      <span className="day-block-time mono">{formatClock(block.start)}</span>
+                      <span className="day-block-title">{block.title}</span>
+                      <span className="day-block-meta mono">{formatMinutes(block.mins)} held</span>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div key={block.id} className="day-block is-flex" style={style}>
                     <span className="day-block-time mono">{formatClock(block.start)}</span>
                     <span className="day-block-title">{block.title}</span>
-                    <span className="day-block-meta mono">{formatMinutes(block.mins)} held</span>
+                    <span className="day-block-meta mono">{formatMinutes(block.mins)}</span>
                   </div>
                 );
-              }
-
-              return (
-                <div key={block.id} className="day-block is-flex" style={style}>
-                  <span className="day-block-time mono">{formatClock(block.start)}</span>
-                  <span className="day-block-title">{block.title}</span>
-                  <span className="day-block-meta mono">{formatMinutes(block.mins)}</span>
-                </div>
-              );
-            })}
+              })}
+            </div>
           </div>
-        </div>
 
-        <div className="day-carry">          <p className="day-carry-label mono">
-            <span aria-hidden="true">↧</span> To tomorrow
-            <i>{carriedMinutes ? formatMinutes(carriedMinutes) : 'nothing yet'}</i>
-          </p>
-          <ul>
-            {layout.carried.map((block) => (
-              <li key={block.id}>
-                <span className="mono">{formatMinutes(block.mins)}</span>
-                {block.title}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {annot ? (
-          <aside className="day-annot" aria-hidden="true">
-            <p className="day-annot-value mono">{annot.value}</p>
-            <p className="day-annot-unit mono">{annot.unit}</p>
-            <p className="day-annot-note">{annot.note}</p>
-          </aside>
-        ) : null}
-
-        {chapter.id === 'tomorrow' ? (
-          <div className="day-tomorrow">
-            <p className="day-tomorrow-label mono">Tomorrow · shaped by today</p>
+          <div className="day-carry">
+            <p className="day-carry-label mono">
+              <span aria-hidden="true">↧</span> To tomorrow
+              <i>{carriedMinutes ? formatMinutes(carriedMinutes) : 'nothing yet'}</i>
+            </p>
             <ul>
-              {tomorrowRows(layout).map((row) => (
-                <li key={`${row.title}-${row.note}`}>
-                  <span className="mono">{row.time}</span>
-                  <b>{row.title}</b>
-                  <i>{row.note}</i>
+              {layout.carried.map((block) => (
+                <li key={block.id}>
+                  <span className="mono">{formatMinutes(block.mins)}</span>
+                  {block.title}
                 </li>
               ))}
             </ul>
           </div>
-        ) : null}
+
+          {chapter.id === 'tomorrow' ? (
+            <div className="day-tomorrow">
+              <p className="day-tomorrow-label mono">Tomorrow · shaped by today</p>
+              <ul>
+                {tomorrowRows(layout).map((row) => (
+                  <li key={`${row.title}-${row.note}`}>
+                    <span className="mono">{row.time}</span>
+                    <b>{row.title}</b>
+                    <i>{row.note}</i>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
 
         <div className="day-readout">
           <div className="day-readout-clock">
@@ -321,12 +333,10 @@ export default function DayStage() {
             <i>{formatMinutes(Math.max(0, DAY_END - clock))} left in the day</i>
           </div>
           <p className="day-readout-load">
-            <b>{formatMinutes(layout.used)}</b> placed of {formatMinutes(DAY_MINUTES)}
+            <b>Committed {formatMinutes(capacity.committedMinutes)}</b> · Workday left {formatMinutes(capacity.workdayLeftMinutes)}
             {carriedMinutes ? (
               <span> · {formatMinutes(carriedMinutes)} to tomorrow</span>
-            ) : (
-              <span> · {formatMinutes(layout.spare)} spare</span>
-            )}
+            ) : null}
           </p>
           <div className="day-pips" role="group" aria-label="Chapters">
             {CHAPTERS.map((entry, index) => (

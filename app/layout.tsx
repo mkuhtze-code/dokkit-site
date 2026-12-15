@@ -7,6 +7,7 @@ import DayTransitions from '@/components/site/DayTransitions';
 import './dokkit-tokens.css';
 import './globals.css';
 import './bar.css';
+import './ring.css';
 import './handoff.css';
 import './pages.css';
 

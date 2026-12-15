@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import CapacityRing from './CapacityRing';
+import { SAMPLE_DAY_CAPACITY } from './day-capacity';
 
 type Period = {
   id: string;
@@ -60,10 +62,12 @@ export default function PeriodBoardDemo() {
           <p className="period-demo__title">Your day as periods</p>
           <p className="period-demo__sub">Not another list — the work inside the day you have.</p>
         </div>
-        <div className="period-demo__capacity" aria-label="72 percent capacity">
-          <strong className="mono">72%</strong>
-          <span>capacity</span>
-        </div>
+        <CapacityRing
+          className="period-demo__ring"
+          progress={SAMPLE_DAY_CAPACITY.progress}
+          state={SAMPLE_DAY_CAPACITY.state}
+          label={SAMPLE_DAY_CAPACITY.ringLabel}
+        />
       </header>
 
       <div className="period-demo__cards" role="group" aria-label="Choose a period of the day">

@@ -510,6 +510,7 @@ body:has(.pg) {
 }
 
 .fx-panel {
+  position: relative;
   min-width: 0;
   padding: clamp(20px, 2.6vw, 36px);
   border: 1px solid var(--line);
@@ -1146,20 +1147,34 @@ body:has(.pg) {
   }
 }
 
-/* The panel already names the surface; drop the demo's own title. */
+/* The panel already names the surface; drop the demo's own title and lift
+   its real ring into the panel heading row without adding height. */
+.fx-panel:has(.period-demo) .fx-panel-head {
+  padding-right: 68px;
+}
+
+.fx-demo .period-demo__header {
+  display: contents;
+}
+
 .fx-demo .period-demo__header > div:first-child {
   display: none;
 }
 
-.fx-demo .period-demo__header {
-  justify-content: flex-end;
-  padding-top: 0;
+.fx-demo .period-demo__ring {
+  --ring-size: 56px;
+  position: absolute;
+  top: calc(clamp(20px, 2.6vw, 36px) - 10px);
+  right: clamp(20px, 2.6vw, 36px);
+  z-index: 2;
 }
 
-.fx-demo .period-demo__capacity {
-  width: 62px;
-  height: 62px;
-  flex-basis: 62px;
+.fx-demo .period-demo__ring .capacity-ring__kicker {
+  font-size: 6px;
+}
+
+.fx-demo .period-demo__ring .capacity-ring__copy strong {
+  font-size: 9px;
 }
 
 .pg-section-head p {
@@ -1221,12 +1236,6 @@ body:has(.pg) {
   .fx-tab:hover:not(.is-active) {
     background: transparent;
   }
-}
-
-/* The explorer panel already names the surface, so the nested demo does
-   not repeat its title or leave a lone capacity ring floating. */
-.fx-demo .period-demo__header {
-  display: none;
 }
 
 /* Legal pages -------------------------------------------------------

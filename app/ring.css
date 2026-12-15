@@ -1,0 +1,85 @@
+/* One capacity ring for the site, using the app's TodayCapacityGauge geometry
+   and the shared night tokens. Static SVG: no animation. */
+
+.capacity-ring {
+  --ring-size: 88px;
+  position: relative;
+  display: grid;
+  flex: 0 0 var(--ring-size);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  place-items: center;
+  isolation: isolate;
+}
+
+.capacity-ring__ring {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.capacity-ring__track,
+.capacity-ring__progress {
+  fill: none;
+  stroke-width: 5.5;
+}
+
+.capacity-ring__track {
+  stroke: color-mix(in srgb, var(--dk-on-night) 22%, transparent);
+}
+
+.capacity-ring__progress {
+  stroke: var(--dk-accent-on-night);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+  transform-origin: 44px 44px;
+}
+
+.capacity-ring[data-capacity-state='over'] .capacity-ring__progress {
+  stroke: var(--dk-over);
+}
+
+.capacity-ring__copy {
+  position: relative;
+  display: grid;
+  width: 68%;
+  min-width: 0;
+  justify-items: center;
+  gap: 2px;
+  color: var(--dk-on-night);
+  text-align: center;
+  pointer-events: none;
+}
+
+.capacity-ring__kicker {
+  color: var(--dk-on-night-3);
+  font-family: var(--font-space-mono), var(--font-mono), monospace;
+  font-size: calc(var(--ring-size) * 0.085);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.capacity-ring__copy strong {
+  display: block;
+  max-width: 100%;
+  color: var(--dk-on-night);
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: calc(var(--ring-size) * 0.13);
+  font-weight: var(--dk-weight-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.capacity-ring[data-capacity-state='over'] .capacity-ring__kicker,
+.capacity-ring[data-capacity-state='over'] .capacity-ring__copy strong {
+  color: var(--dk-over);
+}

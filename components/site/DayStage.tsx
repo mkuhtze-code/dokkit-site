@@ -20,65 +20,29 @@ const CHAPTERS: Chapter[] = [
   {
     id: 'arrive',
     no: '01',
-    label: 'Running',
+    label: 'Capture',
     at: 0,
     kicker: 'The day, already running',
     lines: ['Work happens.', 'Make the day', 'make sense.'],
-    body: 'It started before you opened this page. The work and the hours are already here.',
-  },
-  {
-    id: 'lands',
-    no: '02',
-    label: 'Lands',
-    at: 0.13,
-    kicker: 'What arrives',
-    lines: ['Everything lands', 'in one place.'],
-    body: 'A quote, a site visit, a call you owe someone. They do not arrive sorted. Nothing here asks you to file them first.',
+    body: 'It started before you opened this page. The work and the hours are already here. A quote, a site visit, a call you owe someone — they do not arrive sorted. Nothing here asks you to file them first.',
   },
   {
     id: 'holds',
-    no: '03',
-    label: 'Held',
-    at: 0.28,
-    kicker: 'Fixed time',
-    lines: ['9:00 is 9:00.'],
-    body: 'A site visit does not move because the list is full. It holds its place, and the rest of the day works around it.',
-  },
-  {
-    id: 'fits',
-    no: '04',
-    label: 'Fits',
-    at: 0.43,
-    kicker: 'The rest finds room',
-    lines: ['The rest', 'finds room.'],
-    body: 'Flexible work packs into the time that is really left — not the time you wish you had. What is left over stays visible as space.',
-  },
-  {
-    id: 'changes',
-    no: '05',
-    label: 'Changes',
-    at: 0.58,
+    no: '02',
+    label: 'Holds',
+    at: 0.35,
     kicker: 'Fixed time, all day',
-    lines: ['14:00.', 'The day holds.'],
-    body: 'The measure is on the day from the start. Nothing is booked halfway through the story, and nothing asks you to start again. Fixed time stays; the rest sits in the room that is left.',
-  },
-  {
-    id: 'carry',
-    no: '06',
-    label: 'Carry',
-    at: 0.74,
-    kicker: 'Nothing disappears',
-    lines: ['What does not fit', 'is not lost.'],
-    body: 'It carries to tomorrow with its time still on it. Carried, not deleted. No score, no guilt, just the truth of the day.',
+    lines: ['9:00 is 9:00.', 'The rest finds room.'],
+    body: 'Fixed time holds: a site visit does not move because the list is full, and 14:00 holds too. The measure is on the day from the start: nothing is booked halfway, and nothing asks you to start again. Flexible work packs into the time really left — not the time you wish you had — and what is left over stays visible as space.',
   },
   {
     id: 'tomorrow',
-    no: '07',
-    label: 'Tomorrow',
-    at: 0.88,
-    kicker: 'Tomorrow',
-    lines: ['Tomorrow starts', 'with today.'],
-    body: 'Durations, habits, what kept moving. The next day arrives a little closer to true, because this one was recorded honestly.',
+    no: '03',
+    label: 'Carry',
+    at: 0.7,
+    kicker: 'Nothing disappears',
+    lines: ['What does not fit', 'is not lost.'],
+    body: 'It carries to tomorrow with its time still on it. Carried, not deleted. No score, no guilt, just the truth of the day. Durations, habits, what kept moving: the next day arrives a little closer to true, because this one was recorded honestly.',
   },
 ];
 
@@ -194,31 +158,24 @@ export default function DayStage() {
   const layout = useMemo(() => layoutDay(items), [items]);
   const carriedMinutes = layout.carried.reduce((total, block) => total + block.mins, 0);
   const anchors = layout.blocks.filter((block) => block.fixed);
+  const heldMinutes = anchors.reduce((total, block) => total + block.mins, 0);
 
   const annot = (() => {
     switch (chapter.id) {
-      case 'lands':
+      case 'holds':
+        return {
+          value: formatMinutes(layout.used),
+          unit: 'placed',
+          note: `${formatMinutes(heldMinutes)} held · ${formatMinutes(layout.spare)} spare`,
+        };
+      case 'tomorrow':
+        return { value: formatMinutes(carriedMinutes), unit: 'carried', note: 'not lost' };
+      default:
         return {
           value: String(layout.blocks.length + layout.carried.length),
           unit: 'pieces',
           note: 'one picture, not a list',
         };
-      case 'holds':
-        return {
-          value: String(anchors.length),
-          unit: 'anchors',
-          note: `${formatMinutes(anchors.reduce((total, block) => total + block.mins, 0))} held`,
-        };
-      case 'fits':
-        return { value: formatMinutes(layout.used), unit: 'placed', note: `${formatMinutes(layout.spare)} spare` };
-      case 'changes':
-        return { value: '14:00', unit: 'already placed', note: 'fixed, like 9:00' };
-      case 'carry':
-        return { value: formatMinutes(carriedMinutes), unit: 'carried', note: 'not lost' };
-      case 'tomorrow':
-        return { value: '09:00', unit: 'tomorrow starts', note: 'with what today carried' };
-      default:
-        return { value: String(layout.blocks.length), unit: 'blocks', note: 'the whole day, at once' };
     }
   })();
 
@@ -278,11 +235,13 @@ export default function DayStage() {
             </div>
 
             {layout.gaps.map((gap) => {
-              const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
               const gapMins = gap.end - gap.start;
+              // A gap too small for its label would render as an empty band.
+              if (gapMins < 45) return null;
+              const style = { '--x': pct(gap.start), '--w': pct(gap.end) - pct(gap.start) } as CSSProperties;
               return (
                 <span key={`${gap.start}-${gap.end}`} className="day-gap" style={style} aria-hidden="true">
-                  {gapMins >= 45 ? <i>{formatMinutes(gapMins)} free</i> : null}
+                  <i>{formatMinutes(gapMins)} free</i>
                 </span>
               );
             })}

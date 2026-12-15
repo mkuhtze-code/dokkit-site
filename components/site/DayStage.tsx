@@ -230,9 +230,7 @@ export default function DayStage() {
               ))}
             </div>
             <div className="day-rail-line" aria-hidden="true" />
-            <div className="day-rail-now" aria-hidden="true">
-              <span className="mono">{formatClock(clock)}</span>
-            </div>
+            <div className="day-rail-now" aria-hidden="true" />
 
             {layout.gaps.map((gap) => {
               const gapMins = gap.end - gap.start;

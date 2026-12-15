@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import DokkitMark from './DokkitMark';
 import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
@@ -15,20 +14,6 @@ const links = [
 
 /** The one bar that floats over the day. */
 export default function DayBar() {
-  const [clock, setClock] = useState<string | null>(null);
-
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      setClock(
-        `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
-      );
-    };
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   return (
     <header className="day-bar">
       <Link href="/" className="day-brand" aria-label="Dokkit home">
@@ -46,9 +31,6 @@ export default function DayBar() {
 
       <div className="day-bar-actions">
         <CommandTrigger />
-        <span className="day-bar-clock mono" aria-label={`Local time ${clock ?? ''}`}>
-          {clock ?? '--:--'}
-        </span>
         <AppLink className="day-bar-ghost">Sign in</AppLink>
         <AppLink className="day-bar-cta">Try Dokkit</AppLink>
       </div>

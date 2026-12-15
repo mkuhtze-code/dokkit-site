@@ -1,12 +1,12 @@
 /* The homepage is one day. Everything below is that day's light, rail and hand. */
 
 body:has(.day-stage) {
-  --paper: #05070f;
-  --paper-raised: #0b1120;
-  --ink: #f1efe6;
+  --paper: var(--dk-night);
+  --paper-raised: var(--dk-night-raised);
+  --ink: var(--dk-on-night);
   --ink-soft: rgba(241, 239, 230, 0.66);
   --ink-faint: rgba(241, 239, 230, 0.44);
-  --line: rgba(241, 239, 230, 0.13);
+  --line: var(--dk-night-line);
   --line-strong: rgba(241, 239, 230, 0.28);
   --paper-rgb: 5, 7, 15;
   background: #05070f;
@@ -16,11 +16,11 @@ body:has(.day-stage) {
 .day-track {
   --rail: 60%;
   --bar-h: 62px;
-  --bone: #f1efe6;
+  --bone: var(--dk-on-night);
   --bone-dim: rgba(241, 239, 230, 0.62);
   --bone-faint: rgba(241, 239, 230, 0.36);
   --night-rule: rgba(241, 239, 230, 0.12);
-  --steel-soft: #8da8ff;
+  --steel-soft: var(--dk-accent-on-night);
   position: relative;
   height: 720svh;
   color: var(--bone);

@@ -1,18 +1,15 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Phase = 'idle' | 'covering' | 'leaving';
-
-const HOURS = Array.from({ length: 25 }, (_, hour) => hour);
 
 export default function DayTransitions() {
   const router = useRouter();
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>('idle');
   const [label, setLabel] = useState('');
-  const [dayProgress, setDayProgress] = useState(0.5);
 
   const phaseRef = useRef<Phase>('idle');
   const pending = useRef<string | null>(null);
@@ -23,18 +20,6 @@ export default function DayTransitions() {
   useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
-
-  useEffect(() => {
-    const updateDayProgress = () => {
-      const now = new Date();
-      setDayProgress(
-        (now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()) / 86400
-      );
-    };
-    updateDayProgress();
-    const timer = window.setInterval(updateDayProgress, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (!pending.current || pathname !== pending.current) return;
@@ -105,20 +90,6 @@ export default function DayTransitions() {
   return (
     <div className="handoff" data-phase={phase} aria-hidden="true">
       <div className="handoff-scene">
-        <div
-          className="handoff-rail"
-          style={{ '--day-progress': dayProgress } as CSSProperties}
-        >
-          <span className="handoff-rail-line" />
-          {HOURS.map((hour) => (
-            <span
-              className={`handoff-tick${hour % 6 === 0 ? ' is-major' : ''}`}
-              key={hour}
-              style={{ left: `${(hour / 24) * 100}%` }}
-            />
-          ))}
-          <span className="handoff-rail-marker" />
-        </div>
         <div className="handoff-copy">
           <span className="handoff-kicker mono">Day / Transfer</span>
           <span className="handoff-destination">{label || 'Dokkit'}</span>

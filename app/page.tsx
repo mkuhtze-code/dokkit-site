@@ -1,7 +1,6 @@
 import DayProvider from '@/components/site/DayContext';
 import DayStage from '@/components/site/DayStage';
 import DayFacts from '@/components/site/DayFacts';
-import CommandPalette from '@/components/site/CommandPalette';
 import './day.css';
 
 export default function Home() {
@@ -11,7 +10,6 @@ export default function Home() {
         <DayStage />
         <DayFacts />
       </main>
-      <CommandPalette />
     </DayProvider>
   );
 }

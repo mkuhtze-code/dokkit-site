@@ -208,17 +208,17 @@ h2 { margin-bottom: var(--space-6); font-size: var(--text-display-sm); font-weig
 .site-menu nav { position: absolute; top: calc(100% + var(--space-3)); right: 0; display: grid; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-raised); box-shadow: var(--shadow-md); }
 .site-menu nav a { padding: var(--space-3); font-size: var(--text-sm); }
 .site-menu nav .btn { margin-top: var(--space-2); }
-.site-footer { margin-top: var(--space-8); padding: var(--space-12) var(--space-6) var(--space-6); border-top: 1px solid var(--line); text-align: left; }
+.site-footer { margin-top: var(--space-8); padding: clamp(48px, 7vw, 80px) clamp(18px, 6vw, 72px) var(--space-6); border-top: 1px solid var(--line); background: #05070f; text-align: left; }
 .footer-app-link { color: var(--steel); }
-.site-footer-inner { display: flex; max-width: 960px; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.site-footer-inner { display: grid; max-width: 1120px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: flex-start; gap: clamp(32px, 6vw, 80px); }
 .site-footer-brand { display: inline-block; margin-bottom: var(--space-2); }
-.footer-intro p { max-width: 270px; margin: 0; color: var(--ink-soft); font-size: var(--text-sm); }
-.footer-links { display: flex; gap: var(--space-12); }
-.footer-links > div { display: grid; gap: var(--space-2); min-width: 100px; }
+.footer-intro p { max-width: 320px; margin: 0; color: var(--ink-soft); font-size: var(--text-sm); line-height: 1.65; }
+.footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.footer-links > div { display: grid; align-content: start; min-width: 0; }
 .footer-links strong { margin-bottom: var(--space-2); color: var(--ink); font-family: var(--font-label), var(--font-mono), monospace; font-size: 9px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; }
-.footer-links a, .footer-app-link { color: var(--ink-soft); font-size: var(--text-sm); }
+.footer-links a, .footer-app-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-soft); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .footer-links a:hover { color: var(--ink); }
-.site-copyright { max-width: 960px; margin: var(--space-10) auto 0; padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-faint); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; }
+.site-copyright { display: flex; max-width: 1120px; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-10) auto 0; padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-faint); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; }
 .split-section .site-section-inner { display: grid; max-width: 860px; grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr); align-items: center; gap: var(--space-12); }
 .quiet-card { display: grid; grid-template-columns: 52px 1fr; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-raised); box-shadow: var(--shadow-md); }
 .quiet-card span { color: var(--steel); font-size: var(--text-sm); font-weight: 600; }
@@ -274,7 +274,7 @@ h2 { margin-bottom: var(--space-6); font-size: var(--text-display-sm); font-weig
 
 /* Mark sizing — critical; without this the 512px asset blows the layout */
 .dokkit-mark { display: block; width: 1em; height: 1em; object-fit: contain; }
-.site-brand, .site-footer-brand { display: inline-flex; align-items: center; gap: var(--space-2); }
+.site-brand, .site-footer-brand { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); }
 .site-brand .dokkit-mark { width: 22px; height: 22px; }
 .site-footer-brand .dokkit-mark { width: 24px; height: 24px; }
 .hero-copy { position: relative; }
@@ -282,7 +282,7 @@ h2 { margin-bottom: var(--space-6); font-size: var(--text-display-sm); font-weig
 .eyebrow-with-mark .dokkit-mark { width: 15px; height: 15px; }
 .final-cta { position: relative; overflow: hidden; }
 .final-cta-mark { width: 38px; height: 38px; margin: 0 auto var(--space-5); opacity: 0.72; }
-@media (max-width: 720px) { .split-section .site-section-inner { grid-template-columns: 1fr; } .site-footer-inner { flex-direction: column; gap: var(--space-8); } .footer-links { flex-wrap: wrap; gap: var(--space-8); } .site-nav-links { display: none; } .site-menu { display: block; } }
+@media (max-width: 720px) { .split-section .site-section-inner { grid-template-columns: 1fr; } .site-footer-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); } .footer-col--help { grid-column: 1 / -1; } .site-nav-links { display: none; } .site-menu { display: block; } }
 /* Merge into app/globals.css — ThinkingDemo stable layout */
 
 .thinking-demo {

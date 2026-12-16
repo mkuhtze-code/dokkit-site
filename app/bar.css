@@ -30,6 +30,7 @@
 
 .day-brand {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 9px;
   font-size: 0.95rem;
@@ -51,6 +52,11 @@
 }
 
 .day-nav a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
   color: var(--bone-dim);
   transition: color 160ms ease;
 }
@@ -68,6 +74,9 @@
 }
 
 .day-bar-ghost {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
   color: var(--bone-dim);
   font-size: 0.82rem;
 }
@@ -79,7 +88,7 @@
 .day-bar-cta {
   display: inline-flex;
   align-items: center;
-  height: 34px;
+  height: 40px;
   padding: 0 1rem;
   border-radius: 999px;
   background: var(--bone);
@@ -102,8 +111,8 @@
 .day-menu summary {
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 0.8rem;
+  height: 40px;
+  padding: 0 1rem;
   border: 1px solid var(--night-rule);
   border-radius: 999px;
   color: var(--bone-dim);
@@ -131,7 +140,10 @@
 }
 
 .day-menu nav a {
-  padding: 0.5rem 0.6rem;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
   border-radius: 6px;
   color: var(--bone-dim);
   font-size: 0.88rem;

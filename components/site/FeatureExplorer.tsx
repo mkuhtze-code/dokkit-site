@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import PeriodBoardDemo from './PeriodBoardDemo';
 import ThinkingDemo from './ThinkingDemo';
 import ReshuffleDemo from './ReshuffleDemo';
@@ -118,28 +118,59 @@ function Demo({ kind }: { kind: DemoKey }) {
 
 export default function FeatureExplorer() {
   const [activeId, setActiveId] = useState<(typeof features)[number]['id']>('today');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = features.find((feature) => feature.id === activeId) ?? features[0];
   const position = features.findIndex((feature) => feature.id === active.id) + 1;
+
+  const moveTo = (index: number) => {
+    const nextIndex = (index + features.length) % features.length;
+    setActiveId(features[nextIndex].id);
+    window.requestAnimationFrame(() => tabRefs.current[nextIndex]?.focus());
+  };
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveTo(index + 1);
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveTo(index - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      moveTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      moveTo(features.length - 1);
+    }
+  };
 
   return (
     <div className="fx">
       <div className="fx-list" role="tablist" aria-label="Dokkit features" aria-orientation="vertical">
-        {features.map((feature, index) => (
-          <button
-            key={feature.id}
-            type="button"
-            role="tab"
-            id={`fx-tab-${feature.id}`}
-            aria-selected={feature.id === active.id}
-            aria-controls="fx-panel"
-            className={`fx-tab${feature.id === active.id ? ' is-active' : ''}`}
-            onClick={() => setActiveId(feature.id)}
-          >
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <strong>{feature.name}</strong>
-            <small>{feature.line}</small>
-          </button>
-        ))}
+        {features.map((feature, index) => {
+          const selected = feature.id === active.id;
+          return (
+            <button
+              key={feature.id}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
+              type="button"
+              role="tab"
+              id={`fx-tab-${feature.id}`}
+              aria-selected={selected}
+              aria-controls="fx-panel"
+              tabIndex={selected ? 0 : -1}
+              className={`fx-tab${selected ? ' is-active' : ''}`}
+              onClick={() => setActiveId(feature.id)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{feature.name}</strong>
+              <small>{feature.line}</small>
+            </button>
+          );
+        })}
       </div>
 
       <section
@@ -147,6 +178,7 @@ export default function FeatureExplorer() {
         id="fx-panel"
         role="tabpanel"
         aria-labelledby={`fx-tab-${active.id}`}
+        tabIndex={0}
         key={active.id}
       >
         <div className="fx-panel-head">

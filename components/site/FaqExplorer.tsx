@@ -29,7 +29,10 @@ export default function FaqExplorer() {
       <div className="fq-controls">
         <div className="fq-search">
           <span className="fq-search-icon" aria-hidden="true">
-            ⌕
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" strokeLinecap="round" />
+            </svg>
           </span>
           <input
             type="search"

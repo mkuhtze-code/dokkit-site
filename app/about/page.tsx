@@ -98,7 +98,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="pg-section" id="where">
+      <section className="pg-section pg-section--statement" id="where">
         <div className="pg-section-head">
           <p className="pg-section-no">Where it sits</p>
           <div>

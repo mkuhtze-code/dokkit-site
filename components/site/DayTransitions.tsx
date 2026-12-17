@@ -55,6 +55,8 @@ export default function DayTransitions() {
 
       event.preventDefault();
       event.stopPropagation();
+      // The handoff owns this navigation, so the menu cannot close itself.
+      window.dispatchEvent(new Event('dokkit:handoff'));
 
       pending.current = url.pathname;
       setLabel(

@@ -175,42 +175,47 @@
 .home-holds,
 .home-how,
 .home-teams,
-.home-trust,
-.day-close {
+.home-trust {
   position: relative;
   background: #05070f;
   color: var(--ink);
+}
+
+.home-showcase {
+  overflow-x: clip;
 }
 
 .home-showcase,
 .home-holds,
 .home-how,
 .home-teams {
-  padding: clamp(56px, 8vw, 112px) clamp(18px, 6vw, 72px);
+  padding: var(--site-section-y) 0;
   border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--site-bar-h) + 24px);
 }
 
 .home-trust {
-  padding: 0 clamp(18px, 6vw, 72px) clamp(56px, 8vw, 100px);
+  padding: 0 0 var(--site-section-y);
 }
 
 .home-inner {
-  width: 100%;
-  max-width: 1180px;
+  width: min(calc(100% - 2 * var(--site-gutter)), var(--site-max));
   min-width: 0;
   margin: 0 auto;
 }
 
 .home-kicker {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--ink-faint);
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .home-head {
-  margin-bottom: clamp(26px, 4vw, 48px);
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .home-head-grid {
@@ -226,11 +231,10 @@
 .home-teams h2 {
   max-width: 20ch;
   margin: 0;
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  text-wrap: balance;
+  font-size: clamp(1.875rem, 4.1vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
 }
 
 .home-showcase h2 em,
@@ -245,21 +249,21 @@
   max-width: 48ch;
   margin: 0;
   color: var(--ink-soft);
-  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-size: 16px;
   line-height: 1.65;
-  text-wrap: pretty;
 }
 
 .home-more {
   display: inline-flex;
-  align-items: center;
   min-height: 44px;
-  margin-top: 24px;
+  align-items: center;
+  margin-top: 20px;
   padding-bottom: 2px;
   border-bottom: 1px solid var(--line-strong);
   color: var(--ink-soft);
-  font-size: 0.85rem;
-  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  font-size: 14px;
+  font-weight: 560;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
 .home-more:hover {
@@ -276,16 +280,16 @@
 
 .home-showcase-laptop {
   width: 100%;
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .home-showcase-phone {
   position: absolute;
-  right: clamp(4px, 2vw, 28px);
+  right: clamp(4px, 4vw, 64px);
   bottom: 0;
   z-index: 2;
-  width: clamp(120px, 17vw, 190px);
+  width: clamp(120px, 16vw, 180px);
 }
 
 .home-showcase-notes {
@@ -296,7 +300,7 @@
   padding: 16px 0 0;
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 12px;
   list-style: none;
 }
 
@@ -308,8 +312,8 @@
 
 .home-showcase-notes .mono {
   color: var(--steel);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: 0.08em;
 }
 
 /* What it holds ------------------------------------------------------ */
@@ -317,7 +321,7 @@
 .home-holds-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 20px);
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -329,14 +333,14 @@
   min-width: 0;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 22px;
   overflow: hidden;
-  padding: clamp(18px, 2vw, 26px);
+  padding: clamp(18px, 2vw, 24px);
   border: 1px solid var(--line);
-  border-radius: var(--dk-radius-lg);
-  background: linear-gradient(180deg, rgba(11, 17, 32, 0.92), rgba(5, 7, 15, 0.72));
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
-  transition: transform 260ms var(--ease), border-color 260ms var(--ease), box-shadow 260ms var(--ease);
+  border-radius: var(--dk-radius-card);
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.92), rgba(5, 7, 15, 0.78));
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.26);
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 .home-hold::before {
@@ -345,7 +349,7 @@
   bottom: -30%;
   left: 20%;
   height: 70%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(36, 81, 212, 0.3), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(36, 81, 212, 0.24), transparent 70%);
   content: "";
   pointer-events: none;
 }
@@ -363,70 +367,69 @@
   display: block;
   margin-bottom: 10px;
   color: var(--steel);
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .home-hold h3 {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 650;
   letter-spacing: -0.03em;
 }
 
 .home-piece-line {
-  margin: 0.35rem 0 0;
+  margin: 6px 0 0;
   color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 550;
+  font-size: 14px;
+  font-weight: 560;
   line-height: 1.45;
 }
 
 .home-piece-body {
-  margin: 0.5rem 0 0;
+  margin: 8px 0 0;
   color: var(--ink-soft);
-  font-size: 0.82rem;
+  font-size: 13px;
   line-height: 1.6;
-  text-wrap: pretty;
 }
 
 .home-hold-shot {
   display: flex;
+  min-height: 0;
   justify-content: center;
 }
 
 .home-hold-shot .dk-phone {
-  width: min(54%, 156px);
+  width: min(58%, 150px);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .home-hold:hover {
-    border-color: rgba(141, 168, 255, 0.34);
-    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45);
-    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--steel) 32%, var(--line));
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
   }
 }
 
 /* How it works ------------------------------------------------------- */
 
-.home-how {
-  background: linear-gradient(180deg, #05070f 0%, #070b16 50%, #05070f 100%);
-}
-
 .home-how-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+  gap: clamp(28px, 5vw, 64px);
 }
 
-.home-how .home-lead {
+.home-how .home-lead,
+.home-teams .home-lead {
   margin-top: 16px;
 }
 
 .home-steps {
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -452,23 +455,23 @@
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--steel);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
 }
 
 .home-steps h3 {
   margin: 5px 0 0;
-  font-size: 1.08rem;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 650;
   letter-spacing: -0.02em;
 }
 
 .home-steps p {
   margin: 6px 0 0;
   color: var(--ink-soft);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.6;
-  text-wrap: pretty;
 }
 
 .home-how-visual {
@@ -480,14 +483,16 @@
 }
 
 .home-how-visual .dk-phone {
-  width: min(72%, 250px);
+  width: min(68%, 240px);
 }
 
 .home-figure-label {
   margin: 0;
   color: var(--ink-faint);
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-align: center;
   text-transform: uppercase;
 }
@@ -501,13 +506,9 @@
   gap: clamp(28px, 5vw, 64px);
 }
 
-.home-teams .home-lead {
-  margin-top: 16px;
-}
-
 .home-team-points {
   display: grid;
-  margin: 22px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -518,8 +519,8 @@
   padding: 12px 0;
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .home-team-points li::before {
@@ -535,9 +536,9 @@
 .home-team-phones {
   display: flex;
   min-width: 0;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
-  gap: clamp(10px, 2.4vw, 28px);
+  gap: clamp(10px, 2.4vw, 24px);
 }
 
 .home-team-phones > div {
@@ -549,40 +550,37 @@
   gap: 14px;
 }
 
-.home-team-phones > div:last-child {
-  transform: translateY(22px);
-}
-
 /* Trust strip -------------------------------------------------------- */
 
 .home-trust-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: 16px;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--dk-radius-lg);
-  background: var(--line);
   list-style: none;
 }
 
 .home-trust-grid li {
-  display: grid;
-  align-content: start;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
-  padding: clamp(18px, 2.2vw, 28px);
-  background: linear-gradient(180deg, rgba(11, 17, 32, 0.96), rgba(7, 10, 20, 0.96));
+  padding: clamp(18px, 2.2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--dk-radius-card);
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.92), rgba(7, 10, 20, 0.94));
 }
 
 .home-trust-icon {
   display: grid;
   width: 38px;
   height: 38px;
+  margin-bottom: 4px;
   place-items: center;
-  border: 1px solid rgba(141, 168, 255, 0.32);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--steel) 28%, var(--line));
+  border-radius: var(--dk-radius-md);
   background: var(--steel-wash);
   color: var(--steel);
 }
@@ -593,79 +591,32 @@
 }
 
 .home-trust-grid h3 {
-  margin: 6px 0 0;
-  font-size: 1.02rem;
-  font-weight: 600;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
   letter-spacing: -0.02em;
 }
 
 .home-trust-grid p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.84rem;
+  font-size: 13px;
   line-height: 1.6;
-  text-wrap: pretty;
 }
 
 .home-trust-link {
   display: inline-flex;
-  align-items: center;
   min-height: 44px;
-  margin-top: 2px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
   color: var(--steel);
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .home-trust-link:hover {
   color: var(--dk-accent-on-night-2);
-}
-
-/* Close and short FAQ ------------------------------------------------ */
-
-.day-close {
-  padding: clamp(56px, 8vw, 112px) clamp(18px, 6vw, 72px) clamp(48px, 6vw, 72px);
-}
-
-.day-close-actions .btn {
-  min-height: 48px;
-  padding: 0 1.6rem;
-}
-
-.day-close-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-}
-
-.day-questions-list details {
-  padding: 0;
-}
-
-.day-questions-list summary {
-  min-height: 48px;
-  align-items: center;
-  padding: 10px 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.day-questions-list p {
-  margin: 0 0 14px;
-}
-
-.day-questions-more {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-}
-
-/* Homepage tap targets ----------------------------------------------- */
-
-.day-pips button {
-  min-height: 44px;
-  padding: 6px 6px;
-  align-content: center;
 }
 
 /* Responsive --------------------------------------------------------- */
@@ -674,7 +625,7 @@
   .home-head-grid {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 16px;
+    gap: 14px;
   }
 
   .home-holds-grid {
@@ -685,18 +636,14 @@
   .home-teams-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .home-trust-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .home-showcase h2,
   .home-holds h2,
   .home-how h2,
   .home-teams h2 {
-    font-size: clamp(1.85rem, 8.4vw, 2.5rem);
+    font-size: clamp(1.75rem, 7.4vw, 2.35rem);
   }
 
   .home-showcase-laptop {
@@ -753,40 +700,31 @@
     flex-basis: 46%;
   }
 
-  .home-team-phones > div:last-child {
-    transform: none;
+  .home-trust-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 380px) {
-  .home-showcase,
-  .home-holds,
-  .home-how,
-  .home-teams {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .home-trust {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
   .home-showcase-phone {
     width: 170px;
   }
 
+  .home-hold {
+    gap: 12px;
+    padding: 14px;
+  }
+
   .home-hold-shot {
-    flex-basis: 86px;
+    flex-basis: 88px;
   }
 
   .home-hold-shot .dk-phone {
-    width: 86px;
+    width: 88px;
   }
 
-  .home-figure-label {
-    font-size: 0.54rem;
-    letter-spacing: 0.12em;
+  .home-hold h3 {
+    font-size: 18px;
   }
 }
 

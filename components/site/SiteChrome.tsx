@@ -4,9 +4,10 @@ import DokkitMark from './DokkitMark';
 export function AppLink({
   children,
   className = 'btn btn-steel',
-}: Readonly<{ children: React.ReactNode; className?: string }>) {
+  onClick,
+}: Readonly<{ children: React.ReactNode; className?: string; onClick?: () => void }>) {
   return (
-    <Link href="/app" className={className}>
+    <Link href="/app" className={className} onClick={onClick}>
       {children}
     </Link>
   );
@@ -23,7 +24,7 @@ export function SiteFooter() {
           </Link>
           <p>A day instrument that adapts around real work. Fixed time holds, flexible work finds room, and what does not fit carries with a reason.</p>
         </div>
-        <div className="footer-links" aria-label="Footer navigation">
+        <nav className="footer-links" aria-label="Footer navigation">
           <div className="footer-col">
             <strong>Explore</strong>
             <Link href="/how-it-works">How it works</Link>
@@ -39,9 +40,9 @@ export function SiteFooter() {
           <div className="footer-col footer-col--help">
             <strong>Help</strong>
             <a href="mailto:support@dokkit.space">support@dokkit.space</a>
-            <AppLink className="footer-app-link">Try Dokkit</AppLink>
+            <AppLink className="btn btn-steel footer-cta">Try Dokkit</AppLink>
           </div>
-        </div>
+        </nav>
       </div>
       <div className="site-copyright">
         <span>© {new Date().getFullYear()} Dokkit</span>

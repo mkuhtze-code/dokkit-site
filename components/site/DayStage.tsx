@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import CapacityRing from './CapacityRing';
-import DayBar from './DayBar';
 import DayField from './DayField';
 import { formatClock, formatMinutes, useDay } from './DayContext';
 import { capacityFromLayout } from './day-capacity';
@@ -106,11 +105,16 @@ export default function DayStage() {
       frame = 0;
       const track = trackRef.current;
       if (!track) return;
-      // The sticky stage is the height that stays on screen. window.innerHeight
-      // grows when a phone hides its address bar, and that made the clock jump.
-      const stageHeight = stageRef.current?.offsetHeight || window.innerHeight;
+      // The sticky stage is the height that stays on screen below the shared
+      // bar. Measure from the scroll position where the track starts.
+      const stage = stageRef.current;
+      const stageHeight = stage?.offsetHeight || window.innerHeight;
+      const stickyTop = stage ? Number.parseFloat(window.getComputedStyle(stage).top) || 0 : 0;
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const startScroll = trackTop - stickyTop;
       const distance = track.offsetHeight - stageHeight;
-      const next = distance > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / distance)) : 0;
+      const scrolled = window.scrollY - startScroll;
+      const next = distance > 0 ? Math.min(1, Math.max(0, scrolled / distance)) : 0;
 
       // The strip is a window on the day. Move it with the scroll, every frame,
       // so the day slides smoothly instead of stepping once every five minutes.
@@ -163,9 +167,17 @@ export default function DayStage() {
 
   const seek = (index: number) => {
     const track = trackRef.current;
-    if (!track) return;
-    const distance = track.offsetHeight - (stageRef.current?.offsetHeight || window.innerHeight);
-    window.scrollTo({ top: track.offsetTop + CHAPTERS[index].at * distance + 2, behavior: 'smooth' });
+    const stage = stageRef.current;
+    if (!track || !stage) return;
+    const stickyTop = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
+    const distance = track.offsetHeight - (stage.offsetHeight || window.innerHeight);
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const startScroll = trackTop - stickyTop;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: startScroll + CHAPTERS[index].at * distance + 2,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
   };
 
   const railStyle = { '--now': pct(clock), '--rail-visible': clock >= DAY_START ? 1 : 0 } as CSSProperties;
@@ -178,7 +190,6 @@ export default function DayStage() {
           intensity={0.2 + 0.8 * Math.min(1, progress / 0.3)}
           railFraction={narrow ? 0.72 : 0.74}
         />
-        <DayBar />
 
         <div className="day-copy" aria-live="polite">
           <p className="day-kicker mono">
@@ -363,7 +374,7 @@ export default function DayStage() {
           key={entry.id}
           id={entry.id}
           className="day-anchor"
-          style={{ top: `calc((100% - 100svh) * ${entry.at})` }}
+          style={{ top: `calc((100% - 100svh + var(--site-bar-h)) * ${entry.at})` }}
           aria-hidden="true"
         />
       ))}

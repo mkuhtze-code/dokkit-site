@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import '../../app/command.css';
 
-type Group = 'Go to';
+type Group = 'This day' | 'Pages';
 
 type Action = {
   id: string;
@@ -16,14 +16,11 @@ type Action = {
 };
 
 const SECTION_LINKS: { id: string; label: string; hint: string; keywords: string }[] = [
-  { id: 'arrive', label: 'The day, already running', hint: 'Chapter 01', keywords: 'start top beginning open hero home' },
-  { id: 'lands', label: 'Work arrives', hint: 'Chapter 02', keywords: 'arrive capture everything lands inbox' },
-  { id: 'holds', label: '9:00 is 9:00', hint: 'Chapter 03', keywords: 'fixed time anchor commitment holds' },
-  { id: 'fits', label: 'The rest finds room', hint: 'Chapter 04', keywords: 'fit capacity room gaps plan' },
-  { id: 'changes', label: 'The day changes', hint: 'Chapter 05', keywords: 'change drag move phone call reshuffle' },
-  { id: 'carry', label: 'What does not fit carries', hint: 'Chapter 06', keywords: 'carry tomorrow over overflow nothing lost' },
-  { id: 'tomorrow', label: 'Tomorrow starts with today', hint: 'Chapter 07', keywords: 'tomorrow learn pattern duration' },
-  { id: 'close', label: 'Know what fits', hint: 'Close', keywords: 'close price try start sign up faq questions' },
+  { id: 'arrive', label: 'The day, already running', hint: 'Chapter 01', keywords: 'start top beginning arrive capture home' },
+  { id: 'holds', label: '9:00 is 9:00', hint: 'Chapter 02', keywords: 'fixed time anchor commitment holds' },
+  { id: 'tomorrow', label: 'What does not fit carries', hint: 'Chapter 03', keywords: 'carry tomorrow over overflow nothing lost' },
+  { id: 'faq', label: 'Questions and answers', hint: 'Home FAQ', keywords: 'faq questions answers home' },
+  { id: 'close', label: 'Know what fits', hint: 'Close', keywords: 'close try start sign up' },
 ];
 
 const PAGE_LINKS: { href: string; label: string; hint: string; keywords: string }[] = [
@@ -47,6 +44,21 @@ function scrollToSection(id: string) {
   });
 }
 
+/** After a route change, wait briefly for the destination section to exist. */
+function scrollWhenReady(id: string, frame = 0) {
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    return;
+  }
+  if (frame < 90) {
+    window.requestAnimationFrame(() => scrollWhenReady(id, frame + 1));
+  }
+}
+
 /** A small, keyboard-first launcher for the whole site. */
 export default function CommandPalette() {
   const router = useRouter();
@@ -65,16 +77,10 @@ export default function CommandPalette() {
   }, []);
 
   const goThen = useCallback(
-    (where: 'section' | 'page', target: string | (() => void)) => {
+    (run: () => void) => {
       close();
       // Let the dialog unmount and the body unlock before the page moves.
-      window.setTimeout(() => {
-        if (where === 'section') {
-          scrollToSection(target as string);
-          return;
-        }
-        if (typeof target === 'function') target();
-      }, 70);
+      window.setTimeout(run, 70);
     },
     [close]
   );
@@ -82,20 +88,28 @@ export default function CommandPalette() {
   const actions = useMemo<Action[]>(() => {
     const sections: Action[] = SECTION_LINKS.map((link) => ({
       id: `section-${link.id}`,
-      group: 'Go to',
+      group: 'This day',
       label: link.label,
       hint: link.hint,
       keywords: link.keywords,
-      run: () => goThen('section', link.id),
+      run: () =>
+        goThen(() => {
+          if (document.getElementById(link.id)) {
+            scrollToSection(link.id);
+            return;
+          }
+          router.push(`/#${link.id}`);
+          window.requestAnimationFrame(() => scrollWhenReady(link.id));
+        }),
     }));
 
     const pages: Action[] = PAGE_LINKS.map((link) => ({
       id: `page-${link.href}`,
-      group: 'Go to',
+      group: 'Pages',
       label: link.label,
       hint: link.hint,
       keywords: link.keywords,
-      run: () => goThen('page', () => router.push(link.href)),
+      run: () => goThen(() => router.push(link.href)),
     }));
 
     return [...sections, ...pages];
@@ -105,7 +119,7 @@ export default function CommandPalette() {
     const term = query.trim().toLowerCase();
     if (!term) return actions;
     return actions.filter((action) =>
-      `${action.label} ${action.keywords} ${action.group}`.toLowerCase().includes(term)
+      `${action.label} ${action.keywords} ${action.group} ${action.hint}`.toLowerCase().includes(term)
     );
   }, [actions, query]);
 
@@ -176,13 +190,10 @@ export default function CommandPalette() {
     row?.scrollIntoView({ block: 'nearest' });
   }, [activeIndex, open]);
 
-  const run = useCallback(
-    (action: Action | undefined) => {
-      if (!action) return;
-      action.run();
-    },
-    []
-  );
+  const run = useCallback((action: Action | undefined) => {
+    if (!action) return;
+    action.run();
+  }, []);
 
   // Tab must not walk out of the dialog into the page behind it.
   const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -232,7 +243,7 @@ export default function CommandPalette() {
 
   if (!open) return null;
 
-  const groups: Group[] = ['Go to'];
+  const groups: Group[] = ['This day', 'Pages'];
   let index = -1;
   const activeId = results[activeIndex] ? `cmdk-option-${results[activeIndex].id}` : undefined;
 
@@ -252,10 +263,13 @@ export default function CommandPalette() {
         onKeyDown={onPanelKeyDown}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <h2 className="cmdk-sr-only" id="cmdk-title">Command palette</h2>
+        <h2 className="cmdk-sr-only" id="cmdk-title">Search Dokkit</h2>
 
         <div className="cmdk-field">
-          <span className="cmdk-caret" aria-hidden="true">›</span>
+          <svg className="cmdk-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg>
           <input
             ref={inputRef}
             className="cmdk-input"
@@ -266,7 +280,7 @@ export default function CommandPalette() {
               setActive(0);
             }}
             onKeyDown={onFieldKeyDown}
-            placeholder="Go to a page or a chapter…"
+            placeholder="Search Dokkit"
             autoComplete="off"
             spellCheck={false}
             role="combobox"
@@ -274,12 +288,12 @@ export default function CommandPalette() {
             aria-controls="cmdk-list"
             aria-autocomplete="list"
             aria-activedescendant={activeId}
-            aria-label="Search the site"
+            aria-label="Search Dokkit"
           />
           <kbd className="cmdk-key">esc</kbd>
         </div>
 
-        <div className="cmdk-list" id="cmdk-list" role="listbox" aria-label="Commands">
+        <div className="cmdk-list" id="cmdk-list" role="listbox" aria-label="Search results">
           {results.length === 0 && (
             <p className="cmdk-empty">Nothing matches “{query.trim()}”. Try a page or a chapter.</p>
           )}
@@ -326,15 +340,23 @@ export default function CommandPalette() {
   );
 }
 
-/** Small masthead affordance: opens the palette without a keyboard. */
+/** The bar's search control: the app's Quick Switcher label and key hint. */
 export function CommandTrigger() {
   return (
     <button
       type="button"
-      className="cmdk-trigger"
+      className="site-search-trigger"
       onClick={() => window.dispatchEvent(new Event('dokkit:command-open'))}
+      aria-label="Search Dokkit"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
     >
-      Search <kbd>⌘K</kbd>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path d="m16 16 5 5" strokeLinecap="round" />
+      </svg>
+      <span className="site-search-label">Jump to…</span>
+      <kbd className="site-search-key">Ctrl / ⌘ K</kbd>
     </button>
   );
 }

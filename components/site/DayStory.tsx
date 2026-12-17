@@ -58,15 +58,17 @@ function StoryHead({
 }) {
   return (
     <header className="home-story-head">
-      <p className="home-story-tag mono">
+      <p className="home-story-tag mono" data-reveal="small">
         <span className="home-story-tag-icon">
           <StoryIcon name={icon} />
         </span>
         <span>{no}</span>
         <span>{label}</span>
       </p>
-      <p className="home-kicker mono home-story-kicker">{kicker}</p>
-      <h2>{title}</h2>
+      <p className="home-kicker mono home-story-kicker" data-reveal="small" data-reveal-delay="40">
+        {kicker}
+      </p>
+      <h2 data-reveal data-reveal-delay="80">{title}</h2>
     </header>
   );
 }
@@ -98,12 +100,12 @@ export default function DayStory() {
                 </span>
               }
             />
-            <p className="home-story-body">
+            <p className="home-story-body" data-reveal data-reveal-delay="140">
               It started before you opened the page. The work and the hours are already here. A
               quote, a site visit, a call you owe someone — they do not arrive sorted. Nothing here
               asks you to file them first.
             </p>
-            <p className="home-story-body">
+            <p className="home-story-body" data-reveal data-reveal-delay="200">
               Say or type it. Dokkit turns it into work on Today, with durations that get closer to
               true as you go.
             </p>
@@ -116,8 +118,11 @@ export default function DayStory() {
               width={390}
               height={844}
               sizes="(max-width: 760px) 56vw, 240px"
+              reveal
             />
-            <p className="home-figure-label">Today · tasks in the list, day rail below</p>
+            <p className="home-figure-label" data-reveal="small" data-reveal-delay="180">
+              Today · tasks in the list, day rail below
+            </p>
           </div>
         </div>
       </section>
@@ -136,7 +141,7 @@ export default function DayStory() {
                 </span>
               }
             />
-            <p className="home-story-body">
+            <p className="home-story-body" data-reveal data-reveal-delay="140">
               Fixed time holds: a site visit does not move because the list is full, and 14:00 holds
               too. The measure is on the day from the start: nothing is booked halfway, and nothing
               asks you to start again. Flexible work packs into the time really left — not the time
@@ -144,8 +149,8 @@ export default function DayStory() {
             </p>
 
             <ul className="home-story-holds" aria-label="Fixed holds in the sample day">
-              {holds.map((block) => (
-                <li key={block.id}>
+              {holds.map((block, index) => (
+                <li key={block.id} data-reveal="small" data-reveal-delay={90 + index * 60}>
                   <span className="mono">{formatClock(block.start)}</span>
                   <b>{block.title}</b>
                   <i className="mono">{formatMinutes(block.mins)} held</i>
@@ -154,17 +159,17 @@ export default function DayStory() {
             </ul>
 
             <dl className="home-story-facts" aria-label="Sample day capacity">
-              <div>
+              <div data-reveal="small" data-reveal-delay="90">
                 <dt>Committed</dt>
-                <dd>{formatMinutes(capacity.committedMinutes)}</dd>
+                <dd data-count={capacity.committedMinutes}>{formatMinutes(capacity.committedMinutes)}</dd>
               </div>
-              <div>
+              <div data-reveal="small" data-reveal-delay="160">
                 <dt>Workday left</dt>
-                <dd>{formatMinutes(capacity.workdayLeftMinutes)}</dd>
+                <dd data-count={capacity.workdayLeftMinutes}>{formatMinutes(capacity.workdayLeftMinutes)}</dd>
               </div>
-              <div>
+              <div data-reveal="small" data-reveal-delay="230">
                 <dt>To tomorrow</dt>
-                <dd>{formatMinutes(capacity.carriedMinutes)}</dd>
+                <dd data-count={capacity.carriedMinutes}>{formatMinutes(capacity.carriedMinutes)}</dd>
               </div>
             </dl>
           </div>
@@ -176,8 +181,9 @@ export default function DayStory() {
               width={390}
               height={844}
               sizes="(max-width: 760px) 56vw, 240px"
+              reveal
             />
-            <p className="home-figure-label">
+            <p className="home-figure-label" data-reveal="small" data-reveal-delay="180">
               Calendar · day rail with fixed holds and flexible work
             </p>
           </div>
@@ -202,12 +208,12 @@ export default function DayStory() {
                 </span>
               }
             />
-            <p className="home-story-body">
+            <p className="home-story-body" data-reveal data-reveal-delay="140">
               It carries to tomorrow with its time still on it. Carried, not deleted. No score, no
               guilt, just the truth of the day. Durations, habits, what kept moving: the next day
               arrives a little closer to true, because this one was recorded honestly.
             </p>
-            <p className="home-story-body">
+            <p className="home-story-body" data-reveal data-reveal-delay="200">
               In this sample day, {formatMinutes(capacity.committedMinutes)} fits into the{' '}
               {formatMinutes(DAY_MINUTES)} workday around the {holds.length} fixed holds.{' '}
               {carried.length === 1 ? 'One task' : `${carried.length} tasks`} (
@@ -217,23 +223,34 @@ export default function DayStory() {
           </div>
 
           <div className="home-story-visual">
-            <div className="home-story-card" aria-label="Work carried to tomorrow in the sample day">
+            <div
+              className="home-story-card"
+              aria-label="Work carried to tomorrow in the sample day"
+              data-reveal="card"
+            >
               <p className="home-story-card-kicker mono">↧ To tomorrow</p>
-              <p className="home-story-card-total">
+              <p
+                className="home-story-card-total"
+                data-count={carried.length ? capacity.carriedMinutes : undefined}
+              >
                 {carried.length ? formatMinutes(capacity.carriedMinutes) : 'nothing yet'}
               </p>
               <ul>
-                {carried.map((block) => (
-                  <li key={block.id}>
+                {carried.map((block, index) => (
+                  <li key={block.id} data-reveal="small" data-reveal-delay={140 + index * 60}>
                     <span className="mono">{formatMinutes(block.mins)}</span>
                     <b>{block.title}</b>
                     <i>carried — first in tomorrow</i>
                   </li>
                 ))}
               </ul>
-              <p className="home-story-card-foot mono">Tomorrow · shaped by today</p>
+              <p className="home-story-card-foot mono" data-reveal="small" data-reveal-delay="260">
+                Tomorrow · shaped by today
+              </p>
             </div>
-            <p className="home-figure-label">Sample day · carried, not deleted</p>
+            <p className="home-figure-label" data-reveal="small" data-reveal-delay="160">
+              Sample day · carried, not deleted
+            </p>
           </div>
         </div>
       </section>

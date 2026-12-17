@@ -171,12 +171,14 @@ export default function DayFacts() {
       <section className="home-holds" aria-labelledby="home-pieces-title">
         <div className="home-inner">
           <header className="home-head">
-            <p className="home-kicker mono">What it holds</p>
+            <p className="home-kicker mono" data-reveal="small">
+              What it holds
+            </p>
             <div className="home-head-grid">
-              <h2 id="home-pieces-title">
+              <h2 id="home-pieces-title" data-reveal data-reveal-delay="60">
                 One day. <em>Every part of it.</em>
               </h2>
-              <p className="home-lead">
+              <p className="home-lead" data-reveal data-reveal-delay="120">
                 Dokkit is not a list with a calendar bolted on. Each surface exists to reduce what you
                 carry or to make a better decision about what fits.
               </p>
@@ -184,8 +186,13 @@ export default function DayFacts() {
           </header>
 
           <ul className="home-holds-grid">
-            {HOLDS.map((piece) => (
-              <li key={piece.no} className="home-hold">
+            {HOLDS.map((piece, index) => (
+              <li
+                key={piece.no}
+                className="home-hold"
+                data-reveal="card"
+                data-reveal-delay={(index % 3) * 80}
+              >
                 <div className="home-hold-copy">
                   <span className="home-piece-no mono">{piece.no} / 06</span>
                   <h3>{piece.name}</h3>
@@ -205,7 +212,7 @@ export default function DayFacts() {
             ))}
           </ul>
 
-          <Link href="/features" className="home-more">
+          <Link href="/features" className="home-more" data-reveal="small">
             Every surface ↗
           </Link>
         </div>
@@ -214,19 +221,27 @@ export default function DayFacts() {
       <section className="home-how" aria-labelledby="home-how-title">
         <div className="home-inner home-how-grid">
           <div className="home-how-copy">
-            <p className="home-kicker mono">How it works</p>
-            <h2 id="home-how-title">
+            <p className="home-kicker mono" data-reveal="small">
+              How it works
+            </p>
+            <h2 id="home-how-title" data-reveal data-reveal-delay="50">
               Capture. Today. <em>Done.</em>
             </h2>
-            <p className="home-lead">
+            <p className="home-lead" data-reveal data-reveal-delay="100">
               No setup ceremony. Put the day in, see what fits the hours you have, then close it
               honestly.
             </p>
 
             <ol className="home-steps">
-              {STEPS.map((step) => (
-                <li key={step.no}>
-                  <span className="home-step-no mono">{step.no}</span>
+              {STEPS.map((step, index) => (
+                <li key={step.no} data-reveal data-reveal-delay={index * 70}>
+                  <span
+                    className="home-step-no mono"
+                    data-reveal="pop"
+                    data-reveal-delay={index * 70 + 60}
+                  >
+                    {step.no}
+                  </span>
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
@@ -235,7 +250,7 @@ export default function DayFacts() {
               ))}
             </ol>
 
-            <Link href="/how-it-works" className="home-more">
+            <Link href="/how-it-works" className="home-more" data-reveal="small">
               See how it works ↗
             </Link>
           </div>
@@ -247,8 +262,11 @@ export default function DayFacts() {
               width={390}
               height={844}
               sizes="(max-width: 700px) 64vw, 250px"
+              reveal
             />
-            <p className="home-figure-label mono">Calendar · month and layers</p>
+            <p className="home-figure-label mono" data-reveal="small" data-reveal-delay="160">
+              Calendar · month and layers
+            </p>
           </div>
         </div>
       </section>
@@ -256,28 +274,32 @@ export default function DayFacts() {
       <section className="home-teams" aria-labelledby="home-teams-title">
         <div className="home-inner home-teams-layout">
           <div className="home-teams-copy">
-            <p className="home-kicker mono">Teams</p>
-            <h2 id="home-teams-title">
+            <p className="home-kicker mono" data-reveal="small">
+              Teams
+            </p>
+            <h2 id="home-teams-title" data-reveal data-reveal-delay="50">
               The day, shared <em>with the crew.</em>
             </h2>
-            <p className="home-lead">
+            <p className="home-lead" data-reveal data-reveal-delay="100">
               Send a task to someone on your team. It lands in their Today as an offer. They accept
               it, do it and report back, and both days stay true.
             </p>
 
             <ul className="home-team-points">
-              {TEAM_POINTS.map((point) => (
-                <li key={point}>{point}</li>
+              {TEAM_POINTS.map((point, index) => (
+                <li key={point} data-reveal="small" data-reveal-delay={index * 60}>
+                  {point}
+                </li>
               ))}
             </ul>
 
-            <Link href="/features" className="home-more">
+            <Link href="/features" className="home-more" data-reveal="small">
               All features ↗
             </Link>
           </div>
 
           <div className="home-team-phones">
-            <div>
+            <div data-reveal="device" data-reveal-delay="80">
               <PhoneFrame
                 src="/screenshots/task-card-phone.png"
                 alt="Dokkit Today on a phone, with a new task offer and Accept and Decline buttons"
@@ -287,7 +309,7 @@ export default function DayFacts() {
               />
               <p className="home-figure-label mono">New task offer</p>
             </div>
-            <div>
+            <div data-reveal="device" data-reveal-delay="200">
               <PhoneFrame
                 src="/screenshots/task-accepted-phone.png"
                 alt="Dokkit Today on a phone, with an accepted team task added to the morning list"
@@ -305,7 +327,7 @@ export default function DayFacts() {
         <div className="home-inner">
           <ul className="home-trust-grid">
             {TRUST.map((item, index) => (
-              <li key={item.title}>
+              <li key={item.title} data-reveal="card" data-reveal-delay={index * 70}>
                 <span className="home-trust-icon" aria-hidden="true">
                   <TrustIcon index={index} />
                 </span>
@@ -325,13 +347,17 @@ export default function DayFacts() {
       <section className="day-close close-band" id="close">
         <div className="home-inner">
           <div className="day-close-top">
-            <p className="day-close-kicker mono">The close</p>
-            <h2>Start with the day you have.</h2>
-            <p className="day-close-lede">
+            <p className="day-close-kicker mono" data-reveal="small">
+              The close
+            </p>
+            <h2 data-reveal data-reveal-delay="50">
+              Start with the day you have.
+            </h2>
+            <p className="day-close-lede" data-reveal data-reveal-delay="100">
               Capture the mess once. See what fits the hours you really have. Let what does not fit
               carry, with a reason.
             </p>
-            <div className="day-close-actions">
+            <div className="day-close-actions" data-reveal data-reveal-delay="150">
               <AppLink className="btn btn-steel">Try Dokkit</AppLink>
               <Link href="/how-it-works" className="day-close-link">
                 See how it works ↗
@@ -339,7 +365,7 @@ export default function DayFacts() {
             </div>
           </div>
 
-          <div className="day-questions" id="faq">
+          <div className="day-questions" id="faq" data-reveal data-reveal-delay="80">
             <div>
               <p className="day-close-kicker mono">No mystery</p>
               <h3>Built for real work.</h3>

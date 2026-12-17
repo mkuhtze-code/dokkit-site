@@ -1,0 +1,240 @@
+/* ------------------------------------------------------------------
+   Scroll motion
+   One quiet system for the whole site. Content is visible by default:
+   hidden start states and reveal animations exist only when the inline
+   head script sets html[data-motion='on'] (IntersectionObserver present,
+   no reduced-motion request, not a legal page). The controller lives in
+   components/site/ScrollReveal.tsx and adds .is-in once per element.
+   Only opacity and transform move, so reading position never shifts.
+   ------------------------------------------------------------------ */
+
+@keyframes dk-reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 12px), 0) scale(var(--reveal-s, 1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-motion='on'] [data-reveal] {
+  --reveal-y: 12px;
+  --reveal-s: 1;
+  --reveal-dur: 420ms;
+}
+
+html[data-motion='on'] [data-reveal='small'] {
+  --reveal-y: 8px;
+  --reveal-dur: 320ms;
+}
+
+html[data-motion='on'] [data-reveal='card'] {
+  --reveal-y: 12px;
+  --reveal-s: 0.985;
+  --reveal-dur: 480ms;
+}
+
+html[data-motion='on'] [data-reveal='device'] {
+  --reveal-y: 16px;
+  --reveal-s: 0.985;
+  --reveal-dur: 520ms;
+}
+
+html[data-motion='on'] [data-reveal='pop'] {
+  --reveal-y: 0px;
+  --reveal-s: 0.82;
+  --reveal-dur: 300ms;
+}
+
+html[data-motion='on'] [data-reveal='quote'] {
+  --reveal-y: 14px;
+  --reveal-dur: 500ms;
+}
+
+html[data-motion='on'] [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0) scale(var(--reveal-s));
+}
+
+html[data-motion='on'] [data-reveal].is-in {
+  animation: dk-reveal-rise var(--reveal-dur) var(--dk-ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+/* Pull quote: a hairline steel rule draws in from the left. */
+html[data-motion='on'] .pg-pull[data-reveal] {
+  position: relative;
+}
+
+html[data-motion='on'] .pg-pull[data-reveal]::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--steel), transparent 72%);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--dk-ease-out) 120ms;
+}
+
+html[data-motion='on'] .pg-pull[data-reveal].is-in::before {
+  transform: scaleX(1);
+}
+
+/* Capacity ring: the arc draws from empty to its real value once. */
+html[data-motion='on'] [data-reveal-ring]:not(.is-in) .capacity-ring__progress {
+  stroke-dashoffset: var(--ring-full, 232);
+}
+
+html[data-motion='on'] [data-reveal-ring].is-in .capacity-ring__progress {
+  transition: stroke-dashoffset 620ms var(--dk-ease-out) 120ms;
+}
+
+/* Hero day tabs: one steel underline slides to the section in view. */
+.home-hero-tabs {
+  position: relative;
+}
+
+.home-hero-tab-mark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - 16px) / 3);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--steel);
+  pointer-events: none;
+  transform: translateX(calc(var(--active, 0) * (100% + 8px)));
+  transition: transform 240ms var(--dk-ease-out);
+}
+
+@media (max-width: 760px) {
+  .home-hero-tab-mark {
+    width: calc((100% - 12px) / 3);
+    transform: translateX(calc(var(--active, 0) * (100% + 6px)));
+  }
+}
+
+/* Feature explorer: the active bar slides between tabs on desktop. */
+.fx-marker {
+  display: none;
+}
+
+html[data-motion='on'] .fx-list {
+  position: relative;
+}
+
+html[data-motion='on'] .fx-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 3px;
+  height: var(--fx-h, 0px);
+  border-radius: 3px;
+  background: var(--steel);
+  pointer-events: none;
+  transform: translateY(var(--fx-y, 0px));
+  transition: transform 220ms var(--dk-ease-out), height 220ms var(--dk-ease-out);
+}
+
+html[data-motion='on'] .fx-tab.is-active {
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  html[data-motion='on'] .fx-marker {
+    display: none;
+  }
+}
+
+/* On-load entry for the homepage device stage and subpage covers. */
+@keyframes dk-enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dk-stage-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.home-hero-laptop {
+  animation: dk-stage-settle 560ms var(--dk-ease-out) 100ms both;
+}
+
+.home-hero-phone {
+  animation: dk-stage-settle 560ms var(--dk-ease-out) 190ms both;
+}
+
+.home-hero-caption {
+  animation: dk-enter-rise 420ms var(--dk-ease-out) 300ms both;
+}
+
+.pg-enter {
+  animation: dk-enter-rise 420ms var(--dk-ease-out) both;
+}
+
+.pg-hero-grid > .pg-enter:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.pg-hero-grid > .pg-enter:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.pg-hero-grid > .pg-enter:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* Guards ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion='on'] [data-reveal]:not(.is-in),
+  html[data-motion='on'] [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  html[data-motion='on'] .pg-pull[data-reveal]::before {
+    display: none;
+  }
+
+  .home-hero-laptop,
+  .home-hero-phone,
+  .home-hero-caption,
+  .pg-enter {
+    animation: none;
+  }
+
+  .home-hero-tab-mark,
+  .fx-marker {
+    transition: none;
+  }
+}
+
+@media print {
+  html[data-motion='on'] [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

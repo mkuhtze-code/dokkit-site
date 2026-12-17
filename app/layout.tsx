@@ -3,11 +3,16 @@ import { Inter, JetBrains_Mono, Space_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/site/SiteChrome';
 import SiteHeader from '@/components/site/SiteHeader';
 import CommandPalette from '@/components/site/CommandPalette';
+import ScrollReveal from '@/components/site/ScrollReveal';
 import './dokkit-tokens.css';
 import './globals.css';
 import './bar.css';
 import './ring.css';
 import './pages.css';
+import './motion.css';
+
+/** Runs before first paint. Sets data-motion only when scroll reveals can run. */
+const MOTION_SCRIPT = `(function(){try{if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!['/privacy','/terms'].some(function(p){return location.pathname===p||location.pathname.indexOf(p+'/')===0})){document.documentElement.dataset.motion='on'}}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({
@@ -61,11 +66,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+      </head>
       <body>
         <SiteHeader />
         {children}
         <SiteFooter />
         <CommandPalette />
+        <ScrollReveal />
       </body>
     </html>
   );

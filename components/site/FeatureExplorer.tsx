@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import PeriodBoardDemo from './PeriodBoardDemo';
 import ThinkingDemo from './ThinkingDemo';
 import ReshuffleDemo from './ReshuffleDemo';
@@ -119,8 +119,30 @@ function Demo({ kind }: { kind: DemoKey }) {
 export default function FeatureExplorer() {
   const [activeId, setActiveId] = useState<(typeof features)[number]['id']>('today');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
   const active = features.find((feature) => feature.id === activeId) ?? features[0];
-  const position = features.findIndex((feature) => feature.id === active.id) + 1;
+  const activeIndex = features.findIndex((feature) => feature.id === active.id);
+  const position = activeIndex + 1;
+
+  // Keep the sliding active bar on the selected tab (desktop only; hidden on the phone strip).
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const tab = tabRefs.current[activeIndex];
+      if (!tab) return;
+      list.style.setProperty('--fx-y', `${tab.offsetTop}px`);
+      list.style.setProperty('--fx-h', `${tab.offsetHeight}px`);
+    };
+    update();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(list);
+    window.addEventListener('resize', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [activeIndex]);
 
   const moveTo = (index: number) => {
     const nextIndex = (index + features.length) % features.length;
@@ -146,7 +168,14 @@ export default function FeatureExplorer() {
 
   return (
     <div className="fx">
-      <div className="fx-list" role="tablist" aria-label="Dokkit features" aria-orientation="vertical">
+      <div
+        ref={listRef}
+        className="fx-list"
+        role="tablist"
+        aria-label="Dokkit features"
+        aria-orientation="vertical"
+      >
+        <span className="fx-marker" aria-hidden="true" />
         {features.map((feature, index) => {
           const selected = feature.id === active.id;
           return (

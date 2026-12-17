@@ -67,6 +67,7 @@ export default function PeriodBoardDemo() {
           progress={SAMPLE_DAY_CAPACITY.progress}
           state={SAMPLE_DAY_CAPACITY.state}
           label={SAMPLE_DAY_CAPACITY.ringLabel}
+          revealOnView
         />
       </header>
 

@@ -9,6 +9,7 @@ type CapacityRingProps = {
   state: 'available' | 'over';
   label: string;
   className?: string;
+  revealOnView?: boolean;
 };
 
 /**
@@ -16,7 +17,7 @@ type CapacityRingProps = {
  * period demo: same 88 viewBox, centre, stroke and radius as
  * TodayCapacityGauge. The arc only draws from a finite ratio.
  */
-export default function CapacityRing({ progress, state, label, className = '' }: CapacityRingProps) {
+export default function CapacityRing({ progress, state, label, className = '', revealOnView = false }: CapacityRingProps) {
   const ratio = Number.isFinite(progress) ? Math.max(0, Math.min(progress, 1)) : 0;
   const kicker = state === 'over' ? 'OVER' : 'TIME';
   const stateName = state === 'over' ? 'over capacity' : 'available';
@@ -27,6 +28,8 @@ export default function CapacityRing({ progress, state, label, className = '' }:
       role="img"
       aria-label={`Capacity: ${stateName}. ${label}`}
       data-capacity-state={state}
+      data-reveal-ring={revealOnView ? '' : undefined}
+      style={{ '--ring-full': RING_CIRCUMFERENCE } as React.CSSProperties}
     >
       <svg className="capacity-ring__ring" viewBox={`0 0 ${DIAL_SIZE} ${DIAL_SIZE}`} aria-hidden="true">
         <circle

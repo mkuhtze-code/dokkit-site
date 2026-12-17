@@ -25,14 +25,20 @@ export default function FaqPage() {
     >
       <section className="pg-section" id="questions">
         <div className="pg-section-head">
-          <p className="pg-section-no">01 — 13</p>
+          <p className="pg-section-no" data-reveal="small">
+            01 — 13
+          </p>
           <div>
-            <h2>Ask it plainly. <em>Answered the same way.</em></h2>
-            <p>No sales copy. If something is not built yet, it says so.</p>
+            <h2 data-reveal data-reveal-delay="50">
+              Ask it plainly. <em>Answered the same way.</em>
+            </h2>
+            <p data-reveal data-reveal-delay="100">
+              No sales copy. If something is not built yet, it says so.
+            </p>
           </div>
         </div>
         <FaqExplorer />
-        <p className="pg-note pg-note--after">
+        <p className="pg-note pg-note--after" data-reveal="small">
           <b>Still unsure?</b>
           <span>
             Write to <a href="mailto:support@dokkit.space">support@dokkit.space</a>. A person

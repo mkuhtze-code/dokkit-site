@@ -53,7 +53,7 @@ export function PageCta({
   copy = 'Capture the mess once. See what fits. Let the plan stay honest as the day changes.',
 }: Readonly<{ title?: string; copy?: string }>) {
   return (
-    <section className="pg-cta">
+    <section className="pg-cta close-band">
       <div className="pg-cta-inner">
         <p className="pg-eyebrow">
           <span>→</span>

@@ -1,11 +1,6 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
 import DayBar from './DayBar';
 
-/** The shared site bar. The homepage mounts the same bar inside the day stage. */
+/** The shared site bar, mounted once in the root layout for every page. */
 export default function SiteHeader() {
-  const pathname = usePathname();
-  if (pathname === '/') return null;
   return <DayBar />;
 }

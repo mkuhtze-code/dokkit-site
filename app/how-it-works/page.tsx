@@ -64,7 +64,7 @@ export default function HowItWorksPage() {
         { href: '#learn', label: 'Learn' },
       ]}
     >
-      <section className="pg-section" id="the-day">
+      <section className="pg-section pg-section--statement" id="the-day">
         <div className="pg-section-head">
           <p className="pg-section-no">The idea</p>
           <div>
@@ -81,7 +81,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="pg-section" id="capture">
+      <section className="pg-section" id="loop">
         <div className="pg-section-head">
           <p className="pg-section-no">01 — 05</p>
           <div>
@@ -109,7 +109,7 @@ export default function HowItWorksPage() {
         })}
       </section>
 
-      <section className="pg-section">
+      <section className="pg-section pg-section--statement">
         <div className="pg-section-head">
           <p className="pg-section-no">The principle</p>
           <div>

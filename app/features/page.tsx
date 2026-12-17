@@ -37,7 +37,7 @@ export default function FeaturesPage() {
         <FeatureExplorer />
       </section>
 
-      <section className="pg-section">
+      <section className="pg-section pg-section--statement">
         <div className="pg-section-head">
           <p className="pg-section-no">Roadmap</p>
           <div>

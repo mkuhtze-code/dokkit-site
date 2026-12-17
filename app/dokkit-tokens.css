@@ -79,4 +79,26 @@
   --dk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dk-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
   --dk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Site layout roles, shared by the bar, sections, close band and footer. */
+  --site-max: 1180px;
+  --site-gutter: 18px;
+  --site-bar-h: 56px;
+  --site-section-y: clamp(3.5rem, 7.5vw, 6.5rem);
+  --site-section-y-tight: clamp(2.5rem, 5vw, 4.5rem);
+  --dk-radius-control: var(--dk-radius-sm);
+  --dk-radius-overlay: var(--dk-radius-md);
+  --dk-radius-card: var(--dk-radius-lg);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --site-gutter: 32px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --site-bar-h: 64px;
+  }
 }

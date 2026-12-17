@@ -370,7 +370,7 @@ export default function DayFacts() {
         </div>
       </section>
 
-      <section className="day-close" id="close">
+      <section className="day-close close-band" id="close">
         <div className="home-inner">
           <div className="day-close-top">
             <p className="day-close-kicker mono">The close</p>
@@ -380,7 +380,7 @@ export default function DayFacts() {
               carry, with a reason.
             </p>
             <div className="day-close-actions">
-              <AppLink className="btn">Try Dokkit</AppLink>
+              <AppLink className="btn btn-steel">Try Dokkit</AppLink>
               <Link href="/how-it-works" className="day-close-link">
                 See how it works ↗
               </Link>

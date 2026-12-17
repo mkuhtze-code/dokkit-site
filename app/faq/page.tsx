@@ -32,7 +32,7 @@ export default function FaqPage() {
           </div>
         </div>
         <FaqExplorer />
-        <p className="pg-note" style={{ marginTop: '2rem' }}>
+        <p className="pg-note pg-note--after">
           <b>Still unsure?</b>
           <span>
             Write to <a href="mailto:support@dokkit.space">support@dokkit.space</a>. A person

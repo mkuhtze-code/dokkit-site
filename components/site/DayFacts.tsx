@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { AppLink } from './SiteChrome';
-import { LaptopFrame, PhoneFrame } from './DeviceFrames';
+import { PhoneFrame } from './DeviceFrames';
 import { questions } from './faq-questions';
 
 type Shot = {
@@ -164,58 +164,10 @@ function TrustIcon({ index }: { index: number }) {
   );
 }
 
-/** The lower half of the homepage: the real app, what it holds, how it works, teams, trust and the close. */
+/** The lower half of the homepage: what it holds, how it works, teams, trust and the close. */
 export default function DayFacts() {
   return (
     <>
-      <section className="home-showcase" aria-labelledby="home-showcase-title">
-        <div className="home-inner">
-          <header className="home-head">
-            <p className="home-kicker mono">The real app</p>
-            <div className="home-head-grid">
-              <h2 id="home-showcase-title">
-                The day on your desk. <em>And in your hand.</em>
-              </h2>
-              <p className="home-lead">
-                Real screens from Dokkit, not mock-ups. The same day, the same capacity and the same
-                rail, sized for the desk and for the phone in your pocket.
-              </p>
-            </div>
-          </header>
-
-          <div className="home-showcase-stage">
-            <LaptopFrame
-              className="home-showcase-laptop"
-              src="/screenshots/today-desktop.png"
-              alt="Dokkit Today screen on a laptop, with the capacity ring, committed time and the day's work"
-              width={1440}
-              height={900}
-              sizes="(max-width: 700px) 92vw, (max-width: 1180px) 76vw, 900px"
-            />
-            <PhoneFrame
-              className="home-showcase-phone"
-              src="/screenshots/today-phone.png"
-              alt="Dokkit Today screen on a phone, showing time left, the day rail and the Capture button"
-              width={360}
-              height={800}
-              sizes="(max-width: 700px) 190px, 190px"
-            />
-          </div>
-
-          <ul className="home-showcase-notes">
-            <li>
-              <span className="mono">01</span> Today, desktop
-            </li>
-            <li>
-              <span className="mono">02</span> Today, phone
-            </li>
-            <li>
-              <span className="mono">03</span> One day, both screens
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <section className="home-holds" aria-labelledby="home-pieces-title">
         <div className="home-inner">
           <header className="home-head">

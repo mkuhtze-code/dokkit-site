@@ -171,7 +171,6 @@
 
 /* --------------------------------------------------- Lower homepage blocks */
 
-.home-showcase,
 .home-holds,
 .home-how,
 .home-teams,
@@ -181,11 +180,6 @@
   color: var(--ink);
 }
 
-.home-showcase {
-  overflow-x: clip;
-}
-
-.home-showcase,
 .home-holds,
 .home-how,
 .home-teams {
@@ -225,7 +219,6 @@
   gap: clamp(16px, 3vw, 40px);
 }
 
-.home-showcase h2,
 .home-holds h2,
 .home-how h2,
 .home-teams h2 {
@@ -237,7 +230,6 @@
   line-height: 1.02;
 }
 
-.home-showcase h2 em,
 .home-holds h2 em,
 .home-how h2 em,
 .home-teams h2 em {
@@ -269,51 +261,6 @@
 .home-more:hover {
   border-color: var(--steel);
   color: var(--ink);
-}
-
-/* Showcase ----------------------------------------------------------- */
-
-.home-showcase-stage {
-  position: relative;
-  padding-bottom: clamp(32px, 5vw, 56px);
-}
-
-.home-showcase-laptop {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.home-showcase-phone {
-  position: absolute;
-  right: clamp(4px, 4vw, 64px);
-  bottom: 0;
-  z-index: 2;
-  width: clamp(120px, 16vw, 180px);
-}
-
-.home-showcase-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 18px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 12px;
-  list-style: none;
-}
-
-.home-showcase-notes li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.home-showcase-notes .mono {
-  color: var(--steel);
-  font-size: 10px;
-  letter-spacing: 0.08em;
 }
 
 /* What it holds ------------------------------------------------------ */
@@ -646,25 +593,6 @@
     font-size: clamp(1.75rem, 7.4vw, 2.35rem);
   }
 
-  .home-showcase-laptop {
-    width: 92%;
-  }
-
-  .home-showcase-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding-bottom: 0;
-  }
-
-  .home-showcase-phone {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: min(190px, 48vw);
-  }
-
   .home-holds-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -706,10 +634,6 @@
 }
 
 @media (max-width: 380px) {
-  .home-showcase-phone {
-    width: 170px;
-  }
-
   .home-hold {
     gap: 12px;
     padding: 14px;

@@ -1,4 +1,4 @@
-import type { DayItem } from './DayContext';
+import type { DayItem } from './day-sample';
 
 /** The working day the rail shows: 09:00 to 18:00. */
 export const DAY_START = 9 * 60;

@@ -118,10 +118,8 @@ export default function DayBar() {
 
   useEffect(() => {
     const closeForRoute = () => setOpen(false);
-    window.addEventListener('dokkit:handoff', closeForRoute);
     window.addEventListener('popstate', closeForRoute);
     return () => {
-      window.removeEventListener('dokkit:handoff', closeForRoute);
       window.removeEventListener('popstate', closeForRoute);
     };
   }, []);

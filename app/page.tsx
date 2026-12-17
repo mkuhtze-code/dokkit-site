@@ -1,16 +1,15 @@
-import DayProvider from '@/components/site/DayContext';
-import DayStage from '@/components/site/DayStage';
+import HomeHero from '@/components/site/HomeHero';
+import DayStory from '@/components/site/DayStory';
 import DayFacts from '@/components/site/DayFacts';
-import './day.css';
 import './showcase.css';
+import './home.css';
 
 export default function Home() {
   return (
-    <DayProvider>
-      <main className="day-page">
-        <DayStage />
-        <DayFacts />
-      </main>
-    </DayProvider>
+    <main className="day-page">
+      <HomeHero />
+      <DayStory />
+      <DayFacts />
+    </main>
   );
 }

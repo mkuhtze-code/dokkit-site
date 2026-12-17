@@ -1,7 +1,3 @@
-'use client';
-
-import { createContext, useContext, type ReactNode } from 'react';
-
 export type PeriodId = 'morning' | 'midday' | 'afternoon' | 'evening';
 
 export type DayItem = {
@@ -74,20 +70,4 @@ export function formatClock(total: number) {
   const hours = Math.floor(mins / 60);
   const rest = mins % 60;
   return `${String(hours).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
-}
-
-type DayContextValue = { items: DayItem[] };
-
-const DayContext = createContext<DayContextValue | null>(null);
-
-const VALUE: DayContextValue = { items: FIXED_DAY };
-
-export default function DayProvider({ children }: { children: ReactNode }) {
-  return <DayContext.Provider value={VALUE}>{children}</DayContext.Provider>;
-}
-
-export function useDay() {
-  const context = useContext(DayContext);
-  if (!context) throw new Error('useDay must be used inside DayProvider');
-  return context;
 }

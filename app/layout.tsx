@@ -3,12 +3,10 @@ import { Inter, JetBrains_Mono, Space_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/site/SiteChrome';
 import SiteHeader from '@/components/site/SiteHeader';
 import CommandPalette from '@/components/site/CommandPalette';
-import DayTransitions from '@/components/site/DayTransitions';
 import './dokkit-tokens.css';
 import './globals.css';
 import './bar.css';
 import './ring.css';
-import './handoff.css';
 import './pages.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -68,7 +66,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <SiteFooter />
         <CommandPalette />
-        <DayTransitions />
       </body>
     </html>
   );

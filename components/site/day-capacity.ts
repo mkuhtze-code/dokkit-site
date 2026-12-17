@@ -1,4 +1,4 @@
-import { FIXED_DAY, formatMinutes } from './DayContext';
+import { FIXED_DAY, formatMinutes } from './day-sample';
 import { DAY_MINUTES, layoutDay, type DayLayout } from './day-plan';
 
 export type DayCapacity = {

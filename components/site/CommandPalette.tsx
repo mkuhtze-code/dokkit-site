@@ -16,9 +16,9 @@ type Action = {
 };
 
 const SECTION_LINKS: { id: string; label: string; hint: string; keywords: string }[] = [
-  { id: 'arrive', label: 'The day, already running', hint: 'Chapter 01', keywords: 'start top beginning arrive capture home' },
-  { id: 'holds', label: '9:00 is 9:00', hint: 'Chapter 02', keywords: 'fixed time anchor commitment holds' },
-  { id: 'tomorrow', label: 'What does not fit carries', hint: 'Chapter 03', keywords: 'carry tomorrow over overflow nothing lost' },
+  { id: 'arrive', label: 'The day, already running', hint: 'Home · Capture', keywords: 'start top beginning arrive capture home' },
+  { id: 'holds', label: '9:00 is 9:00', hint: 'Home · Holds', keywords: 'fixed time anchor commitment holds' },
+  { id: 'tomorrow', label: 'What does not fit carries', hint: 'Home · Carry', keywords: 'carry tomorrow over overflow nothing lost' },
   { id: 'faq', label: 'Questions and answers', hint: 'Home FAQ', keywords: 'faq questions answers home' },
   { id: 'close', label: 'Know what fits', hint: 'Close', keywords: 'close try start sign up' },
 ];
@@ -139,7 +139,6 @@ export default function CommandPalette() {
         (event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey);
 
       if (isPaletteKey || (event.key === '/' && !typing)) {
-        if (document.body.classList.contains('day-film')) return;
         event.preventDefault();
         setOpen(true);
         return;
@@ -152,7 +151,6 @@ export default function CommandPalette() {
     };
 
     const onRequest = () => {
-      if (document.body.classList.contains('day-film')) return;
       setOpen(true);
     };
 

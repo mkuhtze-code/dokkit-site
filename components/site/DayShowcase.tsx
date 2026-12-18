@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import DayRail from './DayRail';
 import CapacityRing from './CapacityRing';
 import { WindowFrame } from './DeviceFrames';
@@ -35,42 +35,89 @@ const STEPS = [
 
 /**
  * The build-up section: the real Today window sits on a sticky stage while
- * the three steps scroll past. Whichever step is in the middle of the screen
- * lights its layer of the app: capture in, fit on the rail, carry to tomorrow.
+ * the three steps scroll past. Whichever step is at the reading line lights
+ * its layer of the app: capture in, fit on the rail, carry to tomorrow.
  * Nothing is pinned by script and no scroll position is taken over.
  */
 export default function DayShowcase() {
   const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
-    const nodes = STEPS.map((step) => document.getElementById(`wow-step-${step.id}`)).filter(
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    if (!section || !sticky) return;
+    const steps = STEPS.map((step) => document.getElementById(`wow-step-${step.id}`)).filter(
       (node): node is HTMLElement => Boolean(node)
     );
-    if (!nodes.length) return;
+    if (!steps.length) return;
 
-    let observer: IntersectionObserver;
-    try {
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const index = STEPS.findIndex((step) => `wow-step-${step.id}` === entry.target.id);
-            if (index >= 0) setActive(index);
-          }
-        },
-        { rootMargin: '-42% 0px -42% 0px', threshold: 0 }
-      );
-    } catch {
-      return;
-    }
+    let frame = 0;
+    let last = -1;
 
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const measure = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const narrow = window.matchMedia('(max-width: 980px)').matches;
+      const stickyRect = sticky.getBoundingClientRect();
+      section.style.setProperty('--wow-sticky-h', `${Math.round(stickyRect.height)}px`);
+
+      // The reading line sits in the middle of the space the sticky stage
+      // leaves free. On desktop the stage is a side column, so it is the
+      // middle of the viewport.
+      let line = vh * 0.5;
+      if (narrow) {
+        if (stickyRect.height >= vh * 0.8) {
+          // Tall stage on a short screen (landscape phone): read near the bottom.
+          line = vh * 0.8;
+        } else {
+          const bottom = Math.min(vh, Math.max(0, stickyRect.bottom));
+          line = bottom + (vh - bottom) / 2;
+        }
+      }
+
+      let next = 0;
+      let best = Infinity;
+      let found = false;
+      steps.forEach((step, index) => {
+        const rect = step.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom >= line) {
+          next = index;
+          found = true;
+          return;
+        }
+        if (found) return;
+        const distance = Math.min(Math.abs(rect.top - line), Math.abs(rect.bottom - line));
+        if (distance < best) {
+          best = distance;
+          next = index;
+        }
+      });
+
+      if (next !== last) {
+        last = next;
+        setActive(next);
+      }
+    };
+
+    const request = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    request();
+
+    return () => {
+      window.removeEventListener('scroll', request);
+      window.removeEventListener('resize', request);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
-    <section className="day-wow" aria-labelledby="day-wow-title">
+    <section ref={sectionRef} className="day-wow" aria-labelledby="day-wow-title">
       <span className="day-wow-glow day-wow-glow--one" aria-hidden="true" />
       <span className="day-wow-glow day-wow-glow--two" aria-hidden="true" />
       <div className="home-inner day-wow-intro">
@@ -89,10 +136,10 @@ export default function DayShowcase() {
       </div>
 
       <div className="home-inner day-wow-track" data-scene="sticky">
-        <div className="day-wow-sticky">
+        <div ref={stickyRef} className="day-wow-sticky">
           <div className="day-wow-stage" data-active={STEPS[active].id}>
             <span className="day-wow-floor" aria-hidden="true" />
-            <div className="day-wow-window px-layer" style={{ '--speed': '18px' } as React.CSSProperties}>
+            <div className="day-wow-window px-layer">
               <WindowFrame
                 src="/screenshots/today-desktop.png"
                 alt="Dokkit Today on a desktop window, with the capacity ring, committed time and the morning list"
@@ -104,53 +151,55 @@ export default function DayShowcase() {
               />
             </div>
 
-            <div className="wow-layer wow-layer--capture" data-show={active === 0 ? 'true' : 'false'} aria-hidden="true">
-              <span className="wow-dot" />
-              <div className="wow-capture-copy">
-                <span className="wow-label mono">Capture</span>
-                <span className="wow-typed">
-                  Call Michael
-                  <i className="mono">30m · Midday</i>
+            <div className="wow-layers">
+              <div className="wow-layer wow-layer--capture" data-show={active === 0 ? 'true' : 'false'} aria-hidden="true">
+                <span className="wow-dot" />
+                <div className="wow-capture-copy">
+                  <span className="wow-label mono">Capture</span>
+                  <span className="wow-typed">
+                    Call Michael
+                    <i className="mono">30m · Midday</i>
+                  </span>
+                </div>
+                <span className="wow-caret" />
+              </div>
+
+              <div className="wow-layer wow-layer--fit" data-show={active === 1 ? 'true' : 'false'} aria-hidden="true">
+                <div className="wow-fit-head">
+                  <span className="wow-label mono">The day rail</span>
+                  <span className="mono">09:00 — 18:00</span>
+                </div>
+                <DayRail blocks={layout.blocks} compact />
+                <div className="wow-fit-foot">
+                  <CapacityRing
+                    progress={capacity.progress}
+                    state={capacity.state}
+                    label={capacity.ringLabel}
+                    revealOnView
+                  />
+                  <span className="wow-fit-copy mono">
+                    {formatMinutes(capacity.committedMinutes)} committed
+                    <br />
+                    {formatMinutes(capacity.workdayLeftMinutes)} left of {formatMinutes(DAY_MINUTES)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="wow-layer wow-layer--carry" data-show={active === 2 ? 'true' : 'false'} aria-hidden="true">
+                <span className="wow-label mono">↧ To tomorrow</span>
+                <strong className="wow-carry-total">{formatMinutes(capacity.carriedMinutes)}</strong>
+                <ul>
+                  {carried.slice(0, 2).map((block) => (
+                    <li key={block.id}>
+                      <span className="mono">{formatMinutes(block.mins)}</span>
+                      {block.title}
+                    </li>
+                  ))}
+                </ul>
+                <span className="wow-carry-foot mono">
+                  {carried.length} carried · first in tomorrow
                 </span>
               </div>
-              <span className="wow-caret" />
-            </div>
-
-            <div className="wow-layer wow-layer--fit" data-show={active === 1 ? 'true' : 'false'} aria-hidden="true">
-              <div className="wow-fit-head">
-                <span className="wow-label mono">The day rail</span>
-                <span className="mono">09:00 — 18:00</span>
-              </div>
-              <DayRail blocks={layout.blocks} compact />
-              <div className="wow-fit-foot">
-                <CapacityRing
-                  progress={capacity.progress}
-                  state={capacity.state}
-                  label={capacity.ringLabel}
-                  revealOnView
-                />
-                <span className="wow-fit-copy mono">
-                  {formatMinutes(capacity.committedMinutes)} committed
-                  <br />
-                  {formatMinutes(capacity.workdayLeftMinutes)} left of {formatMinutes(DAY_MINUTES)}
-                </span>
-              </div>
-            </div>
-
-            <div className="wow-layer wow-layer--carry" data-show={active === 2 ? 'true' : 'false'} aria-hidden="true">
-              <span className="wow-label mono">↧ To tomorrow</span>
-              <strong className="wow-carry-total">{formatMinutes(capacity.carriedMinutes)}</strong>
-              <ul>
-                {carried.slice(0, 2).map((block) => (
-                  <li key={block.id}>
-                    <span className="mono">{formatMinutes(block.mins)}</span>
-                    {block.title}
-                  </li>
-                ))}
-              </ul>
-              <span className="wow-carry-foot mono">
-                {carried.length} carried · first in tomorrow
-              </span>
             </div>
 
             <div className="wow-steps-mini mono" aria-hidden="true">

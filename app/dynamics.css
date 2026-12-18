@@ -468,8 +468,16 @@ html[data-motion='on'] .day-wow-glow--two {
 }
 
 .day-wow-window {
+  --speed: 18px;
   position: relative;
   z-index: 1;
+}
+
+/* On desktop the layer wrapper is invisible to layout, so the floating
+   cards stay positioned against the stage. On phones it becomes the detail
+   card under the window. */
+.wow-layers {
+  display: contents;
 }
 
 html[data-motion='on'] .day-wow-window .dk-window {
@@ -804,23 +812,41 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
 @media (max-width: 980px) {
   .day-wow-track {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: 0;
   }
 
   .day-wow-sticky {
     z-index: 2;
     top: calc(var(--site-bar-h) + 6px);
     padding: 8px 0 12px;
-    background: linear-gradient(180deg, #05070f 84%, rgba(5, 7, 15, 0));
+    background: #05070f;
+  }
+
+  /* Soft edge so the next step fades in under the pinned stage. */
+  .day-wow-sticky::after {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 28px;
+    background: linear-gradient(180deg, #05070f, rgba(5, 7, 15, 0));
+    content: "";
+    pointer-events: none;
   }
 
   .day-wow-stage {
-    padding: 8px 0 30px;
+    padding: 0;
   }
 
+  .day-wow-floor {
+    bottom: 14%;
+  }
+
+  /* Each step fills the free space under the pinned stage, so its text sits
+     right there while the step is active. */
   .day-wow-step {
-    min-height: 46vh;
-    padding: 5vh 0;
+    min-height: max(190px, calc(100svh - var(--site-bar-h) - var(--wow-sticky-h, 430px) - 6px));
+    padding: 0;
   }
 
   .wow-layer {
@@ -831,19 +857,19 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   .wow-layer--capture {
     top: 10%;
     left: 0;
-    width: 64%;
+    width: 58%;
   }
 
   .wow-layer--fit {
-    right: -2%;
+    right: 0;
     bottom: 0;
-    width: 58%;
+    width: 52%;
   }
 
   .wow-layer--carry {
     left: 0;
     bottom: 1%;
-    width: 62%;
+    width: 56%;
   }
 
   .wow-layer--fit .day-rail {
@@ -871,17 +897,166 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   }
 }
 
-@media (max-width: 420px) {
-  .wow-layer--capture {
-    width: 72%;
+/* Phones (and short landscape screens): the window stays clean and the
+   active layer becomes a detail card right under it. Nothing overlaps. */
+@media (max-width: 640px), (max-width: 980px) and (max-height: 560px) {
+  .day-wow-window {
+    --speed: 0px;
   }
 
-  .wow-typed {
-    font-size: 12px;
+  html[data-motion='on'] .day-wow-window .dk-window {
+    transform:
+      perspective(1500px)
+      rotateX(calc((0.5 - var(--scene-p, 0.5)) * 5deg))
+      rotateY(calc((0.5 - var(--scene-p, 0.5)) * -4deg));
+  }
+
+  .wow-layers {
+    position: relative;
+    display: grid;
+    min-height: 180px;
+    margin-top: 10px;
+  }
+
+  .wow-layer {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    padding: 12px 14px;
+    border-radius: 14px;
+    rotate: none;
+  }
+
+  .wow-layer--capture {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wow-layer--fit {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .wow-layer--carry {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+  }
+
+  .wow-layer--fit .day-rail {
+    --rail-h: 72px;
+  }
+
+  .wow-fit-head {
+    margin-bottom: 8px;
   }
 
   .wow-fit-head span:last-child {
+    display: inline;
+  }
+
+  .wow-fit-foot {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .wow-fit-foot .capacity-ring {
+    --ring-size: 40px;
+  }
+
+  .wow-fit-copy {
+    font-size: 9px;
+  }
+
+  .wow-carry-total {
+    font-size: 20px;
+  }
+
+  .wow-layer--carry ul {
+    margin-top: 4px;
+    padding-top: 6px;
+  }
+
+  .wow-layer--carry ul li:nth-child(n + 2) {
+    display: flex;
+  }
+
+  .wow-carry-foot {
+    font-size: 8px;
+  }
+
+  .wow-typed {
+    font-size: 13px;
+  }
+
+  .day-wow-step {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .day-wow-step-rail {
+    min-height: 96px;
+  }
+
+  .day-wow-step p:not(.day-wow-step-no) {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+/* Short phones: trim the stage so the step text still fits under it. */
+@media (max-width: 640px) and (max-height: 720px), (max-width: 980px) and (max-height: 560px) {
+  .day-wow-sticky {
+    padding: 6px 0;
+  }
+
+  .wow-layers {
+    min-height: 150px;
+    margin-top: 8px;
+  }
+
+  .wow-layer {
+    padding: 10px 12px;
+  }
+
+  .wow-layer--fit .day-rail {
+    --rail-h: 54px;
+  }
+
+  .wow-fit-head {
+    margin-bottom: 6px;
+  }
+
+  .wow-fit-foot {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .wow-fit-foot .capacity-ring {
+    --ring-size: 36px;
+  }
+
+  .day-wow-step {
+    min-height: max(150px, calc(100svh - var(--site-bar-h) - var(--wow-sticky-h, 430px) - 6px));
+  }
+}
+
+/* Landscape phones: the stage is taller than the screen, so it flows instead
+   of pinning, and the steps keep their normal height. */
+@media (max-width: 980px) and (max-height: 560px) {
+  .day-wow-sticky {
+    position: static;
+  }
+
+  .day-wow-sticky::after {
     display: none;
+  }
+
+  .day-wow-step {
+    min-height: 0;
+    padding: 28px 0;
   }
 }
 

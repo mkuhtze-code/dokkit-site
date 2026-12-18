@@ -4,12 +4,14 @@ import { SiteFooter } from '@/components/site/SiteChrome';
 import SiteHeader from '@/components/site/SiteHeader';
 import CommandPalette from '@/components/site/CommandPalette';
 import ScrollReveal from '@/components/site/ScrollReveal';
+import LiveMotion from '@/components/site/LiveMotion';
 import './dokkit-tokens.css';
 import './globals.css';
 import './bar.css';
 import './ring.css';
 import './pages.css';
 import './motion.css';
+import './dynamics.css';
 
 /** Runs before first paint. Sets data-motion only when scroll reveals can run. */
 const MOTION_SCRIPT = `(function(){try{if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!['/privacy','/terms'].some(function(p){return location.pathname===p||location.pathname.indexOf(p+'/')===0})){document.documentElement.dataset.motion='on'}}catch(e){}})();`;
@@ -75,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <CommandPalette />
         <ScrollReveal />
+        <LiveMotion />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
-/* ------------------------------------------------ Vector device frames
+/* ------------------------------------------------ Frame hardware base
    Clean CSS-drawn laptop and phone frames. Real app screens sit inside.
-   Frame metal uses night tokens only: no second palette. */
+   Frame metal uses night tokens only: no second palette.
+   Variants (edge, float, window) live in dynamics.css. */
 
 .dk-phone {
   position: relative;
@@ -263,11 +264,11 @@
   color: var(--ink);
 }
 
-/* What it holds ------------------------------------------------------ */
+/* What it holds: a bento grid with rhythm, not six equal cards. */
 
 .home-holds-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -275,19 +276,23 @@
 }
 
 .home-hold {
+  --tilt-x: 2deg;
+  --tilt-y: 3deg;
   position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 20px;
   overflow: hidden;
   padding: clamp(18px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: var(--dk-radius-card);
-  background: linear-gradient(180deg, rgba(11, 17, 32, 0.92), rgba(5, 7, 15, 0.78));
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.94), rgba(5, 7, 15, 0.82));
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.26);
-  transition: transform 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+  transition:
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
 }
 
 .home-hold::before {
@@ -296,12 +301,12 @@
   bottom: -30%;
   left: 20%;
   height: 70%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(36, 81, 212, 0.24), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(36, 81, 212, 0.26), transparent 70%);
   content: "";
   pointer-events: none;
 }
 
-.home-hold > * {
+.home-hold > *:not(.home-hold-spot) {
   position: relative;
   z-index: 1;
 }
@@ -344,24 +349,180 @@
 }
 
 .home-hold-shot {
+  position: relative;
   display: flex;
   min-height: 0;
+  align-items: flex-end;
   justify-content: center;
 }
 
-.home-hold-shot .dk-phone {
-  width: min(58%, 150px);
+.home-hold-float {
+  position: relative;
+  z-index: 1;
+  transform: rotate(var(--hold-rot, 0deg));
+  transform-origin: center bottom;
+  transition: transform 280ms var(--dk-ease-out);
+}
+
+.home-hold-rail {
+  position: absolute;
+  bottom: 8%;
+  left: 2%;
+  z-index: 0;
+  width: 54%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(5, 7, 15, 0.82);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.home-hold-rail .day-rail {
+  --rail-h: 132px;
+}
+
+/* Wide feature card: The day. */
+.home-hold--wide {
+  grid-column: span 7;
+  min-height: 430px;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-hold--wide .home-hold-copy {
+  flex: 1 1 46%;
+}
+
+.home-hold--wide .home-hold-shot {
+  flex: 1 1 54%;
+  justify-content: flex-end;
+  align-self: stretch;
+  align-items: center;
+}
+
+.home-hold--wide .home-hold-float {
+  --hold-rot: 5deg;
+  width: min(78%, 214px);
+  margin-right: -4%;
+}
+
+.home-hold-float .dk-phone {
+  width: 100%;
+}
+
+/* Tall card: Tasks. */
+.home-hold--tall {
+  grid-column: span 5;
+  min-height: 430px;
+}
+
+.home-hold--tall .home-hold-shot {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.home-hold--tall .home-hold-float {
+  --hold-rot: -5deg;
+  width: min(66%, 182px);
+  margin-right: -6%;
+  margin-bottom: -10%;
+}
+
+/* Three rhythm cards. */
+.home-hold--float,
+.home-hold--bezel,
+.home-hold--edge {
+  grid-column: span 4;
+  min-height: 350px;
+}
+
+.home-hold--float .home-hold-shot {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.home-hold--float .home-hold-float {
+  --hold-rot: 4deg;
+  width: min(62%, 156px);
+  margin-right: -5%;
+  margin-bottom: -4%;
+}
+
+.home-hold--bezel .home-hold-shot {
+  justify-content: center;
+  align-items: center;
+}
+
+.home-hold--bezel .home-hold-float {
+  --hold-rot: -4deg;
+  width: min(58%, 148px);
+  margin-bottom: -6%;
+}
+
+.home-hold--edge .home-hold-shot {
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-left: 4%;
+}
+
+.home-hold--edge .home-hold-float {
+  --hold-rot: 5deg;
+  width: min(62%, 164px);
+  margin-bottom: -8%;
+}
+
+/* Banner card: Teams. */
+.home-hold--banner {
+  grid-column: span 12;
+  min-height: 240px;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+}
+
+.home-hold--banner .home-hold-copy {
+  max-width: 46%;
+  flex: 1 1 46%;
+}
+
+.home-hold--banner .home-hold-shot {
+  flex: 1 1 54%;
+  justify-content: flex-end;
+  align-self: stretch;
+  align-items: center;
+}
+
+.home-hold--banner .home-hold-float {
+  --hold-rot: -4deg;
+  width: min(52%, 196px);
+  margin-right: 4%;
+  margin-bottom: -16%;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .home-hold:hover {
+    --lift: -4px;
     border-color: color-mix(in srgb, var(--steel) 32%, var(--line));
     box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
-    transform: translateY(-2px);
+  }
+
+  .home-hold:hover .home-hold-spot {
+    opacity: 1;
+  }
+
+  .home-hold:hover .home-hold-float {
+    transform: rotate(calc(var(--hold-rot, 0deg) * 0.55)) translateY(-6px);
   }
 }
 
 /* How it works ------------------------------------------------------- */
+
+.home-how {
+  overflow-x: clip;
+}
 
 .home-how-grid {
   display: grid;
@@ -376,12 +537,34 @@
 }
 
 .home-steps {
+  position: relative;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
+.home-steps::before {
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: 21px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--steel), rgba(141, 168, 255, 0.12));
+  content: "";
+  transition: transform 900ms var(--dk-ease-out) 120ms;
+  transform-origin: top center;
+}
+
+html[data-motion='on'] .home-steps::before {
+  transform: scaleY(0);
+}
+
+html[data-motion='on'] .home-steps.is-in::before {
+  transform: scaleY(1);
+}
+
 .home-steps li {
+  position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 14px;
@@ -394,6 +577,8 @@
 }
 
 .home-step-no {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   width: 36px;
   height: 36px;
@@ -401,6 +586,7 @@
   justify-content: center;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
+  background: #05070f;
   color: var(--steel);
   font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
   font-size: 10px;
@@ -422,6 +608,7 @@
 }
 
 .home-how-visual {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -429,8 +616,64 @@
   gap: 16px;
 }
 
-.home-how-visual .dk-phone {
+.home-how-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  justify-content: center;
+  padding: 4% 0 2%;
+}
+
+.home-how-phone {
+  position: relative;
+  z-index: 1;
   width: min(68%, 240px);
+}
+
+.home-how-chip {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgba(241, 239, 230, 0.16);
+  border-radius: 14px;
+  background: rgba(9, 14, 27, 0.88);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(241, 239, 230, 0.12);
+  pointer-events: none;
+}
+
+.home-how-chip--ring {
+  top: 2%;
+  left: 0;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.home-how-chip--ring .capacity-ring {
+  --ring-size: 64px;
+}
+
+.home-how-chip--tag {
+  top: 14%;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-how-chip--tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--steel);
+  box-shadow: 0 0 0 3px rgba(141, 168, 255, 0.16);
 }
 
 .home-figure-label {
@@ -445,6 +688,10 @@
 }
 
 /* Teams -------------------------------------------------------------- */
+
+.home-teams {
+  overflow-x: clip;
+}
 
 .home-teams-layout {
   display: grid;
@@ -481,20 +728,83 @@
 }
 
 .home-team-phones {
+  position: relative;
   display: flex;
   min-width: 0;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
-  gap: clamp(10px, 2.4vw, 24px);
+  padding: 8% 0 0;
 }
 
-.home-team-phones > div {
+.home-team-link {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(90%, 430px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.home-team-link-line {
+  stroke: var(--steel);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.8;
+}
+
+.home-team-link-dot {
+  fill: var(--steel);
+}
+
+.home-team-link-dot--end {
+  fill: var(--ink);
+}
+
+html[data-motion='on'] .home-team-link.is-in .home-team-link-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1000ms var(--dk-ease-out) 220ms;
+}
+
+.home-team-phone {
+  position: relative;
   display: flex;
   min-width: 0;
-  flex: 0 1 190px;
   flex-direction: column;
   align-items: center;
   gap: 14px;
+}
+
+.home-team-phone--back {
+  z-index: 1;
+  width: 42%;
+  margin-right: -6%;
+  margin-bottom: 6%;
+}
+
+.home-team-phone--back .tilt-frame {
+  --base-rx: 1deg;
+  --base-ry: 10deg;
+  --base-rz: -6deg;
+}
+
+.home-team-phone--front {
+  z-index: 2;
+  width: 46%;
+  margin-left: -2%;
+}
+
+.home-team-phone--front .tilt-frame {
+  --base-rx: 2deg;
+  --base-ry: -7deg;
+  --base-rz: 2.5deg;
+}
+
+.home-team-phone .tilt-frame {
+  width: 100%;
 }
 
 /* Trust strip -------------------------------------------------------- */
@@ -509,15 +819,25 @@
 }
 
 .home-trust-grid li {
+  --tilt-x: 1.4deg;
+  --tilt-y: 2deg;
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  overflow: hidden;
   padding: clamp(18px, 2.2vw, 24px);
   border: 1px solid var(--line);
   border-radius: var(--dk-radius-card);
   background: linear-gradient(180deg, rgba(11, 17, 32, 0.92), rgba(7, 10, 20, 0.94));
+  transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.home-trust-grid li > * {
+  position: relative;
+  z-index: 1;
 }
 
 .home-trust-icon {
@@ -530,6 +850,7 @@
   border-radius: var(--dk-radius-md);
   background: var(--steel-wash);
   color: var(--steel);
+  transition: transform 240ms var(--dk-ease-out), background-color 240ms var(--ease);
 }
 
 .home-trust-icon svg {
@@ -566,6 +887,19 @@
   color: var(--dk-accent-on-night-2);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .home-trust-grid li:hover {
+    --lift: -3px;
+    border-color: color-mix(in srgb, var(--steel) 28%, var(--line));
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  }
+
+  .home-trust-grid li:hover .home-trust-icon {
+    background: color-mix(in srgb, var(--steel) 22%, transparent);
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
 /* Responsive --------------------------------------------------------- */
 
 @media (max-width: 980px) {
@@ -575,8 +909,27 @@
     gap: 14px;
   }
 
-  .home-holds-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-hold--wide,
+  .home-hold--tall {
+    min-height: 380px;
+  }
+
+  .home-hold--wide .home-hold-float {
+    width: min(82%, 190px);
+  }
+
+  .home-hold--tall .home-hold-float {
+    width: min(70%, 160px);
+  }
+
+  .home-hold--float,
+  .home-hold--bezel,
+  .home-hold--edge {
+    min-height: 320px;
+  }
+
+  .home-hold--banner .home-hold-float {
+    width: min(60%, 176px);
   }
 
   .home-how-grid,
@@ -586,7 +939,6 @@
 }
 
 @media (max-width: 760px) {
-  .home-showcase h2,
   .home-holds h2,
   .home-how h2,
   .home-teams h2 {
@@ -597,35 +949,98 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-hold {
+  .home-hold,
+  .home-hold--wide,
+  .home-hold--tall,
+  .home-hold--float,
+  .home-hold--bezel,
+  .home-hold--edge,
+  .home-hold--banner {
+    grid-column: 1 / -1;
+    min-height: 0;
     flex-direction: row;
     align-items: center;
     gap: 16px;
     padding: 16px;
   }
 
+  .home-hold--wide .home-hold-copy,
+  .home-hold--banner .home-hold-copy,
   .home-hold-copy {
+    max-width: none;
     flex: 1 1 auto;
   }
 
-  .home-hold-shot {
-    flex: 0 0 96px;
+  .home-hold--wide .home-hold-shot,
+  .home-hold--tall .home-hold-shot,
+  .home-hold--float .home-hold-shot,
+  .home-hold--bezel .home-hold-shot,
+  .home-hold--edge .home-hold-shot,
+  .home-hold--banner .home-hold-shot {
+    flex: 0 0 104px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    padding-left: 0;
   }
 
-  .home-hold-shot .dk-phone {
+  .home-hold--wide .home-hold-float,
+  .home-hold--tall .home-hold-float,
+  .home-hold--float .home-hold-float,
+  .home-hold--bezel .home-hold-float,
+  .home-hold--edge .home-hold-float,
+  .home-hold--banner .home-hold-float {
+    margin: 0;
+    transform: rotate(var(--mobile-rot, -3deg));
+  }
+
+  .home-hold--tall .home-hold-float,
+  .home-hold--bezel .home-hold-float {
+    --mobile-rot: 3deg;
+  }
+
+  .home-hold--float .home-hold-float,
+  .home-hold--edge .home-hold-float {
+    --mobile-rot: -3deg;
+  }
+
+  .home-hold--wide .home-hold-float,
+  .home-hold--tall .home-hold-float,
+  .home-hold--float .home-hold-float,
+  .home-hold--bezel .home-hold-float,
+  .home-hold--edge .home-hold-float,
+  .home-hold--banner .home-hold-float {
     width: 96px;
   }
 
-  .home-how-visual .dk-phone {
+  .home-hold-rail {
+    display: none;
+  }
+
+  .home-how-phone {
     width: min(64%, 220px);
   }
 
-  .home-team-phones {
-    gap: 12px;
+  .home-how-chip--ring .capacity-ring {
+    --ring-size: 54px;
   }
 
-  .home-team-phones > div {
-    flex-basis: 46%;
+  .home-how-chip--tag {
+    top: 8%;
+    font-size: 8.5px;
+  }
+
+  .home-team-phones {
+    padding-top: 10%;
+  }
+
+  .home-team-phone--back {
+    width: 44%;
+    margin-right: -5%;
+  }
+
+  .home-team-phone--front {
+    width: 48%;
   }
 
   .home-trust-grid {
@@ -634,17 +1049,33 @@
 }
 
 @media (max-width: 380px) {
-  .home-hold {
+  .home-hold,
+  .home-hold--wide,
+  .home-hold--tall,
+  .home-hold--float,
+  .home-hold--bezel,
+  .home-hold--edge,
+  .home-hold--banner {
     gap: 12px;
     padding: 14px;
   }
 
-  .home-hold-shot {
+  .home-hold--wide .home-hold-shot,
+  .home-hold--tall .home-hold-shot,
+  .home-hold--float .home-hold-shot,
+  .home-hold--bezel .home-hold-shot,
+  .home-hold--edge .home-hold-shot,
+  .home-hold--banner .home-hold-shot {
     flex-basis: 88px;
   }
 
-  .home-hold-shot .dk-phone {
-    width: 88px;
+  .home-hold--wide .home-hold-float,
+  .home-hold--tall .home-hold-float,
+  .home-hold--float .home-hold-float,
+  .home-hold--bezel .home-hold-float,
+  .home-hold--edge .home-hold-float,
+  .home-hold--banner .home-hold-float {
+    width: 82px;
   }
 
   .home-hold h3 {
@@ -654,11 +1085,27 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-hold,
-  .home-more {
+  .home-hold-float,
+  .home-trust-grid li,
+  .home-trust-icon,
+  .home-more,
+  .home-steps::before,
+  html[data-motion='on'] .home-steps::before {
     transition: none;
   }
 
-  .home-hold:hover {
+  html[data-motion='on'] .home-steps::before {
     transform: none;
+  }
+
+  .home-hold:hover,
+  .home-trust-grid li:hover,
+  .home-trust-grid li:hover .home-trust-icon,
+  .home-hold:hover .home-hold-float {
+    transform: none;
+  }
+
+  html[data-motion='on'] .home-team-link .home-team-link-line {
+    stroke-dashoffset: 0;
   }
 }

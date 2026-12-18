@@ -1,0 +1,189 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import DayRail from './DayRail';
+import CapacityRing from './CapacityRing';
+import { WindowFrame } from './DeviceFrames';
+import { FIXED_DAY, formatMinutes } from './day-sample';
+import { capacityFromLayout } from './day-capacity';
+import { DAY_MINUTES, layoutDay } from './day-plan';
+
+const layout = layoutDay(FIXED_DAY);
+const capacity = capacityFromLayout(layout);
+const carried = layout.carried;
+
+const STEPS = [
+  {
+    id: 'capture',
+    no: '01',
+    title: 'Capture',
+    body: 'Say or type the work as it comes. Dokkit turns one line into a task with a time on it — no form first.',
+  },
+  {
+    id: 'fit',
+    no: '02',
+    title: 'Fit',
+    body: 'Fixed holds stay on the clock. Flexible work packs into the hours that are really left, and the day rail shows both.',
+  },
+  {
+    id: 'close',
+    no: '03',
+    title: 'Close',
+    body: 'Close the day. Reality Check compares plan with actual, and what did not fit carries to tomorrow with its time still on it.',
+  },
+] as const;
+
+/**
+ * The build-up section: the real Today window sits on a sticky stage while
+ * the three steps scroll past. Whichever step is in the middle of the screen
+ * lights its layer of the app: capture in, fit on the rail, carry to tomorrow.
+ * Nothing is pinned by script and no scroll position is taken over.
+ */
+export default function DayShowcase() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const nodes = STEPS.map((step) => document.getElementById(`wow-step-${step.id}`)).filter(
+      (node): node is HTMLElement => Boolean(node)
+    );
+    if (!nodes.length) return;
+
+    let observer: IntersectionObserver;
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const index = STEPS.findIndex((step) => `wow-step-${step.id}` === entry.target.id);
+            if (index >= 0) setActive(index);
+          }
+        },
+        { rootMargin: '-42% 0px -42% 0px', threshold: 0 }
+      );
+    } catch {
+      return;
+    }
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section className="day-wow" aria-labelledby="day-wow-title">
+      <span className="day-wow-glow day-wow-glow--one" aria-hidden="true" />
+      <span className="day-wow-glow day-wow-glow--two" aria-hidden="true" />
+      <div className="home-inner day-wow-intro">
+        <p className="home-kicker mono" data-reveal="small">
+          The day, in one view
+        </p>
+        <div className="home-head-grid">
+          <h2 id="day-wow-title" data-reveal data-reveal-delay="60">
+            Watch the day <em>find its shape.</em>
+          </h2>
+          <p className="home-lead" data-reveal data-reveal-delay="120">
+            One sample day, from the first capture to the close. The real app screens stay on the
+            left; each step lights the part of Dokkit that does the work.
+          </p>
+        </div>
+      </div>
+
+      <div className="home-inner day-wow-track" data-scene="sticky">
+        <div className="day-wow-sticky">
+          <div className="day-wow-stage" data-active={STEPS[active].id}>
+            <span className="day-wow-floor" aria-hidden="true" />
+            <div className="day-wow-window px-layer" style={{ '--speed': '18px' } as React.CSSProperties}>
+              <WindowFrame
+                src="/screenshots/today-desktop.png"
+                alt="Dokkit Today on a desktop window, with the capacity ring, committed time and the morning list"
+                width={1440}
+                height={900}
+                sizes="(max-width: 980px) 92vw, 640px"
+                label="Dokkit — Today · Monday, 2 Mar"
+                reveal="device"
+              />
+            </div>
+
+            <div className="wow-layer wow-layer--capture" data-show={active === 0 ? 'true' : 'false'} aria-hidden="true">
+              <span className="wow-dot" />
+              <div className="wow-capture-copy">
+                <span className="wow-label mono">Capture</span>
+                <span className="wow-typed">
+                  Call Michael
+                  <i className="mono">30m · Midday</i>
+                </span>
+              </div>
+              <span className="wow-caret" />
+            </div>
+
+            <div className="wow-layer wow-layer--fit" data-show={active === 1 ? 'true' : 'false'} aria-hidden="true">
+              <div className="wow-fit-head">
+                <span className="wow-label mono">The day rail</span>
+                <span className="mono">09:00 — 18:00</span>
+              </div>
+              <DayRail blocks={layout.blocks} compact />
+              <div className="wow-fit-foot">
+                <CapacityRing
+                  progress={capacity.progress}
+                  state={capacity.state}
+                  label={capacity.ringLabel}
+                  revealOnView
+                />
+                <span className="wow-fit-copy mono">
+                  {formatMinutes(capacity.committedMinutes)} committed
+                  <br />
+                  {formatMinutes(capacity.workdayLeftMinutes)} left of {formatMinutes(DAY_MINUTES)}
+                </span>
+              </div>
+            </div>
+
+            <div className="wow-layer wow-layer--carry" data-show={active === 2 ? 'true' : 'false'} aria-hidden="true">
+              <span className="wow-label mono">↧ To tomorrow</span>
+              <strong className="wow-carry-total">{formatMinutes(capacity.carriedMinutes)}</strong>
+              <ul>
+                {carried.slice(0, 2).map((block) => (
+                  <li key={block.id}>
+                    <span className="mono">{formatMinutes(block.mins)}</span>
+                    {block.title}
+                  </li>
+                ))}
+              </ul>
+              <span className="wow-carry-foot mono">
+                {carried.length} carried · first in tomorrow
+              </span>
+            </div>
+
+            <div className="wow-steps-mini mono" aria-hidden="true">
+              {STEPS.map((step, index) => (
+                <span key={step.id} className={index === active ? 'is-active' : undefined}>
+                  {step.no}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <ol className="day-wow-steps">
+          {STEPS.map((step, index) => (
+            <li
+              key={step.id}
+              id={`wow-step-${step.id}`}
+              className={`day-wow-step${index === active ? ' is-active' : ''}`}
+            >
+              <span className="day-wow-step-rail" aria-hidden="true">
+                <i />
+              </span>
+              <div className="day-wow-step-body">
+                <p className="day-wow-step-no mono">
+                  {step.no} / 03
+                </p>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,933 @@
+/* ------------------------------------------------------------------
+   Dynamics: the shared motion layer.
+   Real scroll-driven depth and pointer reactions, built to stay fast:
+   only transform, translate, opacity and stroke-dashoffset move.
+   Every animated rule is gated by html[data-motion='on'] (set only when
+   JS and IntersectionObserver run and reduced motion is not requested)
+   or by the explicit prefers-reduced-motion guard at the end.
+   ------------------------------------------------------------------ */
+
+/* ------------------------------------------------ Frame variants */
+
+/* Slim edge frame: dark, quiet, for secondary or smaller shots. */
+.dk-phone--edge .dk-phone__body {
+  padding: 1.9% 1.9% 2.1%;
+  border-color: rgba(241, 239, 230, 0.18);
+  border-radius: 11% / 5.2%;
+  background: linear-gradient(160deg, #1c2537 0%, #0a101c 52%, #05070f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(241, 239, 230, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 20px 46px rgba(0, 0, 0, 0.52);
+}
+
+.dk-phone--edge .dk-phone__screen {
+  border-radius: 9.4% / 4.4%;
+}
+
+/* Float frame: the real screen alone, rounded like an app card. */
+.dk-phone--float .dk-phone__body {
+  padding: 0;
+  border: 1px solid rgba(241, 239, 230, 0.16);
+  border-radius: 12% / 5.4%;
+  background: #05070f;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 24px 54px rgba(0, 0, 0, 0.52);
+}
+
+.dk-phone--float .dk-phone__screen {
+  border-radius: 11.4% / 5.1%;
+  box-shadow: none;
+}
+
+.dk-phone__screen--center img {
+  object-position: center;
+}
+
+.dk-phone__screen--bottom img {
+  object-position: bottom center;
+}
+
+/* Desktop app window: slim title bar, dots and a label. */
+.dk-window {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+}
+
+.dk-window::before {
+  position: absolute;
+  inset: 12% 6% -12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(36, 81, 212, 0.34), transparent 70%);
+  content: "";
+  filter: blur(36px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.dk-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(241, 239, 230, 0.16);
+  border-bottom: 0;
+  border-radius: clamp(10px, 1.4vw, 16px) clamp(10px, 1.4vw, 16px) 0 0;
+  background: linear-gradient(180deg, #1b2436, #0c1322);
+  box-shadow: inset 0 1px 0 rgba(241, 239, 230, 0.14);
+}
+
+.dk-window__dots {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.dk-window__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(241, 239, 230, 0.2);
+}
+
+.dk-window__dots i:nth-child(1) {
+  background: rgba(141, 168, 255, 0.82);
+}
+
+.dk-window__dots i:nth-child(2) {
+  background: rgba(241, 239, 230, 0.34);
+}
+
+.dk-window__label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dk-window__end {
+  width: 39px;
+  flex: 0 0 39px;
+}
+
+.dk-window__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(241, 239, 230, 0.16);
+  border-radius: 0 0 clamp(10px, 1.4vw, 16px) clamp(10px, 1.4vw, 16px);
+  background: #05070f;
+  box-shadow:
+    0 36px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.dk-window__screen img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dk-window--bare .dk-window__screen {
+  border-radius: clamp(10px, 1.4vw, 16px);
+}
+
+/* ------------------------------------------------ Vector day rail */
+
+.day-rail {
+  --rail-h: 360px;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.day-rail--compact {
+  --rail-h: 150px;
+  display: block;
+}
+
+.day-rail__hours {
+  position: relative;
+  height: var(--rail-h);
+}
+
+.day-rail__hours span {
+  position: absolute;
+  right: 0;
+  color: var(--ink-faint);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.day-rail__track {
+  position: relative;
+  height: var(--rail-h);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(241, 239, 230, 0.02);
+}
+
+.day-rail__line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.day-rail__scan {
+  position: absolute;
+  top: 45%;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, var(--dk-over), rgba(240, 180, 138, 0));
+  box-shadow: 0 0 12px rgba(240, 180, 138, 0.6);
+  pointer-events: none;
+}
+
+.day-rail__scan::before {
+  position: absolute;
+  top: -3.5px;
+  left: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dk-over);
+  content: "";
+}
+
+html[data-motion='on'] .day-rail__scan {
+  top: calc(var(--scene-p, 0.45) * 100%);
+}
+
+.day-rail__block {
+  position: absolute;
+  right: 5px;
+  left: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+  padding: 0 8px;
+  border-left: 2px solid transparent;
+  border-radius: 5px;
+  line-height: 1.1;
+}
+
+.day-rail__block b {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-rail__block i {
+  flex: 0 0 auto;
+  color: var(--ink-faint);
+  font-size: 8.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.day-rail__block.is-fixed {
+  border-left-color: rgba(241, 239, 230, 0.55);
+  background: rgba(241, 239, 230, 0.13);
+}
+
+.day-rail__block.is-flex {
+  border-left-color: var(--dk-accent-on-night);
+  background: linear-gradient(180deg, rgba(78, 112, 232, 0.44), rgba(36, 81, 212, 0.26));
+}
+
+.day-rail--compact .day-rail__block {
+  right: 4px;
+  left: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.day-rail--compact .day-rail__block b {
+  display: none;
+}
+
+.day-rail--compact .day-rail__block i {
+  display: none;
+}
+
+/* The rail draws its blocks in, one after another, once it is in view. */
+html[data-motion='on'] .day-rail[data-reveal='draw'] .day-rail__block {
+  opacity: 0;
+  transform: translateX(-10px) scaleY(0.55);
+  transform-origin: left center;
+  transition:
+    opacity 360ms var(--dk-ease-out) calc(var(--i, 0) * 45ms + 140ms),
+    transform 460ms var(--dk-ease-out) calc(var(--i, 0) * 45ms + 140ms);
+}
+
+html[data-motion='on'] .day-rail[data-reveal='draw'].is-in .day-rail__block {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------ Shared motion utils */
+
+/* Draw-on-scroll: the element itself just fades in; its strokes animate. */
+html[data-motion='on'] [data-reveal='draw'] {
+  --reveal-y: 0px;
+  --reveal-s: 1;
+  --reveal-dur: 420ms;
+}
+
+/* Parallax layers inside a [data-scene]: --speed sets the travel in px. */
+html[data-motion='on'] [data-scene] .px-layer {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--drift, 0px)),
+    calc((var(--scene-p, 0.5) - 0.5) * var(--speed, 0px) + var(--py, 0) * var(--drift, 0px)),
+    0
+  );
+}
+
+/* Pointer tilt with an optional static base rotation. */
+html[data-motion='on'] [data-tilt] {
+  transform:
+    perspective(var(--tilt-persp, 1200px))
+    rotateX(calc(var(--base-rx, 0deg) + var(--ty, 0) * var(--tilt-x, 4deg) * -1))
+    rotateY(calc(var(--base-ry, 0deg) + var(--tx, 0) * var(--tilt-y, 5deg)))
+    rotateZ(var(--base-rz, 0deg))
+    translateY(var(--lift, 0px));
+  transition: transform 260ms var(--dk-ease-out);
+}
+
+/* Keyframes ---------------------------------------------------------- */
+
+@keyframes dk-breathe {
+  from { opacity: 0.7; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes dk-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes dk-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dk-dash-drift {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes dk-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes dk-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(141, 168, 255, 0.42); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(141, 168, 255, 0); }
+}
+
+@keyframes dk-glow-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4%, -5%, 0) scale(1.08); }
+}
+
+@keyframes dk-chip-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------ Day in motion (WOW) */
+
+.day-wow {
+  position: relative;
+  overflow-x: clip;
+  padding: var(--site-section-y) 0 calc(var(--site-section-y) * 1.15);
+  border-top: 1px solid var(--line);
+  background: #05070f;
+  color: var(--ink);
+  scroll-margin-top: calc(var(--site-bar-h) + 24px);
+}
+
+.day-wow::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(141, 168, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 168, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: "";
+  mask-image: radial-gradient(64% 54% at 50% 46%, #000 10%, transparent 76%);
+  pointer-events: none;
+}
+
+.day-wow-glow {
+  position: absolute;
+  z-index: 0;
+  width: min(680px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(36, 81, 212, 0.3), transparent 72%);
+  pointer-events: none;
+}
+
+.day-wow-glow--one {
+  top: 6%;
+  left: -20%;
+}
+
+.day-wow-glow--two {
+  right: -22%;
+  bottom: 2%;
+  background: radial-gradient(closest-side, rgba(141, 168, 255, 0.16), transparent 72%);
+}
+
+html[data-motion='on'] .day-wow-glow {
+  animation: dk-glow-drift 15s ease-in-out infinite alternate;
+}
+
+html[data-motion='on'] .day-wow-glow--two {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+.day-wow-intro {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.day-wow-intro h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.875rem, 4.1vw, 3.25rem);
+  font-weight: var(--dk-weight-strong);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.day-wow-intro h2 em {
+  color: var(--steel);
+  font-style: normal;
+}
+
+.day-wow-track {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.day-wow-sticky {
+  position: sticky;
+  top: calc(var(--site-bar-h) + clamp(14px, 4vh, 40px));
+}
+
+.day-wow-stage {
+  position: relative;
+  isolation: isolate;
+  padding: 16px 0 52px;
+}
+
+.day-wow-floor {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  left: 4%;
+  z-index: -1;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(36, 81, 212, 0.38), transparent 72%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.day-wow-window {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-motion='on'] .day-wow-window .dk-window {
+  transform:
+    perspective(1500px)
+    rotateX(calc((0.5 - var(--scene-p, 0.5)) * 9deg))
+    rotateY(calc((0.5 - var(--scene-p, 0.5)) * -7deg));
+}
+
+/* Floating app layers that take turns with the active step. */
+.wow-layer {
+  position: absolute;
+  z-index: 2;
+  padding: 13px 15px;
+  border: 1px solid rgba(241, 239, 230, 0.16);
+  border-radius: 16px;
+  background: rgba(9, 14, 27, 0.88);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(241, 239, 230, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 16px, 0) scale(0.95);
+  transition:
+    opacity 380ms var(--dk-ease-out),
+    transform 520ms var(--dk-ease-out),
+    visibility 0s linear 420ms;
+}
+
+.wow-layer[data-show='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 380ms var(--dk-ease-out),
+    transform 520ms var(--dk-ease-out),
+    visibility 0s;
+}
+
+.wow-layer--capture {
+  top: 4%;
+  left: -4%;
+  display: flex;
+  width: min(280px, 48%);
+  align-items: center;
+  gap: 10px;
+  rotate: -2.5deg;
+}
+
+.wow-layer--fit {
+  right: -4%;
+  bottom: 5%;
+  width: min(248px, 44%);
+  rotate: 2deg;
+}
+
+.wow-layer--carry {
+  bottom: 6%;
+  left: -4%;
+  display: grid;
+  width: min(246px, 46%);
+  gap: 3px;
+  rotate: -1.8deg;
+}
+
+.wow-label {
+  color: var(--ink-faint);
+  font-family: var(--font-label), var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.wow-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--steel);
+  box-shadow: 0 0 0 4px rgba(141, 168, 255, 0.16);
+}
+
+html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-dot {
+  animation: dk-pulse 2.2s ease-out infinite;
+}
+
+.wow-capture-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 3px;
+}
+
+.wow-typed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wow-typed i {
+  color: var(--steel);
+  font-size: 10px;
+  font-style: normal;
+}
+
+.wow-caret {
+  width: 2px;
+  height: 16px;
+  flex: 0 0 2px;
+  align-self: center;
+  border-radius: 2px;
+  background: var(--steel);
+  opacity: 0;
+}
+
+.wow-layer--capture[data-show='true'] .wow-caret {
+  opacity: 1;
+}
+
+html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-caret {
+  animation: dk-caret 1.05s steps(2, start) infinite;
+}
+
+.wow-fit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--ink-faint);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+}
+
+.wow-layer--fit .day-rail {
+  --rail-h: 152px;
+}
+
+html[data-motion='on'] .wow-layer--fit[data-show='false'] .day-rail__block {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms var(--dk-ease-out) calc(var(--i, 0) * 55ms + 160ms),
+    transform 420ms var(--dk-ease-out) calc(var(--i, 0) * 55ms + 160ms);
+}
+
+.wow-fit-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.wow-fit-foot .capacity-ring {
+  --ring-size: 54px;
+}
+
+.wow-fit-copy {
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.wow-carry-total {
+  font-size: 22px;
+  font-weight: var(--dk-weight-display);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.wow-layer--carry ul {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.wow-layer--carry li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wow-layer--carry li .mono {
+  flex: 0 0 auto;
+  color: var(--steel);
+  font-size: 9.5px;
+}
+
+.wow-carry-foot {
+  margin-top: 4px;
+  color: var(--ink-faint);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wow-steps-mini {
+  position: absolute;
+  right: 2%;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.wow-steps-mini span {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.wow-steps-mini span.is-active {
+  border-color: var(--steel);
+  color: var(--steel);
+}
+
+.day-wow-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-wow-step {
+  display: grid;
+  min-height: 60vh;
+  padding: 8vh 0;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-content: center;
+  gap: 16px;
+}
+
+.day-wow-step-rail {
+  position: relative;
+  display: block;
+  width: 2px;
+  min-height: 112px;
+  align-self: stretch;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.day-wow-step-rail i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--steel), rgba(141, 168, 255, 0.18));
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 560ms var(--dk-ease-out);
+}
+
+.day-wow-step.is-active .day-wow-step-rail i {
+  transform: scaleY(1);
+}
+
+.day-wow-step-body {
+  align-self: center;
+}
+
+.day-wow-step-no {
+  margin: 0 0 8px;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  transition: color 240ms var(--ease);
+}
+
+.day-wow-step h3 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: var(--dk-weight-strong);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  transition: color 240ms var(--ease);
+}
+
+.day-wow-step p:not(.day-wow-step-no) {
+  max-width: 36ch;
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.day-wow-step.is-active h3 {
+  color: var(--ink);
+}
+
+.day-wow-step.is-active .day-wow-step-no {
+  color: var(--steel);
+}
+
+.day-wow-step.is-active .day-wow-step-body {
+  animation: dk-wow-step 480ms var(--dk-ease-out) both;
+}
+
+@keyframes dk-wow-step {
+  from { opacity: 0.55; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------ Responsive */
+
+@media (max-width: 980px) {
+  .day-wow-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .day-wow-sticky {
+    z-index: 2;
+    top: calc(var(--site-bar-h) + 6px);
+    padding: 8px 0 12px;
+    background: linear-gradient(180deg, #05070f 84%, rgba(5, 7, 15, 0));
+  }
+
+  .day-wow-stage {
+    padding: 8px 0 30px;
+  }
+
+  .day-wow-step {
+    min-height: 46vh;
+    padding: 5vh 0;
+  }
+
+  .wow-layer {
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+
+  .wow-layer--capture {
+    top: 10%;
+    left: 0;
+    width: 64%;
+  }
+
+  .wow-layer--fit {
+    right: -2%;
+    bottom: 0;
+    width: 58%;
+  }
+
+  .wow-layer--carry {
+    left: 0;
+    bottom: 1%;
+    width: 62%;
+  }
+
+  .wow-layer--fit .day-rail {
+    --rail-h: 108px;
+  }
+
+  .wow-fit-foot .capacity-ring {
+    --ring-size: 44px;
+  }
+
+  .wow-fit-copy {
+    font-size: 8px;
+  }
+
+  .wow-carry-total {
+    font-size: 18px;
+  }
+
+  .wow-layer--carry ul li:nth-child(n + 2) {
+    display: none;
+  }
+
+  .wow-steps-mini {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .wow-layer--capture {
+    width: 72%;
+  }
+
+  .wow-typed {
+    font-size: 12px;
+  }
+
+  .wow-fit-head span:last-child {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------ Guards */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion='on'] [data-scene] .px-layer,
+  html[data-motion='on'] [data-tilt],
+  html[data-motion='on'] .day-wow-window .dk-window {
+    transform: none;
+  }
+
+  html[data-motion='on'] .day-wow-glow,
+  html[data-motion='on'] .home-hero-orbit-dot,
+  html[data-motion='on'] .home-hero-orbit--one,
+  html[data-motion='on'] .home-hero-aura,
+  html[data-motion='on'] [data-scene] .px-layer,
+  html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-dot,
+  html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-caret,
+  html[data-motion='on'] .day-wow-step.is-active .day-wow-step-body {
+    animation: none;
+  }
+
+  .wow-layer,
+  .wow-layer[data-show='true'],
+  .day-wow-step-rail i,
+  html[data-motion='on'] [data-tilt],
+  html[data-motion='on'] .day-rail[data-reveal='draw'] .day-rail__block {
+    transition: none;
+  }
+
+  html[data-motion='on'] .day-rail[data-reveal='draw'] .day-rail__block,
+  html[data-motion='on'] .wow-layer--fit[data-show='false'] .day-rail__block {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .wow-layer {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .wow-layer[data-show='false'] {
+    display: none;
+  }
+}

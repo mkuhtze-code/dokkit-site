@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import { AppLink } from './SiteChrome';
 import { PhoneFrame } from './DeviceFrames';
+import DayRail from './DayRail';
+import CapacityRing from './CapacityRing';
+import { SAMPLE_DAY_CAPACITY } from './day-capacity';
+import { FIXED_DAY } from './day-sample';
+import { layoutDay } from './day-plan';
 import { questions } from './faq-questions';
 
 type Shot = {
@@ -16,6 +21,10 @@ const HOLDS: {
   line: string;
   body: string;
   shot: Shot;
+  className: string;
+  frame: 'bezel' | 'edge' | 'float';
+  crop: 'top' | 'center' | 'bottom';
+  sizes: string;
 }[] = [
   {
     no: '01',
@@ -28,6 +37,10 @@ const HOLDS: {
       width: 390,
       height: 844,
     },
+    className: 'home-hold--wide',
+    frame: 'bezel',
+    crop: 'top',
+    sizes: '(max-width: 760px) 108px, (max-width: 980px) 200px, 230px',
   },
   {
     no: '02',
@@ -40,6 +53,10 @@ const HOLDS: {
       width: 390,
       height: 844,
     },
+    className: 'home-hold--tall',
+    frame: 'edge',
+    crop: 'top',
+    sizes: '(max-width: 760px) 104px, (max-width: 980px) 180px, 190px',
   },
   {
     no: '03',
@@ -52,6 +69,10 @@ const HOLDS: {
       width: 360,
       height: 800,
     },
+    className: 'home-hold--float',
+    frame: 'float',
+    crop: 'top',
+    sizes: '(max-width: 760px) 96px, (max-width: 980px) 160px, 168px',
   },
   {
     no: '04',
@@ -64,6 +85,10 @@ const HOLDS: {
       width: 360,
       height: 800,
     },
+    className: 'home-hold--bezel',
+    frame: 'bezel',
+    crop: 'top',
+    sizes: '(max-width: 760px) 92px, (max-width: 980px) 150px, 156px',
   },
   {
     no: '05',
@@ -76,6 +101,10 @@ const HOLDS: {
       width: 360,
       height: 800,
     },
+    className: 'home-hold--edge',
+    frame: 'edge',
+    crop: 'top',
+    sizes: '(max-width: 760px) 96px, (max-width: 980px) 160px, 170px',
   },
   {
     no: '06',
@@ -88,6 +117,10 @@ const HOLDS: {
       width: 390,
       height: 844,
     },
+    className: 'home-hold--banner',
+    frame: 'float',
+    crop: 'top',
+    sizes: '(max-width: 760px) 104px, (max-width: 980px) 190px, 220px',
   },
 ];
 
@@ -166,6 +199,8 @@ function TrustIcon({ index }: { index: number }) {
 
 /** The lower half of the homepage: what it holds, how it works, teams, trust and the close. */
 export default function DayFacts() {
+  const layout = layoutDay(FIXED_DAY);
+
   return (
     <>
       <section className="home-holds" aria-labelledby="home-pieces-title">
@@ -189,10 +224,12 @@ export default function DayFacts() {
             {HOLDS.map((piece, index) => (
               <li
                 key={piece.no}
-                className="home-hold"
+                className={`home-hold ${piece.className}`}
                 data-reveal="card"
                 data-reveal-delay={(index % 3) * 80}
+                data-tilt
               >
+                <span className="home-hold-spot" aria-hidden="true" />
                 <div className="home-hold-copy">
                   <span className="home-piece-no mono">{piece.no} / 06</span>
                   <h3>{piece.name}</h3>
@@ -200,13 +237,22 @@ export default function DayFacts() {
                   <p className="home-piece-body">{piece.body}</p>
                 </div>
                 <div className="home-hold-shot">
-                  <PhoneFrame
-                    src={piece.shot.src}
-                    alt={piece.shot.alt}
-                    width={piece.shot.width}
-                    height={piece.shot.height}
-                    sizes="(max-width: 700px) 96px, (max-width: 980px) 180px, 156px"
-                  />
+                  {piece.no === '01' ? (
+                    <div className="home-hold-rail" aria-hidden="true">
+                      <DayRail blocks={layout.blocks} compact />
+                    </div>
+                  ) : null}
+                  <div className="home-hold-float">
+                    <PhoneFrame
+                      variant={piece.frame}
+                      crop={piece.crop}
+                      src={piece.shot.src}
+                      alt={piece.shot.alt}
+                      width={piece.shot.width}
+                      height={piece.shot.height}
+                      sizes={piece.sizes}
+                    />
+                  </div>
                 </div>
               </li>
             ))}
@@ -218,7 +264,7 @@ export default function DayFacts() {
         </div>
       </section>
 
-      <section className="home-how" aria-labelledby="home-how-title">
+      <section className="home-how" aria-labelledby="home-how-title" data-scene="chapter">
         <div className="home-inner home-how-grid">
           <div className="home-how-copy">
             <p className="home-kicker mono" data-reveal="small">
@@ -232,9 +278,9 @@ export default function DayFacts() {
               honestly.
             </p>
 
-            <ol className="home-steps">
+            <ol className="home-steps" data-reveal="line">
               {STEPS.map((step, index) => (
-                <li key={step.no} data-reveal data-reveal-delay={index * 70}>
+                <li key={step.no}>
                   <span
                     className="home-step-no mono"
                     data-reveal="pop"
@@ -255,15 +301,34 @@ export default function DayFacts() {
             </Link>
           </div>
 
-          <div className="home-how-visual">
-            <PhoneFrame
-              src="/screenshots/month-phone.png"
-              alt="Dokkit Calendar month screen on a phone, showing layers for tasks, meetings, jobs and travel"
-              width={390}
-              height={844}
-              sizes="(max-width: 700px) 64vw, 250px"
-              reveal
-            />
+          <div className="home-how-visual" data-pointer>
+            <span className="story-glow story-glow--right" aria-hidden="true" />
+            <div className="home-how-stage">
+              <div className="home-how-phone px-layer" style={{ '--speed': '-28px' } as React.CSSProperties}>
+                <div className="tilt-frame tilt-frame--side" data-tilt>
+                  <PhoneFrame
+                    variant="bezel"
+                    src="/screenshots/month-phone.png"
+                    alt="Dokkit Calendar month screen on a phone, showing layers for tasks, meetings, jobs and travel"
+                    width={390}
+                    height={844}
+                    sizes="(max-width: 700px) 64vw, 250px"
+                    reveal
+                  />
+                </div>
+              </div>
+              <div className="home-how-chip home-how-chip--ring px-layer" style={{ '--speed': '34px' } as React.CSSProperties} aria-hidden="true">
+                <CapacityRing
+                  progress={SAMPLE_DAY_CAPACITY.progress}
+                  state={SAMPLE_DAY_CAPACITY.state}
+                  label={SAMPLE_DAY_CAPACITY.ringLabel}
+                  revealOnView
+                />
+              </div>
+              <div className="home-how-chip home-how-chip--tag mono px-layer" style={{ '--speed': '24px' } as React.CSSProperties} aria-hidden="true">
+                <i /> 4 layers · 1 clash
+              </div>
+            </div>
             <p className="home-figure-label mono" data-reveal="small" data-reveal-delay="160">
               Calendar · month and layers
             </p>
@@ -298,26 +363,38 @@ export default function DayFacts() {
             </Link>
           </div>
 
-          <div className="home-team-phones">
-            <div data-reveal="device" data-reveal-delay="80">
-              <PhoneFrame
-                src="/screenshots/task-card-phone.png"
-                alt="Dokkit Today on a phone, with a new task offer and Accept and Decline buttons"
-                width={390}
-                height={844}
-                sizes="(max-width: 700px) 44vw, 190px"
-              />
-              <p className="home-figure-label mono">New task offer</p>
+          <div className="home-team-phones" data-scene="chapter" data-pointer>
+            <span className="story-glow" aria-hidden="true" />
+            <svg className="home-team-link" viewBox="0 0 420 80" fill="none" aria-hidden="true" data-reveal="draw" focusable="false">
+              <path className="home-team-link-line" d="M64 54 C 140 2, 262 2, 356 48" pathLength={1} />
+              <circle className="home-team-link-dot" cx="64" cy="54" r="3.5" />
+              <circle className="home-team-link-dot home-team-link-dot--end" cx="356" cy="48" r="3.5" />
+            </svg>
+            <div className="home-team-phone home-team-phone--back px-layer" style={{ '--speed': '30px' } as React.CSSProperties}>
+              <div className="tilt-frame tilt-frame--back" data-tilt data-reveal="device" data-reveal-delay="80">
+                <PhoneFrame
+                  variant="edge"
+                  src="/screenshots/task-card-phone.png"
+                  alt="Dokkit Today on a phone, with a new task offer and Accept and Decline buttons"
+                  width={390}
+                  height={844}
+                  sizes="(max-width: 700px) 44vw, 190px"
+                />
+              </div>
+              <p className="home-figure-label mono" data-reveal="small" data-reveal-delay="160">New task offer</p>
             </div>
-            <div data-reveal="device" data-reveal-delay="200">
-              <PhoneFrame
-                src="/screenshots/task-accepted-phone.png"
-                alt="Dokkit Today on a phone, with an accepted team task added to the morning list"
-                width={390}
-                height={844}
-                sizes="(max-width: 700px) 44vw, 190px"
-              />
-              <p className="home-figure-label mono">Accepted into Today</p>
+            <div className="home-team-phone home-team-phone--front px-layer" style={{ '--speed': '-26px' } as React.CSSProperties}>
+              <div className="tilt-frame tilt-frame--front" data-tilt data-reveal="device" data-reveal-delay="200">
+                <PhoneFrame
+                  variant="bezel"
+                  src="/screenshots/task-accepted-phone.png"
+                  alt="Dokkit Today on a phone, with an accepted team task added to the morning list"
+                  width={390}
+                  height={844}
+                  sizes="(max-width: 700px) 44vw, 190px"
+                />
+              </div>
+              <p className="home-figure-label mono" data-reveal="small" data-reveal-delay="280">Accepted into Today</p>
             </div>
           </div>
         </div>
@@ -327,7 +404,7 @@ export default function DayFacts() {
         <div className="home-inner">
           <ul className="home-trust-grid">
             {TRUST.map((item, index) => (
-              <li key={item.title} data-reveal="card" data-reveal-delay={index * 70}>
+              <li key={item.title} data-reveal="card" data-reveal-delay={index * 70} data-tilt>
                 <span className="home-trust-icon" aria-hidden="true">
                   <TrustIcon index={index} />
                 </span>

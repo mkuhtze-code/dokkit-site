@@ -19,7 +19,7 @@ export function PageShell({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="pg">
+    <main id="main-content" className="pg">
       <header className="pg-hero">
         <div className="pg-hero-grid">
           <p className="pg-eyebrow pg-enter">

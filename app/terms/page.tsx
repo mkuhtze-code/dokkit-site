@@ -10,7 +10,7 @@ const updated = '26 September 2026';
 
 export default function TermsPage() {
   return (
-    <main className="page-main">
+    <main id="main-content" className="page-main">
       <section className="page-intro">
         <p className="eyebrow">Terms</p>
         <h1>Terms of Service</h1>

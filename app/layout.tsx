@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   title: { default: 'Dokkit — Know What Fits', template: '%s — Dokkit' },
   description:
     'Dokkit is a day instrument for real work—capture the mess, see what fits Today, and learn from what actually happened.',
-  metadataBase: new URL('https://dokkit.space'),
+  metadataBase: new URL('https://www.dokkit.space'),
   icons: {
     icon: [{ url: '/icon', type: 'image/png' }],
     apple: [{ url: '/apple-icon', type: 'image/png' }],
@@ -72,6 +72,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <SiteHeader />
         {children}
         <SiteFooter />

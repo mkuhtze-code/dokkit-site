@@ -70,6 +70,9 @@ export default function AboutPage() {
             life you’re actually living.
           </p>
         </div>
+        <p className="pg-origin" data-reveal="small">
+          It began with a paper to-do list that sat just below a keyboard.
+        </p>
       </section>
 
       <figure className="pg-pull" id="principle" data-reveal="quote">

@@ -725,6 +725,12 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   list-style: none;
 }
 
+/* On phones the last step sits outside the sticky track (see the media rule
+   below), so the stage releases while the last step is still readable. */
+.day-wow-tail {
+  display: none;
+}
+
 .day-wow-step {
   display: grid;
   min-height: 60vh;
@@ -798,7 +804,7 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   color: var(--steel);
 }
 
-.day-wow-step.is-active .day-wow-step-body {
+html[data-motion='on'] .day-wow-step.is-active .day-wow-step-body {
   animation: dk-wow-step 480ms var(--dk-ease-out) both;
 }
 
@@ -813,6 +819,14 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   .day-wow-track {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .day-wow-tail {
+    display: block;
+  }
+
+  .day-wow-track > .day-wow-steps > .day-wow-step:last-child {
+    display: none;
   }
 
   .day-wow-sticky {
@@ -1076,7 +1090,7 @@ html[data-motion='on'] .wow-layer--fit[data-show='true'] .day-rail__block {
   html[data-motion='on'] [data-scene] .px-layer,
   html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-dot,
   html[data-motion='on'] .wow-layer--capture[data-show='true'] .wow-caret,
-  html[data-motion='on'] .day-wow-step.is-active .day-wow-step-body {
+  .day-wow-step.is-active .day-wow-step-body {
     animation: none;
   }
 

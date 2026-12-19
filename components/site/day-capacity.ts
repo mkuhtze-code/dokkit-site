@@ -48,3 +48,22 @@ export function capacityFromLayout(layout: DayLayout): DayCapacity {
 }
 
 export const SAMPLE_DAY_CAPACITY = capacityFromLayout(layoutDay(FIXED_DAY));
+
+/**
+ * The facts shown on the real Today screenshots (2h 31m committed, 7h left).
+ * The hero chip and ring sit on those screens, so they must use these numbers
+ * rather than the sample day in the story below.
+ */
+const SCREEN_COMMITTED_MINUTES = 2 * 60 + 31;
+const SCREEN_LEFT_MINUTES = 7 * 60;
+
+export const SCREEN_DAY_CAPACITY: DayCapacity = {
+  committedMinutes: SCREEN_COMMITTED_MINUTES,
+  workdayLeftMinutes: SCREEN_LEFT_MINUTES,
+  carriedMinutes: 0,
+  overMinutes: 0,
+  progress: SCREEN_COMMITTED_MINUTES / (SCREEN_COMMITTED_MINUTES + SCREEN_LEFT_MINUTES),
+  state: 'available',
+  ringLabel: `${formatMinutes(SCREEN_LEFT_MINUTES)} left`,
+  read: 'You have room for another task.',
+};

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://dokkit.space';
+  const base = 'https://www.dokkit.space';
   const paths = ['', '/how-it-works', '/features', '/about', '/faq', '/privacy', '/terms'];
   return paths.map((path) => ({
     url: `${base}${path}`,

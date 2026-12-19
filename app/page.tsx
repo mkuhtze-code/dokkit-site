@@ -7,7 +7,7 @@ import './home.css';
 
 export default function Home() {
   return (
-    <main className="day-page">
+    <main id="main-content" className="day-page">
       <HomeHero />
       <DayStory />
       <DayShowcase />

@@ -46,7 +46,7 @@ const HOLDS: {
     no: '02',
     name: 'Tasks',
     line: 'Capture the mess once.',
-    body: 'Say or type it. Dokkit turns it into work on Today, with durations that get closer to true as you go.',
+    body: 'Type it. Dokkit turns it into work on Today, with durations that get closer to true as you go.',
     shot: {
       src: '/screenshots/task-accepted-phone.png',
       alt: 'Dokkit Today on a phone, with task cards in the morning list and a day rail',
@@ -128,7 +128,7 @@ const STEPS = [
   {
     no: '01',
     title: 'Capture',
-    body: 'Speak or type the day as it comes. No forms and no filing first.',
+    body: 'Type the day as it comes. No forms and no filing first.',
   },
   {
     no: '02',

@@ -17,7 +17,7 @@ const STEPS = [
     id: 'capture',
     no: '01',
     title: 'Capture',
-    body: 'Say or type the work as it comes. Dokkit turns one line into a task with a time on it — no form first.',
+    body: 'Type it as it comes. Dokkit turns one line into a task with a time on it — no form first.',
   },
   {
     id: 'fit',
@@ -32,6 +32,37 @@ const STEPS = [
     body: 'Close the day. Reality Check compares plan with actual, and what did not fit carries to tomorrow with its time still on it.',
   },
 ] as const;
+
+function StepItem({
+  step,
+  index,
+  active,
+  id,
+}: {
+  step: (typeof STEPS)[number];
+  index: number;
+  active: boolean;
+  id?: string;
+}) {
+  return (
+    <li
+      id={id}
+      data-step={index}
+      className={`day-wow-step${active ? ' is-active' : ''}`}
+    >
+      <span className="day-wow-step-rail" aria-hidden="true">
+        <i />
+      </span>
+      <div className="day-wow-step-body">
+        <p className="day-wow-step-no mono">
+          {step.no} / 03
+        </p>
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </div>
+    </li>
+  );
+}
 
 /**
  * The build-up section: the real Today window sits on a sticky stage while
@@ -48,8 +79,11 @@ export default function DayShowcase() {
     const section = sectionRef.current;
     const sticky = stickyRef.current;
     if (!section || !sticky) return;
-    const steps = STEPS.map((step) => document.getElementById(`wow-step-${step.id}`)).filter(
-      (node): node is HTMLElement => Boolean(node)
+    // Desktop keeps all three steps in the track. On phones the last step is
+    // moved outside it so the sticky stage releases while the copy is still
+    // in view. Only the visible copy takes part in the reading line.
+    const steps = Array.from(document.querySelectorAll<HTMLElement>('.day-wow-step[data-step]')).filter(
+      (node) => node.getClientRects().length > 0
     );
     if (!steps.length) return;
 
@@ -80,10 +114,11 @@ export default function DayShowcase() {
       let next = 0;
       let best = Infinity;
       let found = false;
-      steps.forEach((step, index) => {
+      steps.forEach((step) => {
         const rect = step.getBoundingClientRect();
+        const stepIndex = Number(step.dataset.step);
         if (rect.top <= line && rect.bottom >= line) {
-          next = index;
+          next = stepIndex;
           found = true;
           return;
         }
@@ -91,7 +126,7 @@ export default function DayShowcase() {
         const distance = Math.min(Math.abs(rect.top - line), Math.abs(rect.bottom - line));
         if (distance < best) {
           best = distance;
-          next = index;
+          next = stepIndex;
         }
       });
 
@@ -129,8 +164,8 @@ export default function DayShowcase() {
             Watch the day <em>find its shape.</em>
           </h2>
           <p className="home-lead" data-reveal data-reveal-delay="120">
-            One sample day, from the first capture to the close. The real app screens stay on the
-            left; each step lights the part of Dokkit that does the work.
+            One sample day, from the first capture to the close. The real app screens stay in
+            view; each step lights the part of Dokkit that does the work.
           </p>
         </div>
       </div>
@@ -214,23 +249,25 @@ export default function DayShowcase() {
 
         <ol className="day-wow-steps">
           {STEPS.map((step, index) => (
-            <li
+            <StepItem
               key={step.id}
+              step={step}
+              index={index}
+              active={index === active}
               id={`wow-step-${step.id}`}
-              className={`day-wow-step${index === active ? ' is-active' : ''}`}
-            >
-              <span className="day-wow-step-rail" aria-hidden="true">
-                <i />
-              </span>
-              <div className="day-wow-step-body">
-                <p className="day-wow-step-no mono">
-                  {step.no} / 03
-                </p>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </li>
+            />
           ))}
+        </ol>
+      </div>
+
+      <div className="home-inner day-wow-tail">
+        <ol className="day-wow-steps day-wow-steps--tail" start={STEPS.length}>
+          <StepItem
+            key={`tail-${STEPS[STEPS.length - 1].id}`}
+            step={STEPS[STEPS.length - 1]}
+            index={STEPS.length - 1}
+            active={active === STEPS.length - 1}
+          />
         </ol>
       </div>
     </section>

@@ -10,7 +10,7 @@ const updated = '26 September 2026';
 
 export default function PrivacyPage() {
   return (
-    <main className="page-main">
+    <main id="main-content" className="page-main">
       <section className="page-intro">
         <p className="eyebrow">Privacy</p>
         <h1>Privacy Policy</h1>

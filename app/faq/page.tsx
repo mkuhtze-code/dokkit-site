@@ -5,7 +5,7 @@ import FaqExplorer from '@/components/site/FaqExplorer';
 export const metadata: Metadata = {
   title: 'FAQ',
   description:
-    'What problem Dokkit solves, how capture and Today work, learning, and what is still on the roadmap—answered plainly.',
+    'What problem Dokkit solves, how capture and Today work, learning, calendar sync and account questions—answered plainly.',
 };
 
 export default function FaqPage() {
@@ -20,7 +20,7 @@ export default function FaqPage() {
           <em>before you trust it.</em>
         </>
       }
-      lead="Straight answers about the problem Dokkit solves, how the day works, and what is still on the roadmap. Search it, or filter by topic."
+      lead="Straight answers about the problem Dokkit solves, how the day works, and how Dokkit fits around your calendar. Search it, or filter by topic."
       indexItems={[{ href: '#questions', label: 'Read the questions' }]}
     >
       <section className="pg-section" id="questions">
@@ -33,7 +33,7 @@ export default function FaqPage() {
               Ask it plainly. <em>Answered the same way.</em>
             </h2>
             <p data-reveal data-reveal-delay="100">
-              No sales copy. If something is not built yet, it says so.
+              No sales copy. Plain answers, with nothing dressed up.
             </p>
           </div>
         </div>

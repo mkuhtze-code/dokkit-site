@@ -1,7 +1,7 @@
 export type FaqQuestion = {
   question: string;
   answer: string;
-  tag: 'Product' | 'Day to day' | 'Learning' | 'Roadmap' | 'Account';
+  tag: 'Product' | 'Day to day' | 'Learning' | 'Account';
 };
 
 export const questions: FaqQuestion[] = [
@@ -39,7 +39,7 @@ export const questions: FaqQuestion[] = [
     tag: 'Day to day',
     question: 'How does capture work?',
     answer:
-      'You speak or type the day as it comes—errands, commitments, “don’t forget,” and the noise in between. Dokkit turns that into structured work on Today. The aim is speed: get it out of your head without filling forms.',
+      'You type the day as it comes—errands, commitments, “don’t forget,” and the noise in between. Dokkit turns that into structured work on Today. The aim is speed: get it out of your head without filling forms.',
   },
   {
     tag: 'Learning',
@@ -66,10 +66,10 @@ export const questions: FaqQuestion[] = [
       'They are lenses on the same day material—not separate products. Jobs group multi-day work; Meetings hold people, place, and follow-ups; Travel keeps routes and stops with the plan. Use them when your work needs them.',
   },
   {
-    tag: 'Roadmap',
+    tag: 'Day to day',
     question: 'What about calendar sync?',
     answer:
-      'Calendar connection is on the roadmap and not fully available yet. Dokkit is designed to sit alongside the calendar you already use; when sync ships, commitments can feed capacity more automatically. Until then, you can still plan the work that moves around fixed time.',
+      'Calendar sync is live. Connect your calendar and its commitments appear on the day and count toward what fits. Dokkit sits alongside the calendar you already use.',
   },
   {
     tag: 'Product',
@@ -85,4 +85,4 @@ export const questions: FaqQuestion[] = [
   },
 ];
 
-export const tags = ['All', 'Product', 'Day to day', 'Learning', 'Roadmap', 'Account'] as const;
+export const tags = ['All', 'Product', 'Day to day', 'Learning', 'Account'] as const;

@@ -108,8 +108,8 @@ export default function DayStory() {
               asks you to file them first.
             </p>
             <p className="home-story-body" data-reveal data-reveal-delay="200">
-              Say or type it. Dokkit turns it into work on Today, with durations that get closer to
-              true as you go.
+              Type it. Dokkit turns it into work on Today, with durations that get closer to true
+              as you go.
             </p>
           </div>
 

@@ -35,7 +35,7 @@ const PERIODS: Period[] = [
     label: 'Afternoon',
     range: '3pm – 6pm',
     load: 'Light',
-    items: [{ title: 'From subject received size categories', meta: 'Flexible' }],
+    items: [{ title: 'Update the Harbour Street quote', meta: 'Flexible' }],
   },
   {
     id: 'evening',

@@ -3,7 +3,7 @@ import { AppLink } from './SiteChrome';
 import { LaptopFrame, PhoneFrame } from './DeviceFrames';
 import HomeStoryTabs from './HomeStoryTabs';
 import CapacityRing from './CapacityRing';
-import { SAMPLE_DAY_CAPACITY } from './day-capacity';
+import { SCREEN_DAY_CAPACITY } from './day-capacity';
 import { formatMinutes } from './day-sample';
 
 /** The homepage top: one clean look at the real app and the three parts of its day. */
@@ -58,16 +58,16 @@ export default function HomeHero() {
 
             <div className="home-hero-chip home-hero-chip--ring px-layer" style={{ '--speed': '-30px' } as React.CSSProperties}>
               <CapacityRing
-                progress={SAMPLE_DAY_CAPACITY.progress}
-                state={SAMPLE_DAY_CAPACITY.state}
-                label={SAMPLE_DAY_CAPACITY.ringLabel}
+                progress={SCREEN_DAY_CAPACITY.progress}
+                state={SCREEN_DAY_CAPACITY.state}
+                label={SCREEN_DAY_CAPACITY.ringLabel}
                 revealOnView
               />
               <span className="home-hero-chip-copy">
                 <b>Committed</b>
                 <span className="mono">
-                  {formatMinutes(SAMPLE_DAY_CAPACITY.committedMinutes)} ·{' '}
-                  {formatMinutes(SAMPLE_DAY_CAPACITY.workdayLeftMinutes)} left
+                  {formatMinutes(SCREEN_DAY_CAPACITY.committedMinutes)} ·{' '}
+                  {formatMinutes(SCREEN_DAY_CAPACITY.workdayLeftMinutes)} left
                 </span>
               </span>
             </div>

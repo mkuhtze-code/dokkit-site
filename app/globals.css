@@ -102,6 +102,29 @@ textarea {
   outline-offset: 3px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: var(--dk-radius-pill);
+  background: var(--steel);
+  color: #080c18;
+  font-size: 13px;
+  font-weight: 650;
+  box-shadow: var(--dk-shadow-float);
+  transform: translateY(calc(-100% - 18px));
+  transition: transform 160ms var(--dk-ease-out);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
@@ -299,6 +322,7 @@ textarea {
     scroll-behavior: auto;
   }
 
+  .skip-link,
   .btn,
   .footer-col a:not(.btn) {
     transition: none;

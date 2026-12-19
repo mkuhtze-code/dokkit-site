@@ -936,6 +936,24 @@ html[data-motion='on'] .home-team-link.is-in .home-team-link-line {
   .home-teams-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .home-team-phones {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+
+  .home-team-phone--back {
+    width: 45%;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  .home-team-phone--front {
+    width: 49%;
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1031,6 +1049,7 @@ html[data-motion='on'] .home-team-link.is-in .home-team-link-line {
   }
 
   .home-team-phones {
+    gap: 0;
     padding-top: 10%;
   }
 

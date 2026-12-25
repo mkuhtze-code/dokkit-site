@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AppLink } from './SiteChrome';
+import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
 
 type IndexItem = { href: string; label: string };
 
@@ -63,10 +64,12 @@ export function PageCta({
         <p data-reveal data-reveal-delay="100">{copy}</p>
         <div className="pg-cta-actions" data-reveal data-reveal-delay="150">
           <AppLink className="btn btn-steel">Try Dokkit</AppLink>
+          <AndroidDownloadLink className="btn android-download" />
           <Link href="/how-it-works" className="btn btn-ghost">
             See how it works
           </Link>
         </div>
+        <AndroidInstallNote />
       </div>
     </section>
   );

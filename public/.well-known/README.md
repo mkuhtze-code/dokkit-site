@@ -6,7 +6,10 @@ callbacks under `/app/api/auth/...`.
 
 The SHA-256 fingerprint above is read from the APK currently published at
 `https://github.com/mkuhtze-code/task-manager/releases/download/android-latest/dokkit-android.apk`.
-That APK uses the CI debug keystore (`CN=Android Debug`). Read it again with:
+That APK uses the CI debug keystore (`CN=Android Debug`). CI caches it at an
+explicit path and Gradle is configured to use that path, so future builds keep
+the same signature. If the cache is lost or evicted, CI creates a new key and
+the fingerprint here must be updated again. Read it with:
 
 ```bash
 curl -LO https://github.com/mkuhtze-code/task-manager/releases/download/android-latest/dokkit-android.apk

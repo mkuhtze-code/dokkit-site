@@ -187,6 +187,40 @@ textarea {
   background: color-mix(in srgb, var(--steel) 7%, transparent);
 }
 
+/* Direct Android APK download: an anchor in the site's steel accent. */
+.android-download {
+  min-height: 44px;
+  padding: 0 18px;
+  border-color: color-mix(in srgb, var(--steel) 52%, var(--line));
+  background: var(--steel-wash);
+  color: var(--steel);
+  font-size: 13px;
+}
+
+.android-download:hover {
+  border-color: var(--steel);
+  background: color-mix(in srgb, var(--steel) 18%, transparent);
+  color: var(--ink);
+}
+
+.android-download svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.android-download-short {
+  display: none;
+}
+
+.android-download-note {
+  max-width: 56ch;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
 /* Mark sizing — the asset is 64px square and must not blow out a layout. */
 .dokkit-mark {
   display: block;

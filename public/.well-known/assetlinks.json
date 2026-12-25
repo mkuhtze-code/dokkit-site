@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dokkit.app",
+      "sha256_cert_fingerprints": [
+        "41:AB:F4:E6:4E:D5:B7:DC:AD:BE:1E:83:18:76:FD:89:70:DE:83:81:B2:F6:8D:39:25:3E:AD:7A:FD:52:67:CB"
+      ]
+    }
+  }
+]

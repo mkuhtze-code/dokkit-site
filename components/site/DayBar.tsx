@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import DokkitMark from './DokkitMark';
 import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
+import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
 
 type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq';
 
@@ -216,6 +217,7 @@ export default function DayBar() {
         <div className="site-bar-actions">
           <CommandTrigger />
           <AppLink className="site-signin">Sign in</AppLink>
+          <AndroidDownloadLink className="btn android-download android-download--bar" shortLabel="Android" />
           <AppLink className="btn btn-steel site-try">Try Dokkit</AppLink>
           <button
             ref={toggleRef}
@@ -267,6 +269,8 @@ export default function DayBar() {
             <AppLink className="site-menu-signin" onClick={() => closeMenu()}>
               Sign in
             </AppLink>
+            <AndroidDownloadLink className="btn android-download site-menu-android" />
+            <AndroidInstallNote className="site-menu-android-note" />
           </div>
         </div>
       ) : null}

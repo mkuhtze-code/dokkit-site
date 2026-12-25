@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AppLink } from './SiteChrome';
+import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
 import { PhoneFrame } from './DeviceFrames';
 import DayRail from './DayRail';
 import CapacityRing from './CapacityRing';
@@ -436,10 +437,12 @@ export default function DayFacts() {
             </p>
             <div className="day-close-actions" data-reveal data-reveal-delay="150">
               <AppLink className="btn btn-steel">Try Dokkit</AppLink>
+              <AndroidDownloadLink className="btn android-download" />
               <Link href="/how-it-works" className="day-close-link">
                 See how it works ↗
               </Link>
             </div>
+            <AndroidInstallNote />
           </div>
 
           <div className="day-questions" id="faq" data-reveal data-reveal-delay="80">

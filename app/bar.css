@@ -150,6 +150,38 @@
   font-size: 13px;
 }
 
+/* Header download badge: full label, short label, then icon only on phones. */
+.android-download--bar {
+  min-height: 44px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .android-download--bar .android-download-long {
+    display: none;
+  }
+
+  .android-download--bar .android-download-short {
+    display: inline;
+  }
+}
+
+.site-menu-android {
+  display: flex;
+  min-height: 48px;
+  margin-top: 8px;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.site-menu-android-note {
+  margin: 10px 4px 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* The app Quick Switcher control. */
 .site-search-trigger {
   display: inline-flex;
@@ -367,6 +399,16 @@
   .site-try {
     padding: 0 14px;
     font-size: 12.5px;
+  }
+
+  .android-download--bar {
+    width: 44px;
+    padding: 0;
+  }
+
+  .android-download--bar .android-download-long,
+  .android-download--bar .android-download-short {
+    display: none;
   }
 }
 

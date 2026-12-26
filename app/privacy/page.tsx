@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     'How Dokkit collects, uses, and protects personal information for users in New Zealand, Australia, the United States, Canada, and elsewhere.',
 };
 
-const updated = '26 September 2026';
+const updated = '26 December 2026';
 
 export default function PrivacyPage() {
   return (
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
             Stripe and are not stored in Dokkit application databases as full card
             numbers.
           </li>
-          <li>Billing is configured in United States dollars (USD) for the Dokkit plan (USD $6/month) unless checkout shows otherwise.</li>
+          <li>Billing is set in New Zealand dollars (NZD) for the Dokkit plan (NZD $12/month or $99/year after a 14 day free trial) unless checkout shows otherwise.</li>
         </ul>
         <h3>Device, notifications, and operations</h3>
         <ul>

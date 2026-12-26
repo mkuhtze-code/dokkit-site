@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Terms',
   description:
-    'Terms of use for Dokkit — accounts, acceptable use, the USD $6/month Dokkit plan, cancellation, and liability.',
+    'Terms of use for Dokkit — accounts, acceptable use, the Dokkit plan (NZD $12/month or $99/year after a 14 day free trial), cancellation, and liability.',
 };
 
-const updated = '26 September 2026';
+const updated = '26 December 2026';
 
 export default function TermsPage() {
   return (
@@ -57,10 +57,12 @@ export default function TermsPage() {
         <h2>5. Subscription and billing</h2>
         <ul>
           <li>
-            The Dokkit plan is offered at <strong>USD $6 per month</strong>, charged through Stripe.
+            The Dokkit plan starts with a <strong>14 day free trial</strong>. After the trial it
+            costs <strong>NZD $12 per month or NZD $99 per year</strong>, charged through Stripe.
             Tax may apply where required.
           </li>
-          <li>Price is confirmed at checkout. Currency is United States dollars unless Stripe shows otherwise for your session.</li>
+          <li>If you cancel before the trial ends, you are not charged.</li>
+          <li>Price is confirmed at checkout. Currency is New Zealand dollars (NZD) unless Stripe shows otherwise for your session.</li>
           <li>Subscriptions renew automatically until cancelled.</li>
           <li>You can manage payment method, invoices, and cancellation through Account → Billing (Stripe Customer Portal).</li>
           <li>
@@ -109,7 +111,7 @@ export default function TermsPage() {
           these terms excludes rights you cannot waive under the Consumer Guarantees Act or other
           mandatory law. Where liability can be limited, our total liability for claims arising from
           the service is limited to the greater of (a) fees you paid to us for the Dokkit plan in
-          the three months before the claim, or (b) USD $50.
+          the three months before the claim, or (b) NZD $50.
         </p>
 
         <h2>11. Suspension and termination</h2>

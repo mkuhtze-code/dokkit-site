@@ -39,7 +39,7 @@ Pricing is controlled by one flag in [`config/pricing.ts`](config/pricing.ts): `
 - `false` (current): `/pricing` returns 404, is `noindex`, and is left out of the nav, footer, search, sitemap and home page.
 - `true`: publishes `/pricing`, adds the Pricing nav link and footer/search entries, adds the sitemap entry, and renders the short pricing section on the home page.
 
-Before flipping it to `true`, update the old `USD $6` wording in `app/terms/page.tsx` (sections 1, 5 and 10) and `app/privacy/page.tsx` (section 3, Payments).
+Pricing is in NZD and matches the app billing: 14 day free trial, then $12/month or $99/year. The legal pages (`app/terms/page.tsx` section 5 and 10, `app/privacy/page.tsx` section 3 Payments) show the same amounts. Update them together if prices change.
 
 Support: support@dokkit.space
 

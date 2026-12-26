@@ -9,15 +9,15 @@
  * the short home page pricing section, the sitemap and footer entries, the
  * search entry, and makes /pricing live.
  *
- * Before flipping it: update the old USD $6 wording in app/terms/page.tsx
- * (sections 1, 5 and 10) and app/privacy/page.tsx (section 3, Payments) so the
- * legal pages match these prices.
+ * Prices match the live app billing: NZD, 14 day free trial, then $12/month or
+ * $99/year. The legal pages (app/terms and app/privacy) show the same amounts.
+ * If these prices change, update the legal pages too.
  */
 export const PRICING_LIVE = false;
 
 export const PRICING = {
-  /** The repo's legal pages already price Dokkit in USD, so the page stays in USD. */
-  currency: 'USD',
+  /** Matches the live app billing, which charges in New Zealand dollars. */
+  currency: 'NZD',
   trialDays: 14,
   monthly: 12,
   yearly: 99,

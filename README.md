@@ -20,6 +20,8 @@ npm run dev
 | Variable | Purpose |
 |----------|---------|
 | `DOKKIT_APP_ORIGIN` | App base URL **without** trailing slash (e.g. `https://task-manager-xxx.vercel.app`). Used to rewrite `/app` → application. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Docket Supabase project URL (`https://mmxazcmhckngolecgyxw.supabase.co`). Used to read the pricing setting. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Docket Supabase **anon** key (never a service role key). Used to read the pricing setting. |
 
 ## Key pages
 
@@ -30,14 +32,17 @@ npm run dev
 | `/terms` | Terms of Service |
 | `/faq` | FAQ |
 | `/how-it-works`, `/features`, `/about` | Product story |
-| `/pricing` | Pricing page — hidden until `PRICING_LIVE` in `config/pricing.ts` is `true` |
+| `/pricing` | Pricing page — shown only when the live pricing setting is on |
 
 ## Pricing switch
 
-Pricing is controlled by one flag in [`config/pricing.ts`](config/pricing.ts): `PRICING_LIVE`.
+Pricing is controlled by the `site_pricing` row (id = 1) in the Docket Supabase project, saved by the Dokkit admin page `/admin/pricing`.
 
-- `false` (current): `/pricing` returns 404, is `noindex`, and is left out of the nav, footer, search, sitemap and home page.
-- `true`: publishes `/pricing`, adds the Pricing nav link and footer/search entries, adds the sitemap entry, and renders the short pricing section on the home page.
+- The site reads `GET <NEXT_PUBLIC_SUPABASE_URL>/rest/v1/site_pricing?id=eq.1&select=pricing_live,monthly_price,yearly_price,trial_days,currency,updated_at` at runtime with the anon key.
+- The result is cached for about 60 seconds, so an admin toggle shows on the site within a minute without a redeploy.
+- When `pricing_live` is `true`: `/pricing` returns 200 with `index, follow`, and the nav, footer, search, sitemap and home page pricing section appear. Prices (monthly, yearly, trial days, currency) come from the row everywhere they show.
+- When `pricing_live` is `false`, or the fetch fails, or the row or field is missing: `/pricing` returns 404 and is `noindex`, and no links, prices, sitemap entry or search entry appear.
+- `PRICING` in [`config/pricing.ts`](config/pricing.ts) holds the fallback prices (12 / 99 / 14 / NZD). `PRICING_LIVE` there is only an offline fallback when the Supabase env vars are not set. It is not the main control.
 
 Pricing is in NZD and matches the app billing: 14 day free trial, then $12/month or $99/year. The legal pages (`app/terms/page.tsx` section 5 and 10, `app/privacy/page.tsx` section 3 Payments) show the same amounts. Update them together if prices change.
 

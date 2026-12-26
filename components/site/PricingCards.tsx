@@ -1,12 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  PRICING,
-  PRICING_MONTHLY_YEAR,
-  PRICING_YEARLY_SAVING,
-  PRICING_YEARLY_SAVING_PERCENT,
-} from '@/config/pricing';
+import { formatPrice, priceSummary, type Pricing } from '@/config/pricing';
 import { AppLink } from './SiteChrome';
 
 type Billing = 'monthly' | 'yearly';
@@ -31,9 +26,12 @@ const PAID_ITEMS = [
 ] as const;
 
 /** Monthly and yearly prices for the paid plan, with the trial stated up front. */
-export default function PricingCards() {
+export default function PricingCards({ pricing }: { pricing: Pricing }) {
   const [billing, setBilling] = useState<Billing>('monthly');
-  const price = billing === 'monthly' ? PRICING.monthly : PRICING.yearly;
+  const { monthlyYear, saving, savingPercent } = priceSummary(pricing);
+  const monthly = formatPrice(pricing.monthly);
+  const yearly = formatPrice(pricing.yearly);
+  const price = billing === 'monthly' ? monthly : yearly;
   const interval = billing === 'monthly' ? 'month' : 'year';
   const billed = billing === 'monthly' ? 'Billed monthly' : 'Billed once a year';
 
@@ -73,7 +71,7 @@ export default function PricingCards() {
         <span className="pricing-spot" aria-hidden="true" />
         <div className="pricing-card-head">
           <p className="pricing-plan mono">
-            Dokkit plan <span className="pricing-trial-tag">{PRICING.trialDays} day free trial</span>
+            Dokkit plan <span className="pricing-trial-tag">{pricing.trialDays} day free trial</span>
           </p>
           <h3 id="pricing-paid-title">Your whole day, with the agent link</h3>
 
@@ -93,24 +91,24 @@ export default function PricingCards() {
               onClick={() => setBilling('yearly')}
             >
               Yearly
-              <small>Save {PRICING_YEARLY_SAVING_PERCENT}%</small>
+              <small>Save {savingPercent}%</small>
             </button>
           </div>
 
           <p className="pricing-price">
             <span className="pricing-amount">${price}</span>
             <span className="pricing-interval">
-              {PRICING.currency} / {interval}
+              {pricing.currency} / {interval}
             </span>
           </p>
           <p className="pricing-line">
-            Try everything for {PRICING.trialDays} days. After the trial it is ${PRICING.monthly} a
-            month, or ${PRICING.yearly} a year. Cancel before the trial ends and you are not
+            Try everything for {pricing.trialDays} days. After the trial it is ${monthly} a
+            month, or ${yearly} a year. Cancel before the trial ends and you are not
             charged.
           </p>
           <p className="pricing-saving">
-            {billed}. Yearly is ${PRICING.yearly} instead of ${PRICING_MONTHLY_YEAR}—save $
-            {PRICING_YEARLY_SAVING} a year, about 30% off.
+            {billed}. Yearly is ${yearly} instead of ${formatPrice(monthlyYear)}—save $
+            {formatPrice(saving)} a year, about {savingPercent}% off.
           </p>
         </div>
         <ul className="pricing-list">
@@ -121,7 +119,7 @@ export default function PricingCards() {
             </li>
           ))}
         </ul>
-        <AppLink className="btn btn-steel pricing-cta">Start {PRICING.trialDays} day free trial</AppLink>
+        <AppLink className="btn btn-steel pricing-cta">Start {pricing.trialDays} day free trial</AppLink>
       </section>
     </div>
   );

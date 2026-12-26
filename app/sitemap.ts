@@ -1,15 +1,18 @@
 import type { MetadataRoute } from 'next';
-import { PRICING_LIVE } from '@/config/pricing';
+import { getPricingSetting } from '@/lib/pricing-setting';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = 'https://www.dokkit.space';
+  const { live } = await getPricingSetting();
   const paths = [
     '',
     '/how-it-works',
     '/features',
     '/about',
     '/faq',
-    ...(PRICING_LIVE ? ['/pricing'] : []),
+    ...(live ? ['/pricing'] : []),
     '/privacy',
     '/terms',
   ];

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { PRICING_LIVE } from '@/config/pricing';
 import '../../app/command.css';
 
 type Group = 'This day' | 'Pages';
@@ -24,15 +23,19 @@ const SECTION_LINKS: { id: string; label: string; hint: string; keywords: string
   { id: 'close', label: 'Know what fits', hint: 'Close', keywords: 'close try start sign up' },
 ];
 
-const PAGE_LINKS: { href: string; label: string; hint: string; keywords: string }[] = [
+const BASE_PAGE_LINKS: { href: string; label: string; hint: string; keywords: string }[] = [
   { href: '/features', label: 'Features', hint: 'Page', keywords: 'features product capability' },
   { href: '/how-it-works', label: 'How it works', hint: 'Page', keywords: 'how it works steps demo process' },
   { href: '/about', label: 'About', hint: 'Page', keywords: 'about story idea principles' },
   { href: '/faq', label: 'Questions and answers', hint: 'Page', keywords: 'faq questions answers support help' },
-  ...(PRICING_LIVE
-    ? [{ href: '/pricing', label: 'Pricing', hint: 'Page', keywords: 'pricing price plan trial monthly yearly cost' }]
-    : []),
 ];
+
+const PRICING_PAGE_LINK = {
+  href: '/pricing',
+  label: 'Pricing',
+  hint: 'Page',
+  keywords: 'pricing price plan trial monthly yearly cost',
+};
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined'
@@ -64,7 +67,7 @@ function scrollWhenReady(id: string, frame = 0) {
 }
 
 /** A small, keyboard-first launcher for the whole site. */
-export default function CommandPalette() {
+export default function CommandPalette({ pricingLive = false }: { pricingLive?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -107,7 +110,7 @@ export default function CommandPalette() {
         }),
     }));
 
-    const pages: Action[] = PAGE_LINKS.map((link) => ({
+    const pages: Action[] = (pricingLive ? [...BASE_PAGE_LINKS, PRICING_PAGE_LINK] : BASE_PAGE_LINKS).map((link) => ({
       id: `page-${link.href}`,
       group: 'Pages',
       label: link.label,
@@ -117,7 +120,7 @@ export default function CommandPalette() {
     }));
 
     return [...sections, ...pages];
-  }, [goThen, router]);
+  }, [goThen, pricingLive, router]);
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();

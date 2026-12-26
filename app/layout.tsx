@@ -5,6 +5,7 @@ import SiteHeader from '@/components/site/SiteHeader';
 import CommandPalette from '@/components/site/CommandPalette';
 import ScrollReveal from '@/components/site/ScrollReveal';
 import LiveMotion from '@/components/site/LiveMotion';
+import { getPricingSetting } from '@/lib/pricing-setting';
 import './dokkit-tokens.css';
 import './globals.css';
 import './bar.css';
@@ -65,7 +66,11 @@ export const viewport: Viewport = {
   themeColor: '#05070f',
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const dynamic = 'force-dynamic';
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { live } = await getPricingSetting();
+
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceMono.variable}`}>
       <head>
@@ -75,10 +80,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader pricingLive={live} />
         {children}
-        <SiteFooter />
-        <CommandPalette />
+        <SiteFooter pricingLive={live} />
+        <CommandPalette pricingLive={live} />
         <ScrollReveal />
         <LiveMotion />
       </body>

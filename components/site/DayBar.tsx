@@ -7,18 +7,22 @@ import DokkitMark from './DokkitMark';
 import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
 import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
-import { PRICING_LIVE } from '@/config/pricing';
 
 type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq' | 'pricing';
 
-const LINKS: { href: string; label: string; icon: BarIconName }[] = [
+const BASE_LINKS: { href: string; label: string; icon: BarIconName }[] = [
   { href: '/', label: 'Today', icon: 'today' },
   { href: '/how-it-works', label: 'How it works', icon: 'how' },
   { href: '/features', label: 'Features', icon: 'features' },
   { href: '/about', label: 'About', icon: 'about' },
   { href: '/faq', label: 'FAQ', icon: 'faq' },
-  ...(PRICING_LIVE ? [{ href: '/pricing', label: 'Pricing', icon: 'pricing' as const }] : []),
 ];
+
+const PRICING_LINK: { href: string; label: string; icon: BarIconName } = {
+  href: '/pricing',
+  label: 'Pricing',
+  icon: 'pricing',
+};
 
 const PAGE_LABELS: Record<string, string> = {
   '/': 'Today',
@@ -115,8 +119,9 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 /** One shared bar for every page, built from the Dokkit app's active-tab language. */
-export default function DayBar() {
+export default function DayBar({ pricingLive = false }: { pricingLive?: boolean }) {
   const pathname = usePathname() ?? '/';
+  const LINKS = pricingLive ? [...BASE_LINKS, PRICING_LINK] : BASE_LINKS;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import DokkitMark from './DokkitMark';
-import { PRICING_LIVE } from '@/config/pricing';
 
 export function AppLink({
   children,
@@ -14,7 +13,7 @@ export function AppLink({
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ pricingLive = false }: { pricingLive?: boolean }) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -32,7 +31,7 @@ export function SiteFooter() {
             <Link href="/features">Features</Link>
             <Link href="/about">About</Link>
             <Link href="/faq">FAQ</Link>
-            {PRICING_LIVE ? <Link href="/pricing">Pricing</Link> : null}
+            {pricingLive ? <Link href="/pricing">Pricing</Link> : null}
           </div>
           <div className="footer-col" data-reveal="small" data-reveal-delay="120">
             <strong>Legal</strong>

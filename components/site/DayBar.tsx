@@ -8,7 +8,7 @@ import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
 import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
 
-type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq' | 'pricing';
+type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq' | 'help' | 'pricing';
 
 const BASE_LINKS: { href: string; label: string; icon: BarIconName }[] = [
   { href: '/', label: 'Today', icon: 'today' },
@@ -16,6 +16,7 @@ const BASE_LINKS: { href: string; label: string; icon: BarIconName }[] = [
   { href: '/features', label: 'Features', icon: 'features' },
   { href: '/about', label: 'About', icon: 'about' },
   { href: '/faq', label: 'FAQ', icon: 'faq' },
+  { href: '/help', label: 'Help', icon: 'help' },
 ];
 
 const PRICING_LINK: { href: string; label: string; icon: BarIconName } = {
@@ -30,6 +31,8 @@ const PAGE_LABELS: Record<string, string> = {
   '/features': 'Features',
   '/about': 'About',
   '/faq': 'FAQ',
+  '/help': 'Help',
+  '/contact': 'Contact',
   '/pricing': 'Pricing',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
@@ -85,6 +88,14 @@ function BarIcon({ name }: { name: BarIconName }) {
         <svg {...common}>
           <path d="M4 5.5h16v10H9l-5 3v-13z" />
           <path d="M8 9.5h8M8 13h5" strokeWidth="1.5" />
+        </svg>
+      );
+    case 'help':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2" />
+          <path d="M12 16.6h.01" />
         </svg>
       );
     case 'pricing':

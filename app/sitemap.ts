@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPricingSetting } from '@/lib/pricing-setting';
+import { tutorialSlugs } from '@/components/site/tutorials';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +13,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/features',
     '/about',
     '/faq',
+    '/help',
+    '/help/tutorials',
+    ...tutorialSlugs.map((slug) => `/help/tutorials/${slug}`),
+    '/contact',
     ...(live ? ['/pricing'] : []),
     '/privacy',
     '/terms',

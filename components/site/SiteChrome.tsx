@@ -40,6 +40,9 @@ export function SiteFooter({ pricingLive = false }: { pricingLive?: boolean }) {
           </div>
           <div className="footer-col footer-col--help" data-reveal="small" data-reveal-delay="180">
             <strong>Help</strong>
+            <Link href="/help/tutorials">Tutorials</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/contact">Contact / feedback</Link>
             <a href="mailto:support@dokkit.space">support@dokkit.space</a>
             <AppLink className="btn btn-steel footer-cta">Try Dokkit</AppLink>
           </div>

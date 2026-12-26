@@ -31,8 +31,19 @@ npm run dev
 | `/privacy` | Privacy Policy (NZ + AU / US / CA) |
 | `/terms` | Terms of Service |
 | `/faq` | FAQ |
+| `/help` | Help hub — Tutorials, FAQ and Contact doors |
+| `/help/tutorials`, `/help/tutorials/[slug]` | Six real-day tutorials with app links |
+| `/contact` | Feedback, bug reports and ideas — posts to the app's `/app/api/contact` endpoint (CONTACT_INBOX via the Resend helper in `task-manager`) |
 | `/how-it-works`, `/features`, `/about` | Product story |
 | `/pricing` | Pricing page — shown only when the live pricing setting is on |
+
+## Tests
+
+```bash
+npm test
+```
+
+Vitest covers the Help pages, tutorial data, FAQ answers and the contact form. The form posts to `/app/api/contact`, which is rewritten to the app's existing contact endpoint; no contact API or email settings live in this repo.
 
 ## Pricing switch
 

@@ -1,7 +1,7 @@
 export type FaqQuestion = {
   question: string;
   answer: string;
-  tag: 'Product' | 'Day to day' | 'Learning' | 'Account';
+  tag: 'Product' | 'Day to day' | 'Learning' | 'Account' | 'Getting help';
 };
 
 export const questions: FaqQuestion[] = [
@@ -83,6 +83,30 @@ export const questions: FaqQuestion[] = [
     answer:
       'Yes. Account deletion is available from the product. See Privacy for how data is handled.',
   },
+  {
+    tag: 'Product',
+    question: 'Is there an Android app?',
+    answer:
+      'Yes. Use the Download for Android button on this site to get the APK, open it on your Android phone, and allow install from this browser when Android asks. It needs Android 8.0 or newer. The app always shows the live Dokkit app, so it updates as Dokkit updates.',
+  },
+  {
+    tag: 'Day to day',
+    question: 'Does Dokkit work offline?',
+    answer:
+      'Yes, for work you have already opened on the device. Without signal you can still add tasks, tick work off, carry a task, or edit a job or meeting. Changes save on the phone and sync when the connection returns. A quiet line shows what is waiting, such as “Offline · 2 changes on device”, and you can tap Retry sync if a change will not go through. Read the offline tutorial on the Help page for the full walkthrough.',
+  },
+  {
+    tag: 'Account',
+    question: 'Who owns my data?',
+    answer:
+      'You do. Your jobs, tasks, notes, meetings and files are yours. From Account in the app you can tap Export my data to download a JSON copy, and Delete my account permanently if you leave. See the Privacy page for what is stored and how we handle it.',
+  },
+  {
+    tag: 'Getting help',
+    question: 'How do I get help?',
+    answer:
+      'Start with Tutorials on the Help page for short walkthroughs written as a normal trade day, or check this FAQ. If you still need a hand, use the Contact page to send feedback, a bug or an idea straight to the support inbox, or email support@dokkit.space. For a bug, tell us what you were doing, what happened and what you expected; a screenshot helps.',
+  },
 ];
 
-export const tags = ['All', 'Product', 'Day to day', 'Learning', 'Account'] as const;
+export const tags = ['All', 'Product', 'Day to day', 'Learning', 'Account', 'Getting help'] as const;

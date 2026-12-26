@@ -28,6 +28,9 @@ const BASE_PAGE_LINKS: { href: string; label: string; hint: string; keywords: st
   { href: '/how-it-works', label: 'How it works', hint: 'Page', keywords: 'how it works steps demo process' },
   { href: '/about', label: 'About', hint: 'Page', keywords: 'about story idea principles' },
   { href: '/faq', label: 'Questions and answers', hint: 'Page', keywords: 'faq questions answers support help' },
+  { href: '/help', label: 'Help', hint: 'Page', keywords: 'help support tutorials faq contact' },
+  { href: '/help/tutorials', label: 'Tutorials', hint: 'Page', keywords: 'tutorials walkthrough guide how to learn capture offline calendar meetings jobs' },
+  { href: '/contact', label: 'Contact and feedback', hint: 'Page', keywords: 'contact feedback bug report idea support message email' },
 ];
 
 const PRICING_PAGE_LINK = {

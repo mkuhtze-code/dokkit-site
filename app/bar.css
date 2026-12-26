@@ -167,6 +167,21 @@
   }
 }
 
+/* Six primary links need a little more room before the full bar fits. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .site-bar-inner {
+    gap: 12px;
+  }
+
+  .site-nav-link {
+    padding: 0 8px;
+  }
+
+  .site-signin {
+    display: none;
+  }
+}
+
 .site-menu-android {
   display: flex;
   min-height: 48px;

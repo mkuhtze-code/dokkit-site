@@ -22,7 +22,7 @@ const features = [
     id: 'capture',
     name: 'Capture without ceremony',
     line: 'Get it out of your head in one line',
-    body: 'Drop a thought in. Time, place and job can come along when they are there—without filling a form first. Repeated work is recognised as you type.',
+    body: 'Drop a quote, callback or reminder in from your phone. On Android, quick capture and home screen widgets make it one tap. Time, place and job can come along when they are there—without filling a form first.',
     demo: 'capture',
   },
   {
@@ -57,7 +57,7 @@ const features = [
     id: 'meetings',
     name: 'Meetings',
     line: 'The conversation keeps its context',
-    body: 'Hold the conversation against the job: people, place, decisions and follow-ups—without a second system of record.',
+    body: 'Hold the conversation against the job: people, place, decisions, callbacks and follow-ups—without a second system of record.',
     demo: 'meetings',
   },
   {

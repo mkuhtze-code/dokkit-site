@@ -47,7 +47,7 @@ const HOLDS: {
     no: '02',
     name: 'Tasks',
     line: 'Capture the mess once.',
-    body: 'Type it. Dokkit turns it into work on Today, with durations that get closer to true as you go.',
+    body: 'Quotes, callbacks, follow-ups and reminders go in in seconds from your phone. Dokkit turns them into work on Today, with durations that get closer to true as you go.',
     shot: {
       src: '/screenshots/task-accepted-phone.png',
       alt: 'Dokkit Today on a phone, with task cards in the morning list and a day rail',
@@ -79,7 +79,7 @@ const HOLDS: {
     no: '04',
     name: 'Meetings',
     line: 'People, place and next steps.',
-    body: 'Meetings sit on the day with their fixed time, the person and the actions that come out of them.',
+    body: 'Meetings sit on the day with their fixed time, the person, the callbacks and the follow-ups that come out of them.',
     shot: {
       src: '/screenshots/meetings-phone.png',
       alt: 'Dokkit Meetings screen on a phone, showing meetings ahead and fixed time today',
@@ -129,7 +129,7 @@ const STEPS = [
   {
     no: '01',
     title: 'Capture',
-    body: 'Type the day as it comes. No forms and no filing first.',
+    body: 'Type the day as it comes, or use quick capture and home screen widgets on Android. No forms and no filing first.',
   },
   {
     no: '02',
@@ -165,7 +165,7 @@ const TRUST = [
   },
   {
     title: 'Works on the phone',
-    body: 'Open it in the browser or add it to your home screen. Capture between jobs with one thumb.',
+    body: 'Capture in seconds in the browser or the Android app. Home screen widgets and quick capture keep the day one tap away between jobs.',
     href: '/how-it-works',
     linkLabel: 'See how it works',
   },
@@ -215,8 +215,9 @@ export default function DayFacts() {
                 One day. <em>Every part of it.</em>
               </h2>
               <p className="home-lead" data-reveal data-reveal-delay="120">
-                Dokkit is not a list with a calendar bolted on. Each surface exists to reduce what you
-                carry or to make a better decision about what fits.
+                Dokkit is the day for a small trade firm. Quotes, jobs, meetings, callbacks,
+                follow-ups and reminders sit in one picture, so each surface reduces what you carry
+                or helps you decide what fits.
               </p>
             </div>
           </header>
@@ -432,8 +433,8 @@ export default function DayFacts() {
               Start with the day you have.
             </h2>
             <p className="day-close-lede" data-reveal data-reveal-delay="100">
-              Capture the mess once. See what fits the hours you really have. Let what does not fit
-              carry, with a reason.
+              Capture the day in seconds from your phone. See what fits the hours you really have.
+              Let what does not fit carry, with a reason.
             </p>
             <div className="day-close-actions" data-reveal data-reveal-delay="150">
               <AppLink className="btn btn-steel">Try Dokkit</AppLink>

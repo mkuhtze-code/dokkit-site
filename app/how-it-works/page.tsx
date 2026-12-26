@@ -9,13 +9,13 @@ import PatternsSnapshot from '@/components/site/PatternsSnapshot';
 export const metadata: Metadata = {
   title: 'How it works',
   description:
-    'Capture work, see what fits, check reality, and let Dokkit learn—without performing for a productivity system.',
+    'Capture the day in seconds from your phone, see what fits, check reality, and let Dokkit learn—built for small trade firms.',
 };
 
 const steps = [
   {
     title: 'Get it out of your head',
-    body: 'Capture what needs doing—without ceremony. One line is enough. Dokkit holds it so you do not have to.',
+    body: 'Capture quotes, jobs, meetings, callbacks, follow-ups and reminders—without ceremony. One line is enough, from the phone or quick capture on Android. Dokkit holds it so you do not have to.',
     second: 'Repeated work is recognised as you type, so a familiar job arrives with its usual shape.',
   },
   {
@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
           <em>Clearer decisions.</em>
         </>
       }
-      lead="Dokkit is not trying to make you do more. It helps you carry less, understand what matters, and decide what fits—then learns from reality instead of intention alone."
+      lead="Built for small trade firms. Dokkit helps you carry less, decide what fits around today’s jobs and callbacks—then learns from reality instead of intention alone."
       indexItems={[
         { href: '#capture', label: 'Capture' },
         { href: '#fit', label: 'Fit' },

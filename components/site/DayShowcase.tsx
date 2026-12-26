@@ -17,7 +17,7 @@ const STEPS = [
     id: 'capture',
     no: '01',
     title: 'Capture',
-    body: 'Type it as it comes. Dokkit turns one line into a task with a time on it — no form first.',
+    body: 'Type it as it comes, or use quick capture on Android. Dokkit turns one line into a task with a time on it — no form first.',
   },
   {
     id: 'fit',

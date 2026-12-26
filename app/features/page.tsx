@@ -5,7 +5,7 @@ import FeatureExplorer from '@/components/site/FeatureExplorer';
 export const metadata: Metadata = {
   title: 'Features',
   description:
-    'Today, capacity, carry, Reality Check, Jobs, Meetings, Travel, calendar sync and Patterns—the surfaces that help Dokkit fit how you work.',
+    'Today, capacity, carry, Reality Check, Jobs, Meetings, Travel, calendar sync, Patterns and the agent connection—the surfaces that keep a small trade firm’s day on track.',
 };
 
 export default function FeaturesPage() {
@@ -20,8 +20,11 @@ export default function FeaturesPage() {
           <em>the day you have.</em>
         </>
       }
-      lead="Each surface exists to reduce mental load or make a better decision about what fits. Together they give you one clear view of the day and the work around it."
-      indexItems={[{ href: '#explore', label: 'Explore every surface' }]}
+      lead="Built for small trade firms: quotes, jobs, meetings, callbacks, follow-ups and reminders, captured in seconds from your phone. Each surface reduces mental load or helps you decide what fits."
+      indexItems={[
+        { href: '#explore', label: 'Explore every surface' },
+        { href: '#agents', label: 'Agent connection' },
+      ]}
     >
       <section className="pg-section" id="explore">
         <div className="pg-section-head">
@@ -52,6 +55,25 @@ export default function FeaturesPage() {
             <p data-reveal data-reveal-delay="100">
               Calendar sync is live. Connect your calendar and its commitments show on the day
               and count toward what fits. Dokkit works alongside the calendar you already use.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pg-section pg-section--statement" id="agents">
+        <div className="pg-section-head">
+          <p className="pg-section-no" data-reveal="small">
+            Agents
+          </p>
+          <div>
+            <h2 data-reveal data-reveal-delay="50">
+              No chat box. <em>An agent link when you want one.</em>
+            </h2>
+            <p data-reveal data-reveal-delay="100">
+              Dokkit has no AI chat inside the app. The paid plan adds an agent connection: an AI
+              agent you already use can help at capture, what-next and reschedule. The agent asks
+              Dokkit for your day state with your approval, and reads or writes your day only with
+              your approval.
             </p>
           </div>
         </div>

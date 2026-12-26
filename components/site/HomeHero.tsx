@@ -12,14 +12,15 @@ export default function HomeHero() {
     <section className="home-hero" aria-labelledby="home-hero-title" data-scene="hero">
       <div className="home-inner home-hero-grid">
         <div className="home-hero-copy">
-          <p className="home-kicker mono">A day instrument for real work</p>
+          <p className="home-kicker mono">The day for small trade firms</p>
           <h1 id="home-hero-title">
             Work happens. <em>Make the day make sense.</em>
           </h1>
           <p className="home-hero-lead">
-            It started before you opened this page. The work and the hours are already here. A
-            quote, a site visit, a call you owe someone — they do not arrive sorted. Nothing here
-            asks you to file them first.
+            For roofers, builders, electricians, plumbers and other small firms. Quotes, jobs,
+            meetings, callbacks, follow-ups and reminders do not arrive sorted. Capture them in
+            seconds from your phone, then let Dokkit spread them across the day without dropping
+            the ball.
           </p>
 
           <div className="home-hero-actions">

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { PRICING_LIVE } from '@/config/pricing';
 import '../../app/command.css';
 
 type Group = 'This day' | 'Pages';
@@ -28,6 +29,9 @@ const PAGE_LINKS: { href: string; label: string; hint: string; keywords: string 
   { href: '/how-it-works', label: 'How it works', hint: 'Page', keywords: 'how it works steps demo process' },
   { href: '/about', label: 'About', hint: 'Page', keywords: 'about story idea principles' },
   { href: '/faq', label: 'Questions and answers', hint: 'Page', keywords: 'faq questions answers support help' },
+  ...(PRICING_LIVE
+    ? [{ href: '/pricing', label: 'Pricing', hint: 'Page', keywords: 'pricing price plan trial monthly yearly cost' }]
+    : []),
 ];
 
 function prefersReducedMotion() {

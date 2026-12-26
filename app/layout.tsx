@@ -33,7 +33,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: { default: 'Dokkit — Know What Fits', template: '%s — Dokkit' },
   description:
-    'Dokkit is a day instrument for real work—capture the mess, see what fits Today, and learn from what actually happened.',
+    'Dokkit is the day for small trade firms—quotes, jobs, meetings, callbacks and follow-ups, captured in seconds from your phone and spread across the day without dropping the ball.',
   metadataBase: new URL('https://www.dokkit.space'),
   icons: {
     icon: [{ url: '/icon', type: 'image/png' }],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   openGraph: {
     title: 'Dokkit — Know What Fits',
-    description: 'A day instrument that shows what fits—and learns from what actually happened.',
+    description: 'Capture the day in seconds from your phone. See what fits and keep every job, callback and follow-up on track.',
     url: '/',
     siteName: 'Dokkit',
     locale: 'en_NZ',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'Dokkit — Know What Fits',
-    description: 'A day instrument for real work—not another list.',
+    description: 'The day for small trade firms—captured in seconds, spread across the day without dropping the ball.',
     images: ['/dokkit-mark.png'],
   },
   robots: { index: true, follow: true },

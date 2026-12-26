@@ -103,13 +103,14 @@ export default function DayStory() {
               }
             />
             <p className="home-story-body" data-reveal data-reveal-delay="140">
-              It started before you opened the page. The work and the hours are already here. A
-              quote, a site visit, a call you owe someone — they do not arrive sorted. Nothing here
-              asks you to file them first.
+              On the ute, on the ladder or at the kitchen table: capture takes seconds from your
+              phone. A quote, a job, a callback, a follow-up you owe someone—say it once and it is
+              out of your head. On Android, home screen widgets and quick capture get it down
+              without opening the app first.
             </p>
             <p className="home-story-body" data-reveal data-reveal-delay="200">
-              Type it. Dokkit turns it into work on Today, with durations that get closer to true
-              as you go.
+              Type it. Dokkit turns it into work on Today—tasks, jobs, meetings and reminders—with
+              durations that get closer to true as you go.
             </p>
           </div>
 
@@ -177,9 +178,10 @@ export default function DayStory() {
             />
             <p className="home-story-body" data-reveal data-reveal-delay="140">
               Fixed time holds: a site visit does not move because the list is full, and 14:00 holds
-              too. The measure is on the day from the start: nothing is booked halfway, and nothing
-              asks you to start again. Flexible work packs into the time really left — not the time
-              you wish you had — and what is left over stays visible as space.
+              too. Same for a callback or a quote drop-off. The measure is on the day from the
+              start: nothing is booked halfway, and nothing asks you to start again. Flexible work—
+              quotes, follow-ups, reminders—packs into the time really left, not the time you wish
+              you had, and what is left over stays visible as space.
             </p>
 
             <ul className="home-story-holds" aria-label="Fixed holds in the sample day">

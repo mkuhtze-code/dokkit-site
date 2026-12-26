@@ -4,11 +4,14 @@ import { PageShell } from '@/components/site/PageShell';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Dokkit exists so people can carry less in their heads and make better decisions about what fits.',
+    'Dokkit exists so small trade firms can carry less in their heads and make better decisions about what fits.',
 };
 
 const nots = [
-  ['A chatbot', 'There is no assistant to prompt. The engine is deterministic and quiet.'],
+  [
+    'A chatbot you manage',
+    'There is no AI chat inside the app. If you want an agent, the paid plan can connect one you already use, and it asks Dokkit for your day with your approval.',
+  ],
   ['A scoreboard', 'Nothing is graded. A moved task is a decision, not a failure.'],
   ['Another system of record', 'Jobs, meetings and travel sit on the day, not beside it.'],
   ['A list to keep tidy', 'The day changes. The plan is allowed to change with it.'],
@@ -44,8 +47,9 @@ export default function AboutPage() {
               Real life does not follow the plan.
             </h2>
             <p data-reveal data-reveal-delay="100">
-              Some things wait on someone else. Some jobs take longer than expected. A visit
-              moves, a call arrives, a route changes, or something more important appears.
+              Some things wait on someone else. Some jobs take longer than expected. A callback runs
+              long, a visit moves, a quote takes another hour, a route changes, or something more
+              important appears.
             </p>
           </div>
         </div>
@@ -128,10 +132,10 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="pg-note" data-reveal="small">
-          <b>Made for real work.</b>
+          <b>Made for small trade firms.</b>
           <span>
-            Trades, contractors, field and service work, independent operators—days that move
-            before you finish planning them.
+            Roofers, builders, electricians, plumbers and similar firms of 1 to 5 people in New
+            Zealand and Australia—days that move before you finish planning them.
           </span>
         </p>
       </section>

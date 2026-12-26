@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import DokkitMark from './DokkitMark';
+import { PRICING_LIVE } from '@/config/pricing';
 
 export function AppLink({
   children,
@@ -22,7 +23,7 @@ export function SiteFooter() {
             <DokkitMark />
             <span>Dokkit</span>
           </Link>
-          <p>A day instrument that adapts around real work. Fixed time holds, flexible work finds room, and what does not fit carries with a reason.</p>
+          <p>The day for small trade firms. Quotes, jobs, meetings, callbacks and follow-ups—captured in seconds and spread across the day without dropping the ball.</p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
           <div className="footer-col" data-reveal="small" data-reveal-delay="60">
@@ -31,6 +32,7 @@ export function SiteFooter() {
             <Link href="/features">Features</Link>
             <Link href="/about">About</Link>
             <Link href="/faq">FAQ</Link>
+            {PRICING_LIVE ? <Link href="/pricing">Pricing</Link> : null}
           </div>
           <div className="footer-col" data-reveal="small" data-reveal-delay="120">
             <strong>Legal</strong>
@@ -46,7 +48,7 @@ export function SiteFooter() {
       </div>
       <div className="site-copyright">
         <span>© {new Date().getFullYear()} Dokkit</span>
-        <span>A day instrument for real work.</span>
+        <span>The day, sorted for small trade firms.</span>
       </div>
     </footer>
   );

@@ -51,7 +51,7 @@ export function PageShell({
 
 export function PageCta({
   title = 'Start with the day you have.',
-  copy = 'Capture the mess once. See what fits. Let the plan stay honest as the day changes.',
+  copy = 'Capture the day in seconds from your phone. See what fits. Let the plan stay honest as the day changes.',
 }: Readonly<{ title?: string; copy?: string }>) {
   return (
     <section className="pg-cta close-band">

@@ -9,19 +9,19 @@ export const questions: FaqQuestion[] = [
     tag: 'Product',
     question: 'What problem does Dokkit solve?',
     answer:
-      'Most people are not short of lists. They are carrying too much in their head—what still fits today, what can wait, and what the last few weeks actually taught them. Dokkit is a place to put that load down and see a plan that matches the day you have, not the day you hoped for.',
+      'Trade owners are not short of lists. They are carrying too much in their head—a quote to finish, a callback, a follow-up, what still fits today, and what can wait. Dokkit is a place to put that load down and see a plan that matches the day you have, not the day you hoped for.',
   },
   {
     tag: 'Product',
     question: 'What is Dokkit?',
     answer:
-      'A day instrument for real work. You capture the mess once. Dokkit structures it into Today—periods of the day, capacity, and what can move—then learns from what actually happened. It is not a chatbot, not a scoreboard, and not another system you have to perform for.',
+      'The day for small trade firms. You capture the day once—tasks, jobs, meetings, callbacks, follow-ups, quotes and reminders. Dokkit structures it into Today: periods of the day, capacity, and what can move. Then it learns from what actually happened. It is not a scoreboard and not another system you have to perform for.',
   },
   {
     tag: 'Product',
     question: 'Who is it for?',
     answer:
-      'People whose days change as the work unfolds: trades, contractors, field and service work, independent operators, and anyone juggling real-world interruptions. If a rigid planner never survives contact with your afternoon, Dokkit is built for that.',
+      '1 to 5 person trade businesses in New Zealand and Australia—roofers, builders, electricians, plumbers and similar—plus other small firms whose days move as the work unfolds. If a rigid planner never survives contact with your afternoon, Dokkit is built for that.',
   },
   {
     tag: 'Day to day',
@@ -31,15 +31,15 @@ export const questions: FaqQuestion[] = [
   },
   {
     tag: 'Product',
-    question: 'Does Dokkit use AI?',
+    question: 'Does Dokkit use AI or agents?',
     answer:
-      'Not generative AI chat. There is no assistant to prompt. Dokkit’s core engine is deterministic: it uses your history, time available, and patterns in your own work. Capture may use light structured assistance where it helps accuracy—never as a chatbot you manage.',
+      'There is no AI chat inside the app. The paid plan adds an agent connection: an AI agent you already use can help at capture, what-next and reschedule. The agent asks Dokkit for your day state with your approval, and reads or writes your day only with your approval. Dokkit’s own engine is deterministic—it uses your history, time available, and patterns in your own work.',
   },
   {
     tag: 'Day to day',
     question: 'How does capture work?',
     answer:
-      'You type the day as it comes—errands, commitments, “don’t forget,” and the noise in between. Dokkit turns that into structured work on Today. The aim is speed: get it out of your head without filling forms.',
+      'You type the day as it comes—quotes, jobs, meetings, callbacks, follow-ups, reminders and the noise in between. On Android, quick capture and home screen widgets get it down in seconds without opening the app first. Dokkit turns it into structured work on Today, with no forms to fill.',
   },
   {
     tag: 'Learning',
@@ -75,7 +75,7 @@ export const questions: FaqQuestion[] = [
     tag: 'Product',
     question: 'Does it work on my phone?',
     answer:
-      'Yes. Dokkit runs in the browser and is built for use between sites and jobs. You can install it as a web app where your browser allows.',
+      'Yes. Dokkit runs in the browser on any phone and is built for use between sites and jobs. On Android there is an app with home screen widgets and quick capture. On other phones you can install it as a web app where your browser allows.',
   },
   {
     tag: 'Account',

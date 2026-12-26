@@ -7,8 +7,9 @@ import DokkitMark from './DokkitMark';
 import { CommandTrigger } from './CommandPalette';
 import { AppLink } from './SiteChrome';
 import { AndroidDownloadLink, AndroidInstallNote } from './AndroidDownload';
+import { PRICING_LIVE } from '@/config/pricing';
 
-type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq';
+type BarIconName = 'today' | 'how' | 'features' | 'about' | 'faq' | 'pricing';
 
 const LINKS: { href: string; label: string; icon: BarIconName }[] = [
   { href: '/', label: 'Today', icon: 'today' },
@@ -16,6 +17,7 @@ const LINKS: { href: string; label: string; icon: BarIconName }[] = [
   { href: '/features', label: 'Features', icon: 'features' },
   { href: '/about', label: 'About', icon: 'about' },
   { href: '/faq', label: 'FAQ', icon: 'faq' },
+  ...(PRICING_LIVE ? [{ href: '/pricing', label: 'Pricing', icon: 'pricing' as const }] : []),
 ];
 
 const PAGE_LABELS: Record<string, string> = {
@@ -24,6 +26,7 @@ const PAGE_LABELS: Record<string, string> = {
   '/features': 'Features',
   '/about': 'About',
   '/faq': 'FAQ',
+  '/pricing': 'Pricing',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
 };
@@ -78,6 +81,13 @@ function BarIcon({ name }: { name: BarIconName }) {
         <svg {...common}>
           <path d="M4 5.5h16v10H9l-5 3v-13z" />
           <path d="M8 9.5h8M8 13h5" strokeWidth="1.5" />
+        </svg>
+      );
+    case 'pricing':
+      return (
+        <svg {...common}>
+          <path d="M4 4h7l9 9-7 7-9-9V4Z" />
+          <circle cx="8.2" cy="8.2" r="1.3" />
         </svg>
       );
   }
